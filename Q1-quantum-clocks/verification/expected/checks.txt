@@ -1,0 +1,2 @@
+Exact checks (projected Einstein entries, contact entries in support test, radial integrals, weighted phases) [1690, 3380, 270, 224]
+D=20, j=0 weights -1/385 36/385 -60/77 130/77

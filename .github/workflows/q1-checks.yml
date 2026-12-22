@@ -1,0 +1,63 @@
+# Monorepo copy of Q1-quantum-clocks/.github/workflows/checks.yml.
+# The nested original is kept unchanged for the Q1 README link; GitHub only
+# runs workflows from the repository root.
+name: Q1 quantum clocks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Q1-quantum-clocks/**'
+      - 'Makefile'
+      - '.github/workflows/q1-checks.yml'
+  pull_request:
+    paths:
+      - 'Q1-quantum-clocks/**'
+      - 'Makefile'
+      - '.github/workflows/q1-checks.yml'
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: Q1-quantum-clocks
+
+jobs:
+  preprint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install TeX Live and latexmk
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended texlive-science lmodern
+      - run: make q1-paper
+        working-directory: .
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          # Resolved from the repository root, not the working directory.
+          cache-dependency-path: Q1-quantum-clocks/scripts/requirements.txt
+      - run: python -m pip install -r scripts/requirements.txt
+      - run: make q1-verify PYTHON=python
+        working-directory: .
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install pinned Lean
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          cd lean
+          elan toolchain install "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: make q1-lean
+        working-directory: .

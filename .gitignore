@@ -1,0 +1,17 @@
+# Local environments and tool installs
+.venv/
+.tools/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Build products and local archives
+build/
+dist/
+*.zip
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key

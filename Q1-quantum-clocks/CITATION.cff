@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the paper. For calculations or proof files, identify the release or commit used."
+title: "Quantum Clocks in AdS3 — Reproduction code and formal checks"
+type: software
+authors:
+  - family-names: "De Nobili"
+    given-names: "Cristiano"
+    affiliation: "Critiqality"
+    email: "cristiano@critiqality.ai"
+keywords:
+  - holography
+  - quantum clocks
+  - chiral entanglement
+  - AdS3
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Quantum Clocks, Chiral Entanglement and Gravitational Time Dilation in AdS3"
+  authors:
+    - family-names: "De Nobili"
+      given-names: "Cristiano"
+      affiliation: "Critiqality"
+      email: "cristiano@critiqality.ai"
+  year: 2026
+  notes: "Preprint dated 21 December 2026."

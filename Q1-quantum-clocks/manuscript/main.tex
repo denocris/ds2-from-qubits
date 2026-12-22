@@ -1,0 +1,46 @@
+% Public preprint. Run latexmk -pdf main.tex from this directory.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,a4wide}
+\usepackage{amsmath,amssymb,graphicx,booktabs,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks,bookmarksnumbered,unicode]{hyperref}
+\usepackage{bookmark,etoolbox,placeins}
+\usepackage[titles]{tocloft}
+% Keep the two-paragraph abstract and contents together on the title page.
+\makeatletter
+\patchcmd{\@maketitle}{\null\vskip 2em}{}{}{}
+\makeatother
+\setlength{\cftbeforesecskip}{0pt}
+\renewcommand{\cftsecfont}{\normalfont\small}
+\renewcommand{\cftsecpagefont}{\normalfont\small}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\input{metadata}
+\input{commands}
+\hypersetup{pdftitle={\PaperTitleText},pdfauthor={\AuthorName},pdfkeywords={\PaperKeywords}}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{\bfseries\PaperTitle}
+\author{\AuthorName
+  \ifdefempty{\AuthorAffiliation}{}{\\\small\AuthorAffiliation}%
+  \ifdefempty{\AuthorEmail}{}{\\\small\href{mailto:\AuthorEmail}{\texttt{\AuthorEmail}}}}
+\date{\PaperDate}
+\begin{document}
+\pdfbookmark[1]{Abstract}{abstract}
+\maketitle
+\begin{abstract}
+\input{abstract}
+\par\smallskip\noindent\textbf{Keywords.} \PaperKeywords.
+\end{abstract}
+{\small\tableofcontents}
+\input{body}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\renewcommand{\bibfont}{\normalfont\normalsize\interlinepenalty=10000\raggedright}
+\setlength{\bibsep}{8pt}
+\bibliographystyle{preprint}
+\bibliography{refs}
+\end{document}
