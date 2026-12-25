@@ -1,0 +1,25 @@
+\section{An operational quantum clock in \texorpdfstring{AdS$_3$}{AdS3}}\label{sec:clock}
+A clock in a normalizable wave packet overlaps with several two-particle conformal families. Its phase therefore involves a weighted sum of the primary shifts. We first perform this projection for a clock at rest and then use an AdS isometry to place it on an orbit. Figure~\ref{fig:orbit} shows the return measurement and the two choices of orientation.
+
+Use normalized source levels $\ket{kj}$ proportional to $L_{-1}^k\bar L_{-1}^j\ket O$. Their energies and angular momenta are $2+k+j$ and $k-j$. In radial quantization the component of $O(z)P_a(0)\ket0$ at free order is $z^k\bar z^j\sqrt{(k+1)(j+1)}\,\ket{kj}_O\ket{00}_{P_a}$. The projection onto a returning ground-state clock is therefore
+\begin{equation}
+ v_{kj}(a)=\frac{2[z^k\bar z^j]H}{(k+1)(j+1)}
+   =\sum_{n\le k,\,m\le j}\pi_{kn}(a)\pi_{jm}(a)\gamma_{nm},
+ \qquad \pi_{kn}=\frac{p_n[z^k]K_n}{k+1}.
+ \label{rest}
+\end{equation}
+The $\pi_{kn}$ are nonnegative and sum to one. Energy and spin conservation in the return projection make $v(a)$ diagonal in these levels. These matrix elements generally differ from primary binding energies.
+
+\paragraph{Preparation.} Take branches $g,e$ with $a=D,D+1$. A real chiral global boost of the clock ground state gives amplitudes $(1-b^2)^{a/2}\sqrt{(a)_k/k!}\,b^k$ on $(k,0)$, $|b|<1$. Such packets can be prepared by mode selection \cite{local}. For example, with creation modes $e^{\ii(a+k+j)t-\ii(k-j)\phi}$, a weak source proportional to $e^{-\ii at}/(1-b e^{\ii(\phi-t)})$ selects $j=0$ under a window of constant periodization. Its angular harmonics supply $b^k$. Use matched detection in the free return mode.
+
+\input{figures/orbit}
+
+\paragraph{Readout.} Write $\rho_p=(1-p)\ket0\bra0+pX$, where $X$ has unit trace on the source module. Let $\mathcal R_a(N)$ be the return map on the source after $N$ periods $T=2\pi$. Define $C_N=\tr[\rho_p\mathcal R_D(N)^\dagger\mathcal R_{D+1}(N)]$ and subtract the vacuum phase from $\arg(C_{N+1}/C_N)$. The free branch phase is $e^{-2\pi\ii Na}$ since all descendant gaps are integral. The adjacent branches share this phase even for real $D$, so the normalized free return is the identity. An order-$G$ shift gives $-{\ii}NTG$ times the projected generator. Equivalently $\log u$ changes by $-4\pi\ii$ per period, explaining the two in \eqref{rest}. End corrections independent of $N$ cancel, as does common propagation. A resonant order-$\sqrt G$ term could invalidate this argument.
+
+Let $P_0$ project onto the recurring sector and work in a perturbative basis in which it is invariant through the order of interest. The exact cylinder evolution over $2\pi$ commutes with the global generators, since their energy steps are integers. On this sector it is $\id-\ii TG V+o(G)$ after stripping a common phase. Expanding the commutator gives $[V,P_0 J^{(0)}P_0]=0$ for every free joint generator $J^{(0)}$. An exact Virasoro descendant inherits its parent shift. This fact alone leaves open resonant mixing with other multiplets, so we retain the no-resonance assumption. The commutator allows us to apply the inverse boost $U_{-b}$ to the source alone. The phase therefore measures the expectation of the branch difference $f=v(D+1)-v(D)$ in the inversely boosted source state,
+\begin{equation}
+ \Phi_N=-2\pi Gp\,\A_X(b)+o(G),\qquad
+ \A_X(b)=\tr\big(XU_{-b}^\dagger f U_{-b}\big).
+ \label{phase}
+\end{equation}
+Only this secular term is determined by the single log. Higher orders, loss of contrast and long-time mixing require further information.

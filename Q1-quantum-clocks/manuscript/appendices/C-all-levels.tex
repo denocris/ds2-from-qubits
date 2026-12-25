@@ -1,0 +1,91 @@
+\section{Projection at arbitrary descendant level}\label{app:proof}
+Fix $j$ and write $H_j(z)=[\bar z^j]H$. We will prove the finite expansion
+\begin{equation}
+ H_j(z)=\frac{-4a(j+1)^2}{(1-z)^2}+\sum_{n=0}^J R_{jn}K_n(z),
+ \qquad J=\begin{cases}j&B_a=0,\\j+1&B_a\ne0.\end{cases}
+ \label{spanproof}
+\end{equation}
+This controls terms at low spin that one cannot obtain by extrapolating a large-spin limit. Put $Z_k=[z^k]K_0=(2)_k^2/[k!(L)_k]$.
+
+\paragraph{Step 1. Taylor coefficients at $k\ge j$.} The two explicit pieces of \eqref{log} contribute
+\[
+ -4a\sum_{\nu=0}^j(2-\delta_{\nu0})(k+1-\nu)(j+1-\nu)
+       -8a\binom{j+2}{3}=-4a(k+1)(j+1)^2 .
+\]
+For the integral piece, fix $0\le \nu\le j$. The denominator outside the integral is $\Gamma(a)(\nu!)^2(k-\nu)!(j-\nu)!$. In the numerator use the weight
+\[
+ \Gamma(t+\nu)\Gamma(t-m)\Gamma(2+k-\nu-t)\Gamma(a-t)
+\]
+times one of the following polynomials, with the clockwise sign included,
+\begin{align}
+ m=0:\quad &-(A_a+B_a t)(t)_\nu(2-t)_{j-\nu},\notag\\
+ m=0,1:\quad &8a c_m\nu(t+\nu)(t-m+1)_{\nu+m-1}(2-t)_{j-\nu}
+ \quad(\nu\ge1),
+ \label{polys}
+\end{align}
+where $c_0=1$, $c_1=(a-1)/2$. The first row treats the polynomial in \eqref{M} and the second treats its two poles. Expand each in $(t+\nu)_q$. For one unit of this basis, Barnes' first lemma, followed by division by $Z_k$, gives
+\begin{equation}
+ \frac{\Gamma(a+\nu+q)\Gamma(a-m)}
+ {\Gamma(a)\Gamma(L)(\nu!)^2(j-\nu)!}
+ \frac{(k+1-\nu)_{1-m}}{k+1}
+ \frac{(k+2)_q}{(k+L)_{q-m}} .
+ \label{rational}
+\end{equation}
+In Barnes' lemma the two parameters of the positive-$t$ gamma factors are $\nu+q,-m$ and the other two are $2+k-\nu,a$. Their sum is $k+L+q-m$. Interpret $(x)_{-1}=1/(x-1)$. The upper limits on $q$ are $J$ in the first row and $j+m$ in the second. The normalized remainder is therefore a bounded rational function at infinity with possible simple poles only at $-1,-L,\ldots,-L-J+1$. The list starting at $-L$ is empty for $J=0$.
+
+\paragraph{Step 2. Finite basis.} Successively eliminate the last pole with $k^{\underline n}/(L+k)_n$, $n=J,\ldots,1$. This leaves a constant and a multiple of $1/(k+1)$. Restoring $Z_k$, the first $J+1$ basis elements give the coefficients of $K_n$ up to nonzero constants. The last yields $\,{}_2F_1(1,2;L;z)$.
+
+\subsection{Small Taylor orders and the off-diagonal entries}
+\paragraph{Step 3. Excluding spurious terms.} The coefficient argument has established \eqref{spanproof} for $k\ge j$ up to the extra hypergeometric function. Therefore the only possible additions to its right side are
+\[
+ b_j\,{}_2F_1(1,2;L;z)+P_{j-1}(z),
+\]
+where $P_{j-1}$ has degree less than $j$. For $j=0$ the polynomial is absent.
+
+Continue $H_j$ along the negative real axis to $z\to-\infty$. Only $\nu\le j$ occur in \eqref{log}. For $\nu\ge1$ shift the $t$ line left. In $h_\nu$ the residues at $0,1$ are $+8a/v^2$ and $+4a\nu(\nu+1)/v$, exactly cancelling the explicit pieces. The next possible pole is at $t=-\nu$, of order at most two. The factor $z^\nu$ is then accompanied by at least $(1-z)^{-2-\nu}$ up to a logarithm. Taking the remaining $\bar z$ coefficient only multiplies the integrand by a polynomial in $t$. For $\nu=0$ the exchange numerator vanishes, the leading contour pole is at zero and the remaining explicit term also decays as $z^{-2}$. The shifted lines may be taken a fixed fraction past the indicated poles because the gamma factors decay exponentially.
+
+We conclude $H_j(z)=O(|z|^{-2}\log|z|)$. Every $K_n$ has this decay by its Euler integral. In contrast $\,{}_2F_1(1,2;L;z)$ has a nonzero leading term proportional to $1/|z|$. Neither this function nor a polynomial is allowed. This proves \eqref{spanproof} including $k<j$. Varying only a contact term removes the singular first term of \eqref{spanproof}. Triangular projection in the other variable and parity then confine a constant variation to spin zero and a linear variation to $|n-m|\le1$.
+
+\paragraph{Step 4. Nonzero spin for $B_a=0$.} Define
+\[
+ \mathcal D=z^2(1-z)\partial_z^2+z(L-5z)\partial_z-4z+a .
+\]
+The hypergeometric equation gives $\mathcal D K_m=(m+1)(a+m)K_m$, and direct differentiation gives $[z^j]\mathcal D(1-z)^{-2}=a(j+1)^2$. Therefore
+\begin{equation}
+ \sum_{m=0}^j p_m (m+1)(a+m)[z^j]K_m=a(j+1)^2.
+ \label{casimir}
+\end{equation}
+For $n>j$ the coefficient of $K_n(z)$ in \eqref{spanproof} comes entirely from its first term. Compare with \eqref{decomp} for $j=0,\ldots,n-1$. The triangular system and \eqref{casimir} give $\gamma_{nm}=-8(m+1)(a+m)$ for $n>m$. Interchange $n,m$ to obtain the negative-spin answer.
+
+\subsection{The diagonal correction}
+\paragraph{Step 5. Spin zero.} Set $A_a=-4a^2$, $B_a=0$. At order $\bar z^j$ all entries with $m<j$ in the coefficient of $K_j(z)$ have just been determined. Subtracting them by \eqref{casimir} leaves
+\begin{equation}
+ R_{jj}=\tfrac12 p_j^2[\gamma_{jj}+8(j+1)(a+j)] .
+ \label{Rdiag}
+\end{equation}
+For $j\ge1$, multiply the normalized remainder in \eqref{rational} by $(k+L)_j$ and evaluate the rational continuation at $k_*=-L-j+1$. Only $q=j+m$ can survive. This retains only the leading monomial of each polynomial in \eqref{polys}. Set $h=a+j$. Then $k_*+1=-h$ and $(k_*+2)_{j+m}=(-1)^{j+m}(a-m)_{j+m}$. The result from the three terms, summed over $\nu$, is
+\begin{equation}
+ \mathcal R_*=\frac{(a)_j}{h\Gamma(L)}
+ \sum_{\nu=0}^j
+ \frac{(-1)^\nu\Gamma(h+\nu+1)}
+      {(\nu!)^2(j-\nu)!}
+ \left[4a^2+4a(a+1)\nu\right].
+ \label{sum}
+\end{equation}
+The constant term gives $4a^2$. The $m=0$ stress pole gives $8a\nu$. In the $m=1$ contribution the extra factor $-(a-1)$ from the rising factorial combines with $\Gamma(a-1)/\Gamma(a)$ and the change in $(k_*+1-\nu)_{1-m}$. It gives $8a\nu(a-1)/2$ on the same common factor.
+
+Remove the common $\Gamma(h+1)/j!$. The sum without the square bracket reduces to $\,{}_2F_1(-j,h+1;1;1)=(-1)^j(a+1)_j/j!$. The sum with an extra $\nu$ divided by this one is $j(h+1)/(a+1)$, by differentiation before setting the argument to one. Thus
+\[
+ \mathcal R_*=\frac{(-1)^j(a)_j(a+1)_j\Gamma(h+1)}
+ {h\Gamma(L)(j!)^2}\,4a(j+1)(a+j).
+\]
+On the block side, all $n<j$ drop out. With $k_*^{\underline j}=(-1)^j(h+1)_j$,
+\begin{align}
+ \mathcal R_*&=R_{jj}(-1)^j(h+1)_j (L)_{2j}/(2)_j^2,\notag\\
+ R_{jj}&=\frac{4(j+1)(a+j)p_j^2}{a+2j+1}.
+\end{align}
+For $j=0$ the contact integral alone gives $R_{00}=4a/(a+1)$. Substitution in \eqref{Rdiag} proves \eqref{tower}. More generally the same calculation with only a constant variation gives
+\begin{equation}
+ \delta\gamma_{jj}=-\frac{2\,\delta A_a}{a(a+2j+1)} .\label{constantcontact}
+\end{equation}
+The Einstein correction has support only at spin zero and grows linearly with $j$. A constant contact decays as $1/j$ and a nonzero $B_a$ also changes spin one by \eqref{low}. Hence no contact of the allowed degree produces the full correction.

@@ -1,0 +1,57 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[qfig]
+ \node[qhead] at (2.42,4.79) {(a) Einstein spectrum};
+ \node[qhead] at (10.02,4.79) {(b) Contact terms};
+ \foreach \xo in {0,7.60}{
+  \begin{scope}[shift={(\xo,0)}]
+   \foreach \n in {0,...,5}{
+    \draw[qn!13,line width=.4pt] (.76*\n,0) -- (.76*\n,3.8) (0,.76*\n) -- (3.8,.76*\n);
+    \node[qnote,below] at (.76*\n,-.24) {$\n$};
+    \node[qnote,left] at (-.24,.76*\n) {$\n$};
+   }
+   \draw[qn!85,qarrow] (-.2,-.2) -- (4.19,-.2) node[below right] {$n$};
+   \draw[qn!85,qarrow] (-.2,-.2) -- (-.2,4.21) node[left] {$m$};
+  \end{scope}
+ }
+ \foreach \r in {0,...,4}{
+  \draw[qt!72,line width=.95pt] (.76*\r,3.99) -- (.76*\r,.76*\r) -- (4.1,.76*\r);
+  \node[right,qnote,text=qt] at (4.15,.76*\r) {$r=\r$};
+ }
+ \draw[qr!65,densely dashed] (0,0) -- (4.08,4.08);
+ \node[right,qnote,text=qr] at (4.15,3.92) {$n=m$};
+ \begin{scope}[shift={(7.6,0)}]
+  \draw[qr!15,line width=7pt] (0,0) -- (3.8,3.8);
+  \draw[qt!13,line width=7pt] (0,.76) -- (3.04,3.8) (.76,0) -- (3.8,3.04);
+  \draw[qr!85,densely dashed] (0,0) -- (3.8,3.8);
+  \draw[qt!85] (0,.76) -- (3.04,3.8) (.76,0) -- (3.8,3.04);
+  \draw[qguide] (3.84,3.84) -- (4.20,4.1);
+  \node[qnote,anchor=west,text=qr] at (4.24,4.10) {spin $0$};
+  \draw[qguide] (3.87,3.04) -- (4.20,3.04);
+  \node[qnote,anchor=west,text=qt] at (4.24,3.04) {spin $+1$};
+  \node[qnote,text=qt] at (.85,3.43) {spin $-1$};
+  \draw[qguide] (1.13,3.27) -- (1.72,2.48);
+ \end{scope}
+ \foreach \n in {0,...,5}{
+  \foreach \m in {0,...,5}{
+   \ifnum\n=\m
+    \foreach \xo in {0,7.6}{
+      \filldraw[fill=qr,draw=white,line width=.55pt]
+         (\xo+.76*\n,.76*\m) ++(-.102,-.102) rectangle ++(.204,.204);
+    }
+   \else
+    \draw[qt,fill=white,line width=.95pt] (.76*\n,.76*\m) circle (.083);
+    \pgfmathtruncatemacro{\spindiff}{abs(\m-\n)}
+    \ifnum\spindiff=1
+     \fill[qt] (7.6+.76*\n,.76*\m) circle (.085);
+    \else
+     \fill[qg!55] (7.6+.76*\n,.76*\m) circle (.046);
+    \fi
+   \fi
+  }
+ }
+\end{tikzpicture}
+\caption{Low-spin structure of the projected energies. (a) The two arms meeting at $(r,r)$ form a family with fixed $r=\min(n,m)$. Open circles follow the stress-tensor trajectory. Only the squares receive its spin-zero correction. (b) A change in the constant Mellin term can affect the diagonal. The linear term can also affect the two adjacent diagonals (filled circles). Dots mark entries beyond the reach of either contact term. Only the first six levels on each axis are shown.}
+\label{fig:lattice}
+\end{figure}
+\FloatBarrier

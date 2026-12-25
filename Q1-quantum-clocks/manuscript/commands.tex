@@ -1,0 +1,30 @@
+% Vector diagrams, shared by the two LaTeX entry points.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\definecolor{qn}{HTML}{213E5B}
+\definecolor{qt}{HTML}{006862}
+\definecolor{qr}{HTML}{AD422B}
+\definecolor{qg}{HTML}{556471}
+\tikzset{
+  qfig/.style={x=1cm,y=1cm,line cap=round,line join=round,
+   font=\sffamily\small,text=qn,inner sep=1.5pt,>=Stealth},
+  qhead/.style={font=\small\sffamily\bfseries,align=center},
+  qnote/.style={font=\footnotesize\sffamily,align=center},
+  qguide/.style={draw=qg!75,line width=.45pt},
+  qarrow/.style={-{Stealth[length=2mm,width=1.5mm]}},
+  travel/.style={postaction={decorate},decoration={markings,
+      mark=at position #1 with {\arrow{Stealth[length=2.5mm,width=2mm]}}}}
+}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\id}{\mathbf{1}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\M}{\widehat M}
+\newcommand{\E}{\mathrm E}

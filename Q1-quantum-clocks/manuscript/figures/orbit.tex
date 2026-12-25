@@ -1,0 +1,55 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[qfig]
+ \node[qhead] at (0,2.88) {(a) One return};
+ \node[qhead] at (5.24,2.88) {(b) Left orbit};
+ \node[qhead] at (10.42,2.88) {(c) Right orbit};
+ % Unwrapped global time. Both internal branches follow this same orbit.
+ \fill[qn!3] (-1.55,-1.78) -- (-1.55,1.78) arc (180:0:1.55 and .44) --
+   (1.55,-1.78) arc (0:-180:1.55 and .44) -- cycle;
+ \draw[qn!70,semithick] (-1.55,-1.78)--(-1.55,1.78) (1.55,-1.78)--(1.55,1.78);
+ \draw[qn!55,dashed] (-1.55,-1.78) arc (180:0:1.55 and .44);
+ \draw[qn!70,semithick] (-1.55,-1.78) arc (180:360:1.55 and .44);
+ \draw[qn!70,semithick,fill=qt!4] (0,1.78) ellipse (1.55 and .44);
+ \foreach \h in {-1.78,1.78}{
+  \draw[qt!60,densely dashed] (0,\h) ellipse (1.03 and .29);
+ }
+ \draw[qguide,densely dashed] (1.03,-1.78) -- (1.03,1.78);
+ \draw[qn,qarrow] (-1.94,-1.84)--(-1.94,2.12) node[above] {$t$};
+ \foreach \h/\lbl in {-1.78/0,1.78/2\pi}{
+   \draw[qn] (-2.03,\h)--(-1.85,\h);
+   \node[left,qnote] at (-2.01,\h) {$\lbl$};
+   % Mark the events after drawing their common orbit.
+ }
+ \draw[qt,line width=1.35pt] plot[domain=0:360,samples=95,smooth]
+    ({1.03*cos(\x)},{-1.78+3.56*(\x/360)+.29*sin(\x)});
+ \draw[qt,line width=1.35pt,qarrow] plot[domain=116:141,samples=12,smooth]
+    ({1.03*cos(\x)},{-1.78+3.56*(\x/360)+.29*sin(\x)});
+ \foreach \h in {-1.78,1.78}{
+   \filldraw[qr,draw=white] (1.03,\h) circle (.103);
+ }
+ \draw[qguide] (-.47,.94) -- (-.15,.72) -- ({1.03*cos(269)},{-1.78+3.56*(269/360)+.29*sin(269)});
+ \node[qnote,anchor=east] at (.28,1.13) {$D,\ D+1$};
+ \foreach \xo/\dir in {5.24/1,10.42/-1}{
+  \begin{scope}[shift={(\xo,0)}]
+    \filldraw[draw=qn!75,fill=qn!2,line width=.7pt] (0,0) circle (1.94);
+    \draw[qt!80,densely dashed,semithick] (0,0) circle (1.25);
+    \foreach \a in {0,180}{
+     \draw[qt,line width=1.15pt,travel=.53] (\a+20*\dir:1.25) arc[start angle=\a+20*\dir,delta angle=140*\dir,radius=1.25];
+    }
+    \draw[qguide,densely dotted] (-1.25,0) -- (1.25,0);
+    \fill[qn] (0,0) circle (.048);
+    \draw[qn,qarrow] (0,0)--(46:1.22) node[pos=.54,above left,inner sep=.3pt] {$R$};
+    \filldraw[fill=qr,draw=white,thick] (1.25,0) circle (.115);
+    \draw[qr,line width=1.1pt,fill=white] (-1.25,0) circle (.095);
+    \node[qnote] at (1.59,0) {$+b$};
+    \node[qnote] at (-1.59,0) {$-b$};
+  \end{scope}
+ }
+ \node[qnote] at (5.24,-2.36) {$\mathcal A_L(b)-\mathcal A_L(-b)$};
+ \node[qnote] at (10.42,-2.36) {$\mathcal A_R(b)-\mathcal A_R(-b)$};
+\end{tikzpicture}
+\caption{Clock geometry in global AdS$_3$. (a) Both internal branches follow the same unperturbed orbit. After $2\pi$ in boundary time the packet returns to its launch position at a later event. (b,c) On a spatial slice the solid and open markers give the two launch points at fixed radius $R$. Compare these points at fixed direction of motion, then repeat for the opposite orientation. Each difference is normalized separately in \eqref{contrasts}. Distances in the compactified diagrams are schematic.}
+\label{fig:orbit}
+\end{figure}
+\FloatBarrier

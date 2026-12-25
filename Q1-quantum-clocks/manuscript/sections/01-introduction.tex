@@ -1,0 +1,78 @@
+\section{Introduction}
+
+\subsection{Gravity, clocks and quantum information}
+
+What must we know about a quantum source to predict the reading of a clock in its gravitational field? In classical gravity we can integrate the proper time along the worldline once we know the metric. A quantum clock gives us a way to ask the question in terms of a measurement. Prepare a superposition of two energy levels. The two components accumulate phase at different rates, so their relative phase serves as the hand of the clock. Recombining them in an interferometer can reveal a difference in elapsed proper time \cite{zych}.
+
+Holography makes the question particularly sharp. The boundary theory specifies how to prepare a bulk particle and measure its energy. The same theory relates energy density to entanglement through the first law. For a single interval in a two-dimensional conformal field theory (CFT), the change in the stress one-point function fixes the first variation of the entanglement entropy about the vacuum \cite{first}. The connection between this law and the linearized gravitational equations is central to the reconstruction of geometry from entanglement \cite{gravfirst}. It is natural to ask how far the same data take us in predicting an individual clock reading.
+
+We study a clock on a circular orbit in global AdS$_3$. An advantage of this setting is that a freely propagating packet can return to its initial mode after one period. The clock can thus be compared with itself after an additional orbit. At finite width, the measured phase depends on the interaction of two extended wavefunctions. Its interpretation as a gravitational redshift requires a limit in which the clock becomes a localized probe.
+
+\subsection{Two sources with the same boundary stress}
+
+Consider two ways to prepare a single scalar particle in the four modes of Fig.~\ref{fig:preparations}. The two digits in each mode label give the left and right excitation levels in the boundary theory. Together they fix the energy and angular momentum of that mode. In the coherent state $\ket{\mathcal G}$ the four amplitudes have equal magnitude, with a relative minus sign on $\ket{11}$. In the incoherent mixture $X_0$ each mode has probability $1/4$ and the coherences vanish.
+
+\input{figures/preparations}
+
+The two sources thus agree on the full joint distribution of energy and angular momentum. The choice of the minus sign has a further consequence. When either chiral sector is traced out, the two contributions to the off-diagonal entry of the remaining density matrix cancel. In either preparation each chiral reduction is maximally mixed. Hence even the expectation value of the boundary stress tensor agrees at every point. Now prepare the particle with probability $p$ and the vacuum otherwise. For \emph{every} single interval, the two preparations give the same derivative of the von Neumann entropy with respect to $p$ at $p=0$.
+
+A clock can nevertheless distinguish the preparations. To see the physical reason, consider two modes that differ by one left excitation. Their energy and angular momentum differ by the same amount. The resulting interference pattern rotates with the clock, so its contribution need not average to zero over a period. The strength of this contribution depends on the right excitation. The two terms that cancel in the reduced density matrix can therefore enter the clock reading with different weights. We isolate their effect by comparing launches from opposite points on the orbit.
+
+\subsection{Main results}
+
+We work in units of the AdS radius with $G=G_N=3/(2c)$. The source is a scalar $O$ of dimension two. Each clock branch is a distinct scalar $P_a$ of dimension $a\ge2$. For the mixed global primary of free dimension $a+2+n+m$ and spin $n-m$, write the connected shift as $G\gamma_{nm}+o(G)$. For scalars minimally coupled to Einstein gravity we find
+\begin{equation}
+ \displaystyle
+ \gamma^{\E}_{nm}=-8(r+1)(a+r)
+ \left(1-\frac{\delta_{nm}}{a+2r+1}\right),\qquad r=\min(n,m).
+ \label{tower}
+\end{equation}
+In a degenerate sector this is the expectation of the first-order mixing matrix in the vector selected by the leading operator product expansion (OPE). It is an eigenvalue for an isolated tower. The positive correction at $n=m$ weakens the binding. For example, at $r=0$ the shift changes from $-8Ga$ on the trajectory to $-8Ga^2/(a+1)$ at spin zero.
+
+The clock uses branches of adjacent dimensions $D,D+1$ and a common phase reference. Its branches start in one-particle ground states. A global conformal transformation gives them the same circular orbit. We compute the phase from a weighted sum of the primary shifts in \eqref{tower}. One choice of source makes the entire orbital contrast depend on the spin-zero correction. A different combination of measurements with the clock at rest eliminates all contact terms of Mellin degree at most one, even when their coefficients differ between branches.
+
+For the two sources in Fig.~\ref{fig:preparations} the contrast persists as the probe becomes pointlike. Observing this contrast reveals correlations. Certifying entanglement requires a quantitative bound. We derive the maximum of a calibrated combination of clockwise and counterclockwise readings over states separable between the two chiral sectors. A different state in the same four-mode subspace exceeds this bound. We then recover the same clock statistic from the first variations of four boundary interval R\'enyi-2 entropies and the calibrated clock response.
+
+\subsection{Relation to prior work and scope}
+
+The bulk interpretation of anomalous dimensions as interaction energies underlies the AdS Hamiltonian approach \cite{fkps}. Conical defects and large-spin binding in two dimensions have been studied using gravity, Virasoro symmetry and the light-cone bootstrap \cite{fkw,bcm,regge,kusuki}. Kraus, Sivaramakrishnan and Snively \cite[Secs.~4.2--4.3]{kss} obtained the spin-independent expression in \eqref{tower} without its Kronecker term. Section~\ref{sec:projection} compares their inversion result with our projection of the Einstein exchange \cite{spin,perl}. We verify the trajectory at each nonzero spin, including spin one, and determine the exceptional spin-zero term. Equation~\eqref{spectraltest} shows why adjusting the two contact coefficients cannot restore the extrapolation at all levels.
+
+Loganayagam and Wadhwa \cite[Secs.~5.3, 6.8--6.9]{lw} reconstruct a bulk Hamiltonian in a nonrelativistic expansion. Their Eq.~(6.120) gives the logarithmic part of the local gravitational interaction in two spatial dimensions. At the end of Sec.~6.8 they identify a separate boundary-dependent response needed for the full AdS$_3$ energy. Their finite-spin comparison, including Eqs.~(6.126) and (6.137), concerns the local contribution through second post-Newtonian order at generic dimension. Equation~\eqref{tower} uses the full AdS$_3$ exchange at fixed external dimensions.
+
+Tree-level supergravity on $\mathrm{AdS}_3\times S^3$ also gives low-spin two-particle data. Examples include the lowest-twist anomalous dimensions extracted by {\v C}eplak et al.\ \cite{ceplak} and the tensor-multiplet mixing problem studied by Aprile and Santagata \cite{aprile}. Our calculation isolates the Einstein exchange between two distinct scalars without assuming supersymmetry or a compactification spectrum.
+
+Smith and Ahmadi \cite{smith} studied a time-dilation correction from a superposition of the clock's momenta. Here the clock preparation is held fixed as we vary the quantum source. Jafferis and Lamprou \cite{observer} gave a boundary prescription for an observer's proper time along a bulk worldline. Our return protocol gives access to a phase at finite packet width as well as to its point-probe limit.
+
+Gravity can generate entanglement between clocks \cite{castro} or between two masses in interferometers \cite{bose,mv}. The correlations probed here are already present in the two chiral descendant spaces of a single global module \cite{das}. Throughout, the bipartition used to define separability is the left--right factorization of that module. The spatial intervals enter only in the reconstruction of the observable.
+
+\paragraph{Assumptions.} We use a parity-invariant large-$c$ theory with a generalized free limit, standard scalar quantization and unit two-point functions. We keep the connected tree contribution at fixed levels and dimensions. In the Einstein calculation there is no independent mixed matter interaction or extra exchanged field. The family in Sec.~\ref{sec:mellin} permits two contact coefficients per branch. These restrictions require physical input beyond large $c$.
+
+We assume $D\ge2$, coherent preparation and recombination, conserved branch labels in flight, matched end operations and no resonant order-$\sqrt G$ evolution in the selected sector. We hold the number of returns fixed as $G\to0$. Certification requires trusted support on four source levels, a known source fraction, calibrated gains and control of systematic errors. It applies to the conditional single-particle state. We give no bound on higher-order quantum-gravity corrections.
+
+\subsection{Organization of the paper}
+
+Table~\ref{tab:glossary} collects the main notation. Sections~\ref{sec:mellin}--\ref{sec:projection} determine the binding energies from the mixed four-point function. Sections~\ref{sec:clock} and \ref{sec:sum} relate them to return phases and derive the sum rule. Readers interested primarily in the measurement can start with Sec.~\ref{sec:clock} and use \eqref{tower} as input. Sections~\ref{sec:witness}--\ref{sec:replica} give the entanglement test, the fixed-stress example and the boundary reconstruction. Sections~\ref{sec:point} and \ref{sec:discussion} discuss the point limit and its implications. Appendices~\ref{app:bulk}--\ref{app:numeric} contain the exchange calculation, low-spin diagnostics, all-level projection, radial comparison and convergence checks.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Notation for the spectrum, the source and the clock. All lengths are in AdS units.}
+\label{tab:glossary}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+Symbols & Meaning & Definition or use\\
+\midrule
+$a$ and $D,D+1$ & Clock field dimension and its two chosen values & Sec.~\ref{sec:clock}\\
+$n,m$ & Primary labels, with spin $n-m$ and radial level $r=\min(n,m)$ & Eq.~\eqref{tower}\\
+$\gamma_{nm}$ & Projected energy shift in units of $G$ & Eq.~\eqref{decomp}\\
+$k,j$ & Left and right excitation levels of the source & Sec.~\ref{sec:clock}\\
+$v_{kj}(a)$ & Return matrix element for a clock at rest & Eq.~\eqref{rest}\\
+$f_{kj}$ & Difference $v_{kj}(D+1)-v_{kj}(D)$ & Eq.~\eqref{phase}\\
+$b,R$ & Signed boost parameter and orbital radius & Sec.~\ref{sec:witness}\\
+$g_0,g_1$ & Gains conditioned on the other chiral level & Eq.~\eqref{gain}\\
+$C_L,C_R$ & Normalized contrasts for the two orbital orientations & Eq.~\eqref{contrasts}\\
+$S_D$ & Sum of the two calibrated contrasts & Eq.~\eqref{identity}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\FloatBarrier

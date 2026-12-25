@@ -1,0 +1,41 @@
+\section{Gravitational binding energies at arbitrary spin}\label{sec:projection}
+The first-order shift of a scaling dimension leaves a logarithm when the corresponding power of the cross ratio is expanded in $G$. This gives a direct route from the correlator to the projected spectrum. We extract the logarithm before separating the contributions of different spins.
+
+Write $\F_a=H(z,\bar z)\log u+\text{regular}$ near $z=\bar z=0$. Closing the $s$ contour to the right is clockwise. The double poles at $s=\nu\in\mathbb N_0$ give $H=\sum_{\nu\ge0}u^\nu h_\nu(v)$, with
+\begin{align}
+ h_\nu(v)={}&-\frac{4a(2-\delta_{\nu0})}{v^2}-\frac{4a\nu(\nu+1)}v\notag\\
+ &-\int_t\frac{v^{t-2}\Gamma(t+\nu)^2\Gamma(2-t)\Gamma(a-t)}
+                      {(\nu!)^2\Gamma(a)}\,\M_a(\nu,t).
+ \label{log}
+\end{align}
+The first line comes from the explicit terms of \eqref{family}. Dropping it would change even the ground-state shift.
+
+Set $L=a+2$. The holomorphic global blocks and their generalized free coefficients are
+\begin{equation}
+ K_n(z)=z^n{}_2F_1(n+2,n+2;L+2n;z),\qquad
+ p_n=\frac{(2)_n(a)_n}{n!(L+n-1)_n}.
+ \label{blocks}
+\end{equation}
+Here $(x)_n$ denotes a rising factorial. The tensor product of the two positive-energy modules gives $(1-z)^{-2}=\sum_n p_n K_n(z)$. Equivalently, insert \eqref{blocks} and compare each coefficient with $k+1$. A dimension shift at fixed spin shifts each weight by half as much. Consequently
+\begin{equation}
+ H=\tfrac12\sum_{n,m\ge0} p_n p_m\gamma_{nm}K_n(z)K_m(\bar z).
+ \label{decomp}
+\end{equation}
+Corrections to OPE coefficients carry no single logarithm at this order. We assume ordinary first-order perturbation theory in the projected channel, including degenerate perturbation theory where needed.
+
+\paragraph{All levels.} Appendix~\ref{app:proof} proves \eqref{tower} by determining the finite set of blocks left over at each antiholomorphic Taylor order. For example
+\begin{align}
+ \gamma^{\E}_{00}&=-\frac{8a^2}{a+1}, &\gamma^{\E}_{n0}&=-8a\quad(n\ge1),\notag\\
+ \gamma^{\E}_{11}&=-\frac{16(a+1)(a+2)}{a+3},&
+ \gamma^{\E}_{n1}&=-16(a+1)\quad(n\ge2).
+\end{align}
+At fixed $r$, the two arms of a radial family in Fig.~\ref{fig:lattice} have the same shift away from their common endpoint. At that endpoint the spin vanishes and the correction in \eqref{tower} reduces the magnitude of the binding. The allowed contact terms have a different pattern of support and level dependence.
+
+\input{figures/spectrum}
+
+\paragraph{Comparison with inversion.} With $C_2(h)=h(h-1)$, Eq.~(4.32) of \cite{kss} gives the order-$1/c$ shift
+\[
+ -\frac{12}{c}\big[C_2(h_1+h_2+r)-C_2(h_1)-C_2(h_2)\big]
+ =-8G(r+1)(a+r)
+\]
+for $h_1=1$, $h_2=a/2$ and $r=\min(n,m)$. This also agrees with the leading Virasoro mean-field trajectory \cite[Eq.~(1.8)]{regge}. Section~4.3 of \cite{kss} argues from spin analyticity for an extrapolation to all spins. Lorentzian inversion requires the Regge arcs to vanish \cite[Sec.~3, Eq.~(3.20)]{ch}. Its usual guarantee for a full unitary correlator is $|n-m|>1$, and an individual exchange can require stronger conditions. The direct projection confirms the trajectory down to spin one. At spin zero the extrapolation misses $8G(r+1)(a+r)/(a+2r+1)$ for this correlator. Appendix~\ref{app:cone} explains the bulk comparison.

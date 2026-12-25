@@ -1,0 +1,54 @@
+\section{Convergence and reproducibility}\label{app:numeric}
+For $j\le1$ let $V_{a,j}$ be the largest absolute $\gamma_{nm}$ with $0\le m\le j$ and $0\le n\le j+2$. At larger $n$ only the constant off-diagonal Einstein value survives. Positivity of the probabilities in \eqref{rest} implies $|v_{kj}(a)|\le V_{a,j}$. If $g_j^{[N]}$ retains $0\le k<N$, then
+\begin{align}
+ |g_j-g_j^{[N]}|&\le \frac{(V_{D,j}+V_{D+1,j})x^N}{8}
+ \left[\frac{(N+1)(N+2)}{1-x}+\frac{(2N+3)x}{(1-x)^2}
+       +\frac{x(1+x)}{(1-x)^3}\right].
+ \label{tail}
+\end{align}
+This sums the absolute geometric tail with its quadratic prefactor. At $D=20$, $x=1/5$, $N=160$ it is below $5\times10^{-106}$ for either gain at $\xi=0,\pm1$. The plots use $N=320$ through $R=1.8$. These bounds apply to truncation, separately from rounding and higher orders in $G$.
+
+\paragraph{Enclosing the witness.} For $|\xi|\le1$ it suffices to check the endpoints of the gap as explained in Sec.~\ref{sec:graph}. At $\xi=\pm1$ the gains are positive and ordered. Apply the tail bounds to each rational partial sum, then interval arithmetic to $g_+,g_-,c_*$ in \eqref{sharp}. For a nonnegative rational $r$, bracket its square root by $n/10^{36}$ and $(n+1)/10^{36}$ with $n=\lfloor\sqrt{\lfloor 10^{72}r\rfloor}\rfloor$. The lower bounds on the endpoint gaps are $0.112252629847$ and $0.113391015269$ in order of increasing $\xi$.
+
+\paragraph{The zero of $g_0$.} For Einstein exchange
+\[
+ f_{k0}+8=\frac{8(2)_k}{(D+1)(D+2)_k}\frac{1-Dk}{D+2+k}.
+\]
+It is positive at $k=0$ and negative at $k\ge1$. For $D\ge4$ its magnitude decreases strictly from $k=1$ onwards since $D^2 k-3D-1>0$. Thus $g_0(x)$ has positive constant term and strictly negative higher coefficients. At the two rational endpoints in Sec.~\ref{sec:witness}, the $N=160$ sums are respectively $>3.74\times10^{-14}$ and $<-2.93\times10^{-14}$, with tails below $4\times10^{-38}$. This proves existence and uniqueness for $D=20$.
+
+\paragraph{Interchanging the point limit and the sum.} For $j=0,1$ use \eqref{casimir} in \eqref{rest}. The remainder after $-8a(j+1)$ contains only $n\le m\le j$. For $n=m$ the correction is bounded uniformly in $a$. The only other pair is $n=0,m=1$, with an $O(a)$ correction multiplied by $\pi_{k0}=(2)_k/(a+2)_k\le2/(a+2)$ for $k\ge1$. At $k=0$ the difference across branches is bounded directly by \eqref{center} and rationality. Thus $f_{kj}$ is uniformly bounded in $D,k$ for these columns. A polynomial times $x^k$ dominates the series, giving $g_0\to0$, $g_1\to1$ at every fixed $0\le x<1$.
+
+\subsection{Checks independent of the all-level projection}
+For each $0\le\nu\le\min(k,j)$ form the polynomial
+\[
+ P_\nu(t)=(t)_\nu^2(2-t)_{k-\nu}(2-t)_{j-\nu}.
+\]
+Multiply by $\M_a(\nu,t)$, remove the simple pole at $t=1$ by division and expand the remaining polynomial in $(t)_h$. The $1/t$ pole cancels for $\nu\ge1$ and the exchange numerator vanishes for $\nu=0$. With weight $\Gamma(t)^2\Gamma(2-t)\Gamma(a-t)/\Gamma(a)$ the moments of $(t)_h$ and $1/(t-1)$ are
+\[
+ \frac{(2)_h(a)_h}{a(a+1)(a+2)_h},\qquad
+ \frac1{a(a-1)} .
+\]
+Use the minus sign of \eqref{log}, divide by $(\nu!)^2(k-\nu)!(j-\nu)!$ and add the two explicit pieces. This extraction uses neither the rational continuation in Appendix~\ref{app:proof} nor a fit to bulk data. A triangular inversion of \eqref{decomp} gives the entries in the first two rows of Table~\ref{tab:checks}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact arithmetic checks in the accompanying code. The last two rows test intermediate identities separately.}
+\label{tab:checks}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Exact rational comparison & Cases passed\\
+\midrule
+Einstein projected entries, $0\le n,m\le12$, ten dimensions & 1,690\\
+Constant and linear contact entries tested for spin support & 3,380\\
+Bulk radial integrals versus both boundary extractions & 270\\
+Return entries from the first two columns, $\xi=0,\pm1$ & 2,220\\
+Contact-independent phase sums, $0\le j\le6$ & 224\\
+Individual Barnes factors in \eqref{rational} & 20,970\\
+Trajectory subtraction in \eqref{projectedcorrection} & 495\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Numerical contours.} At $a=2,3,7,20,21$ and $z=0.21+0.12\ii,\ 0.31+0.19\ii$ we integrated the contact expression \eqref{contactrep} and the subtracted correlator \eqref{family} separately. We also tested $\F_a(1/u,v/u)=u^2\F_a(u,v)$. With vertical spacings $0.055,0.041$ and cutoffs $16,20$, the largest observed absolute discrepancy across refinement, representation and crossing checks was below $4\times10^{-12}$. As a separate check we moved all three contact contours to $\Re t<1$ and varied the subtracted contours. These numerical tests concern the contour translation and give no uniform error estimate.
+
+\paragraph{Code and verification.} The accompanying repository contains the Python programs in \texttt{scripts/} and reference outputs in \texttt{verification/expected/}.\CodeArchiveCitation For $a=20,21$ we compare both columns to direct Mellin extraction through $k=160$, and for $a=2,3,4,5$ through $k=11$. The series use Appendix~\ref{app:proof} beyond these ranges. The file \texttt{lean/Clocks.lean} contains seven algebraic statements and seven bounded tests. The proof inventory in \texttt{lean/README.md} gives their hypotheses and ranges. The contour arguments, the all-level proof and the physical protocol remain outside its scope.

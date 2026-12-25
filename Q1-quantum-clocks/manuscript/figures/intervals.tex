@@ -1,0 +1,34 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[qfig]
+ \foreach \xc/\angle/\widthlab/\result/\colr/\letter in
+   {0/90/{\pi/2}/{B_{\rm ent}(1)=M}/qt/a,7.92/60/{\pi/3}/{B_{\rm ent}(1/2)=M-S/8}/qr/b}{
+  \begin{scope}[shift={(\xc,0)}]
+    \node[qhead] at (0,2.17) {(\letter) Half-width $\alpha=\widthlab$};
+    \foreach \xx/\az/\lab in {-1.84/180/{\pi},1.84/0/{0}}{
+     \begin{scope}[shift={(\xx,0)}]
+      \fill[qn!2] (0,0) circle (1.21);
+      \fill[\colr!9] (0,0) -- (\az-\angle:1.21) arc[start angle=\az-\angle,delta angle=2*\angle,radius=1.21] -- cycle;
+      \draw[qn!50,line width=.78pt] (0,0) circle (1.21);
+      \draw[qguide,dashed] (-1.21,0)--(1.21,0);
+      \draw[qguide] (\az-\angle:1.21)--(0,0)--(\az+\angle:1.21);
+      \draw[\colr,line width=2.2pt] (\az-\angle:1.21) arc[start angle=\az-\angle,delta angle=2*\angle,radius=1.21];
+      \foreach \sign in {-1,1}{
+       \filldraw[fill=white,draw=\colr,line width=.8pt] (\az+\angle*\sign:1.21) circle (.066);
+      }
+      \fill[qn] (\az:1.21) circle (.076);
+      \node[qnote] at (0,1.56) {$\theta=\lab$};
+      \draw[\colr,semithick] (\az:.39) arc[start angle=\az,delta angle=\angle,radius=.39];
+      \node[qnote,text=\colr] at (\az+.5*\angle:.68) {$\alpha$};
+     \end{scope}
+    }
+    \node at (0,0) {\large $-$};
+    \draw[qn!50] (-2.42,-1.48)--(2.42,-1.48);
+    \node[text=\colr] at (0,-1.89) {$\result$};
+  \end{scope}
+ }
+\end{tikzpicture}
+\caption{Four boundary intervals reconstruct the calibrated signal. Each thick arc has angular size $2\alpha$. The open markers are its endpoints and the solid marker is its centre. At each width subtract the R\'enyi-2 response at $\theta=0$ from that at $\theta=\pi$ and normalize as in \eqref{Bent}. The half-circle pair isolates $M$. The shorter pair determines the additional information needed for $S$. The radial guides indicate angles only.}
+\label{fig:intervals}
+\end{figure}
+\FloatBarrier

@@ -1,0 +1,21 @@
+% Optional journal build. Obtain jheppub.sty and JHEP.bst directly from SISSA.
+% https://jhep.sissa.it/jhep/help/JHEP_TeXclass.jsp
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsmath,amssymb,graphicx,booktabs,etoolbox,microtype,placeins}
+\input{metadata}
+\input{commands}
+\title{\PaperTitle}
+\ifdefempty{\AuthorName}{}{\author{\AuthorName}}
+\ifdefempty{\AuthorAffiliation}{}{\affiliation{\AuthorAffiliation}}
+\ifdefempty{\AuthorEmail}{}{\emailAdd{\AuthorEmail}}
+\ifdefempty{\ArxivID}{}{\arxivnumber{\ArxivID}}
+\newcommand{\JournalAbstract}{}
+\abstract{\input{abstract}}
+\keywords{\PaperKeywords}
+\begin{document}
+\maketitle
+\input{body}
+\bibliographystyle{JHEP}
+\bibliography{refs}
+\end{document}

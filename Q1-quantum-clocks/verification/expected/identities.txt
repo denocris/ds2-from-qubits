@@ -1,0 +1,3 @@
+Symbolic identities passed: static metric, gauge, contact reduction, meromorphic shifts,
+published amplitude, both explicit subtractions, replica derivatives, VMFT coefficient.
+Published conventions, KSS, witness spectrum and lowest-family overlap passed.

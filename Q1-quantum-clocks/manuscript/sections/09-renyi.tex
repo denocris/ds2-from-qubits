@@ -1,0 +1,30 @@
+\section{Holographic reconstruction of the clock observable}\label{sec:replica}
+The first variations of the interval von Neumann entropies agree for the entire family \eqref{familyX}. The response of the interval purity gives access to different information. We show how to extract the two quantities $M$ and $S$ that enter the clock statistic for \emph{any} state in the four-mode subspace. This requires two interval widths and two centres, as illustrated in Fig.~\ref{fig:intervals}.
+
+Let $D_2(\alpha,\theta)=\partial_p S_2(\rho_{p,A})|_{0^+}$ for an interval $A$ of half-width $\alpha$ centred at $\theta$, where $S_2=-\log\tr\rho_A^2$. Expanding the purity gives
+\[
+ D_2=2\left[1-\frac{\tr(\rho_{0,A}X_A)}{\tr\rho_{0,A}^2}\right].
+\]
+\input{figures/intervals}
+
+Excited-state R\'enyi entropies on a circle can be expressed in terms of CFT correlators \cite{alcaraz}. The derivative at $p=0$ selects a single excited sheet of the two-sheeted cover \cite{herzog,desc}. At centre zero introduce $q=1-\cos\alpha$, $A_q=1-q/2$, $u_q=-q/\sqrt2$, $y_q=q(q-1)/2$. For the holomorphic ket coordinate $z$ and the inverse bra coordinate $\zeta$ set
+\[
+ F(z)=\sqrt{\frac{1-z e^{-\ii\alpha}}{1-z e^{\ii\alpha}}},\qquad
+ J(\zeta)=e^{-\ii\alpha}\sqrt{\frac{1-\zeta e^{\ii\alpha}}{1-\zeta e^{-\ii\alpha}}}.
+\]
+The branches approach $1$ and $e^{-\ii\alpha}$ at their respective origins, on the same sheet. At weight one the transformed chiral two-point function has expansion
+\begin{equation}
+ \frac{-F'(z)J'(\zeta)}{[F(z)-J(\zeta)]^2}
+ =A_q[1-q(z+\zeta)+2(1+y_q)z\zeta]+\cdots .
+ \label{kernel}
+\end{equation}
+The omitted terms have degree at least two in either variable. Divide each first derivative by $\sqrt2$ for the normalized descendant. A rotation by $\pi$ reverses the off-diagonal entries. The chiral matrices at $0,\pi$ are therefore $L_\pm=A_q(\id+y_qP\pm u_q\sigma_x)$ and the full ratio is $\tr[X(L_\pm\otimes L_\pm)]$. The odd difference isolates
+\begin{align}
+ B_{\rm ent}(q)&=\frac{D_2(\alpha,\pi)-D_2(\alpha,0)}{4A_q^2u_q}
+       =M+y_q S,\label{Bent}\\
+ S_D&=g_0 B_{\rm ent}(1)+8(g_1-g_0)
+       [B_{\rm ent}(1)-B_{\rm ent}(1/2)] .\label{identity}
+\end{align}
+The two half-widths $\pi/2$ and $\pi/3$ give $q=1$ and $q=1/2$, respectively. At the first width $y_q=0$, so the normalized difference isolates $M$. At the second it is $M-S/8$, which supplies the conditional correlation $S$. Thus four spatial entropy derivatives and calibrated gains reconstruct the leading clock statistic for every state in the prepared subspace. This equality does not equate spatial entropy to chiral entanglement.
+
+\paragraph{A second witness.} Let $Z=\id-2P$. Then $M-2S=\av{\sigma_x\otimes Z+Z\otimes\sigma_x}$. Its absolute value is at most one on product states by Cauchy--Schwarz on the two Bloch vectors and hence on separable mixtures. Equation~\eqref{Bent} gives $M-2S=2\lambda$ for $X_\lambda$. The two-width test therefore certifies this family for $\lambda>1/2$. This is a sufficient condition. It is distinct from the test on $\ket\psi$ in \eqref{numbers}.
