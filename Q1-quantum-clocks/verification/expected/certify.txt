@@ -1,3 +1,0 @@
-xi -1 margin strictly above 0.112252629847
-xi 0 margin strictly above 0.112822048567
-xi 1 margin strictly above 0.113391015269

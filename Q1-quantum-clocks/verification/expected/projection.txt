@@ -1,3 +1,0 @@
-Barnes unit factors in (C.3): 20970
-Low-spin residual: both contact directions and pole part at 11 dimensions.
-Projected trajectory subtractions: 495

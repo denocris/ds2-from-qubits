@@ -1,3 +1,0 @@
-Ordered dimension pairs: 64 levels 0 through 6
-Exact matches: 3136 including 2304 with min(n,m) > 0
-Conical part, lowest-family overlap, projection and interchange verified on this grid.
