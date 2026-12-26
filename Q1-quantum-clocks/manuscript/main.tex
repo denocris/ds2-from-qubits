@@ -1,55 +1,65 @@
 % Public preprint. Run latexmk -pdf main.tex from this directory.
 \documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=24mm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,a4wide}
-\usepackage{amsmath,amssymb,graphicx,booktabs,microtype}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx}
+\usepackage{tikz,capt-of,etoolbox,placeins}
+\usepackage[labelsep=period]{caption}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[hidelinks,bookmarksnumbered,unicode]{hyperref}
-\usepackage{bookmark,etoolbox,placeins}
-\usepackage[titles]{tocloft}
-\usepackage[font=small,labelfont=bf,labelsep=period,skip=6pt]{caption}
-\setlength{\textfloatsep}{15pt plus 3pt minus 3pt}
-\setlength{\intextsep}{14pt plus 2pt minus 2pt}
-\renewcommand{\topfraction}{.90}
-\renewcommand{\bottomfraction}{.80}
-\renewcommand{\textfraction}{.10}
-\clubpenalty=5500
-\widowpenalty=5500
-\displaywidowpenalty=5000
-% Keep the two-paragraph abstract and contents together on the title page.
-\makeatletter
-\patchcmd{\@maketitle}{\null\vskip 2em}{}{}{}
-\makeatother
-\setlength{\cftbeforesecskip}{0pt}
-\renewcommand{\cftsecfont}{\normalfont\small}
-\renewcommand{\cftsecpagefont}{\normalfont\small}
-\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\definecolor{bluegreen}{rgb}{0.02,0.28,0.33}
+\definecolor{copper}{RGB}{146,71,22}
 \input{metadata}
+\usepackage[colorlinks,linkcolor=bluegreen,citecolor=bluegreen,urlcolor=bluegreen,
+ pdfauthor={\AuthorName},pdftitle={\PaperTitleText},pdfkeywords={\PaperKeywords}]{hyperref}
 \input{commands}
-\hypersetup{pdftitle={\PaperTitleText},pdfauthor={\AuthorName},pdfkeywords={\PaperKeywords}}
+\colorlet{qt}{bluegreen}
+\colorlet{qr}{copper}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.1pt}
+\raggedbottom
 \numberwithin{equation}{section}
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{2}
-\setlength{\emergencystretch}{1.5em}
-\raggedbottom
-\title{\bfseries\PaperTitle}
-\author{\AuthorName
-  \ifdefempty{\AuthorAffiliation}{}{\\\small\AuthorAffiliation}%
-  \ifdefempty{\AuthorEmail}{}{\\\small\href{mailto:\AuthorEmail}{\texttt{\AuthorEmail}}}}
-\date{\PaperDate}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.0em}}
+\makeatother
+\pretocmd{\appendix}{\clearpage}{}{}
+
 \begin{document}
 \pdfbookmark[1]{Abstract}{abstract}
-\maketitle
+\begin{center}
+{\LARGE\bfseries\patchcmd{\PaperTitle}{\\}{\\[3pt]}{}{}\PaperTitle\par}
+\vspace{1.15em}
+{\large \AuthorName\par}
+\vspace{.3em}
+{\small\itshape \AuthorAffiliation\par}
+{\small\href{mailto:\AuthorEmail}{\texttt{\AuthorEmail}}\par}
+\vspace{.55em}
+{\small \PaperDate\par}
+\end{center}
 \begin{abstract}
 \input{abstract}
-\par\smallskip\noindent\textbf{Keywords.} \PaperKeywords.
 \end{abstract}
-{\small\setlength{\baselineskip}{11.1pt}\tableofcontents}
+
+\noindent\resizebox{\linewidth}{!}{\small\textbf{Keywords.}\quad \PaperKeywords.}
+\par
+{\small\tableofcontents}
+\clearpage
 \input{body}
+\clearpage
 \phantomsection
 \addcontentsline{toc}{section}{References}
-\renewcommand{\bibfont}{\normalfont\normalsize\interlinepenalty=10000\raggedright}
-\setlength{\bibsep}{8pt}
+% Keep Q1's bibliography entries, links and citation numbering.
+\begingroup\small
+\renewcommand{\bibfont}{\normalfont\small\interlinepenalty=10000\raggedright}
+\setlength{\bibsep}{2pt}
 \bibliographystyle{preprint}
 \bibliography{refs}
+\endgroup
 \end{document}
