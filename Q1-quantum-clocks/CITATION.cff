@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the paper. For calculations or proof files, identify the release or commit used."
 title: "Quantum Clocks in AdS3 — Reproduction code and formal checks"
 type: software
+version: "1.0.0"
 authors:
   - family-names: "De Nobili"
     given-names: "Cristiano"
@@ -22,4 +23,5 @@ preferred-citation:
       affiliation: "Critiqality"
       email: "cristiano@critiqality.ai"
   year: 2026
+  doi: "10.5281/zenodo.25668652"
   notes: "Preprint dated 21 December 2026."

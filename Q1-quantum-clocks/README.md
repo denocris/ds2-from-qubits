@@ -1,5 +1,7 @@
 # Gravitational Time Dilation as a Probe of Quantum Entanglement in AdS₃
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25668652.svg)](https://doi.org/10.5281/zenodo.25668652)
+
 **Cristiano De Nobili** · Critiqality · [cristiano@critiqality.ai](mailto:cristiano@critiqality.ai)  
 Preprint · 21 December 2026
 
