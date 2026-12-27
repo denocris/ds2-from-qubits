@@ -1,0 +1,219 @@
+@[reducible] def Bell.Cyclic.Region : Nat → Type :=
+fun k => Fin (2 * k + 1) → Prop
+def Bell.Cyclic.sub : {k : Nat} → Bell.Cyclic.Region k → Bell.Cyclic.Region k → Prop :=
+fun {k} X Y => ∀ (t : Fin (2 * k + 1)), X t → Y t
+def Bell.Cyclic.other : {k : Nat} → Bell.Cyclic.Region k → Bell.Cyclic.Region k :=
+fun {k} X t => ¬X t
+def Bell.Cyclic.empty : (k : Nat) → Bell.Cyclic.Region k :=
+fun k x => False
+def Bell.Cyclic.segment : (k : Nat) → Nat → Nat → Bell.Cyclic.Region k :=
+fun k start len t => start ≤ ↑t ∧ ↑t < start + len
+def Bell.Cyclic.W : (k : Nat) → Nat → Bell.Cyclic.Region k :=
+fun k i => if i ≤ k then Bell.Cyclic.segment k i k else Bell.Cyclic.other (Bell.Cyclic.segment k (i - k - 1) (k + 1))
+def Bell.Cyclic.V : (k : Nat) → Nat → Bell.Cyclic.Region k :=
+fun k i => if i ≤ k then Bell.Cyclic.segment k i (k + 1) else Bell.Cyclic.other (Bell.Cyclic.segment k (i - k) k)
+def Bell.Cyclic.wraps : (k : Nat) → Nat → Nat → Fin (2 * k + 1) → Prop :=
+fun k i len t => i ≤ ↑t ∧ ↑t < i + len ∨ i ≤ ↑t + (2 * k + 1) ∧ ↑t + (2 * k + 1) < i + len
+Bell.Cyclic.W_spec : ∀ (k i : Nat),
+  i < 2 * k + 1 → ∀ (t : Fin (2 * k + 1)), Bell.Cyclic.W k i t ↔ Bell.Cyclic.wraps k i k t
+Bell.Cyclic.V_spec : ∀ (k i : Nat),
+  i < 2 * k + 1 → ∀ (t : Fin (2 * k + 1)), Bell.Cyclic.V k i t ↔ Bell.Cyclic.wraps k i (k + 1) t
+@Bell.Cyclic.left_sub : ∀ {k : Nat} (j : Nat), j < k → Bell.Cyclic.sub (Bell.Cyclic.W k j) (Bell.Cyclic.V k j)
+@Bell.Cyclic.right_sub : ∀ {k : Nat} (j : Nat), j < k → Bell.Cyclic.sub (Bell.Cyclic.W k (j + 1)) (Bell.Cyclic.V k j)
+Bell.Cyclic.last_sub : ∀ (k : Nat), Bell.Cyclic.sub (Bell.Cyclic.W k k) (Bell.Cyclic.other (Bell.Cyclic.W k 0))
+Bell.Cyclic.opposite_zero : ∀ (k : Nat), Bell.Cyclic.other (Bell.Cyclic.W k 0) = Bell.Cyclic.V k k
+@Bell.Cyclic.opposite_V : ∀ {k : Nat} (j : Nat),
+  j < k → Bell.Cyclic.other (Bell.Cyclic.V k j) = Bell.Cyclic.W k (k + 1 + j)
+@Bell.Cyclic.opposite_W : ∀ {k : Nat} (j : Nat),
+  j < k → Bell.Cyclic.other (Bell.Cyclic.W k (j + 1)) = Bell.Cyclic.V k (k + 1 + j)
+def Bell.Cyclic.total : {A : Type} → [Lean.Grind.IntModule A] → (Nat → A) → Nat → A :=
+fun {A} [Lean.Grind.IntModule A] f x =>
+  Nat.brecOn x fun x f_1 =>
+    (match (motive := (x : Nat) → Nat.below x → A) x with
+      | 0 => fun x => 0
+      | n.succ => fun x => x.1 + f n)
+      f_1
+@Bell.Cyclic.total_add : ∀ {A : Type} [inst : Lean.Grind.IntModule A] (f : Nat → A) (a b : Nat),
+  Bell.Cyclic.total f (a + b) = Bell.Cyclic.total f a + Bell.Cyclic.total (fun i => f (a + i)) b
+@[reducible] def Bell.Cyclic.Entropy : Nat → Type → Type :=
+fun k A => Bool → Bool → Bell.Cyclic.Region k → A
+def Bell.Cyclic.Entropy.d : {k : Nat} →
+  {A : Type} → [Lean.Grind.IntModule A] → Bell.Cyclic.Entropy k A → Bell.Cyclic.Region k → A :=
+fun {k} {A} [Lean.Grind.IntModule A] H X =>
+  H Bool.true Bool.true (Bell.Cyclic.empty k) + H Bool.false Bool.false X - H Bool.true Bool.true X
+def Bell.Cyclic.Entropy.g : {k : Nat} →
+  {A : Type} → [Lean.Grind.IntModule A] → Bell.Cyclic.Entropy k A → Bell.Cyclic.Region k → A :=
+fun {k} {A} [Lean.Grind.IntModule A] H X =>
+  H Bool.true Bool.false (Bell.Cyclic.empty k) + H Bool.false Bool.false X - H Bool.true Bool.false X
+def Bell.Cyclic.Entropy.lost : {k : Nat} →
+  {A : Type} → [Lean.Grind.IntModule A] → Bell.Cyclic.Entropy k A → Bell.Cyclic.Region k → A :=
+fun {k} {A} [Lean.Grind.IntModule A] H X =>
+  H Bool.true Bool.true (Bell.Cyclic.empty k) + H Bool.true Bool.false X -
+      H Bool.true Bool.false (Bell.Cyclic.empty k) -
+    H Bool.true Bool.true X
+def Bell.Cyclic.Entropy.cost : {k : Nat} → {A : Type} → [Lean.Grind.IntModule A] → Bell.Cyclic.Entropy k A → A :=
+fun {k} {A} [Lean.Grind.IntModule A] H => H.lost (Bell.Cyclic.W k 0) + H.g (Bell.Cyclic.other (Bell.Cyclic.W k 0))
+def Bell.Cyclic.Entropy.term : {k : Nat} → {A : Type} → [Lean.Grind.IntModule A] → Bell.Cyclic.Entropy k A → Nat → A :=
+fun {k} {A} [Lean.Grind.IntModule A] H i =>
+  H Bool.false Bool.false (Bell.Cyclic.V k i) - H Bool.false Bool.false (Bell.Cyclic.W k i)
+def Bell.Cyclic.Entropy.cyclic : {k : Nat} → {A : Type} → [Lean.Grind.IntModule A] → Bell.Cyclic.Entropy k A → A :=
+fun {k} {A} [Lean.Grind.IntModule A] H =>
+  Bell.Cyclic.total H.term (2 * k + 1) - H Bool.true Bool.true (Bell.Cyclic.empty k)
+def Bell.Cyclic.Entropy.PureCuts : {k : Nat} → {A : Type} → Bell.Cyclic.Entropy k A → Prop :=
+fun {k} {A} H => ∀ (X : Bell.Cyclic.Region k), H Bool.true Bool.true X = H Bool.false Bool.false (Bell.Cyclic.other X)
+@Bell.Cyclic.Entropy.chain : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A] (H : Bell.Cyclic.Entropy k A)
+  (X : Bell.Cyclic.Region k), H.d X = H.g X + H.lost X
+@Bell.Cyclic.Entropy.one_step : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A] (H : Bell.Cyclic.Entropy k A),
+  H.PureCuts →
+    ∀ (j : Nat),
+      j < k →
+        H.d (Bell.Cyclic.V k j) - H.d (Bell.Cyclic.W k (j + 1)) =
+          H.term j + H.term (k + 1 + j) +
+            (H Bool.false Bool.false (Bell.Cyclic.W k j) - H Bool.false Bool.false (Bell.Cyclic.W k (j + 1)))
+def Bell.Cyclic.Entropy.jump : {k : Nat} → {A : Type} → [Lean.Grind.IntModule A] → Bell.Cyclic.Entropy k A → Nat → A :=
+fun {k} {A} [Lean.Grind.IntModule A] H j => H.d (Bell.Cyclic.V k j) - H.d (Bell.Cyclic.W k (j + 1))
+@Bell.Cyclic.Entropy.sum_steps : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A] (H : Bell.Cyclic.Entropy k A),
+  H.PureCuts →
+    ∀ (n : Nat),
+      n ≤ k →
+        Bell.Cyclic.total H.jump n =
+          Bell.Cyclic.total H.term n + Bell.Cyclic.total (fun i => H.term (k + 1 + i)) n +
+            (H Bool.false Bool.false (Bell.Cyclic.W k 0) - H Bool.false Bool.false (Bell.Cyclic.W k n))
+@Bell.Cyclic.Entropy.channel_identity : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A]
+  (H : Bell.Cyclic.Entropy k A), H.PureCuts → Bell.Cyclic.total H.jump k = H.cyclic + H.d (Bell.Cyclic.W k 0)
+def Bell.Cyclic.Entropy.firstCMI : {k : Nat} →
+  {A : Type} → [Lean.Grind.IntModule A] → Bell.Cyclic.Entropy k A → Nat → A :=
+fun {k} {A} [Lean.Grind.IntModule A] H j => H.g (Bell.Cyclic.V k j) - H.g (Bell.Cyclic.W k j)
+def Bell.Cyclic.Entropy.secondCMI : {k : Nat} →
+  {A : Type} → [Lean.Grind.IntModule A] → Bell.Cyclic.Entropy k A → Nat → A :=
+fun {k} {A} [Lean.Grind.IntModule A] H j => H.lost (Bell.Cyclic.V k j) - H.lost (Bell.Cyclic.W k (j + 1))
+def Bell.Cyclic.Entropy.endpoint : {k : Nat} → {A : Type} → [Lean.Grind.IntModule A] → Bell.Cyclic.Entropy k A → A :=
+fun {k} {A} [Lean.Grind.IntModule A] H => H.g (Bell.Cyclic.other (Bell.Cyclic.W k 0)) - H.g (Bell.Cyclic.W k k)
+@Bell.Cyclic.Entropy.sum_loss : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A] (H : Bell.Cyclic.Entropy k A)
+  (n : Nat),
+  Bell.Cyclic.total (fun j => H.firstCMI j + H.secondCMI j) n =
+    Bell.Cyclic.total H.jump n + (H.g (Bell.Cyclic.W k n) - H.g (Bell.Cyclic.W k 0))
+@Bell.Cyclic.Entropy.slack_identity : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A]
+  (H : Bell.Cyclic.Entropy k A),
+  H.PureCuts → H.cyclic + H.cost = H.endpoint + Bell.Cyclic.total (fun j => H.firstCMI j + H.secondCMI j) k
+structure Bell.Cyclic.Entropy.SSA {k : Nat} {A : Type} [Lean.Grind.IntModule A] (H : Bell.Cyclic.Entropy k A) [LE A] :
+  Prop
+number of parameters: 5
+fields:
+  Bell.Cyclic.Entropy.SSA.retain : ∀ (X Y : Bell.Cyclic.Region k),
+      Bell.Cyclic.sub X Y →
+        H Bool.false Bool.false X + H Bool.true Bool.false Y ≤ H Bool.true Bool.false X + H Bool.false Bool.false Y
+  Bell.Cyclic.Entropy.SSA.discard : ∀ (X Y : Bell.Cyclic.Region k),
+      Bell.Cyclic.sub X Y →
+        H Bool.true Bool.false X + H Bool.true Bool.true Y ≤ H Bool.true Bool.true X + H Bool.true Bool.false Y
+constructor:
+  Bell.Cyclic.Entropy.SSA.mk {k : Nat} {A : Type} [Lean.Grind.IntModule A] {H : Bell.Cyclic.Entropy k A} [LE A]
+    (retain :
+      ∀ (X Y : Bell.Cyclic.Region k),
+        Bell.Cyclic.sub X Y →
+          H Bool.false Bool.false X + H Bool.true Bool.false Y ≤ H Bool.true Bool.false X + H Bool.false Bool.false Y)
+    (discard :
+      ∀ (X Y : Bell.Cyclic.Region k),
+        Bell.Cyclic.sub X Y →
+          H Bool.true Bool.false X + H Bool.true Bool.true Y ≤ H Bool.true Bool.true X + H Bool.true Bool.false Y) :
+    H.SSA
+@Bell.Cyclic.Entropy.increments : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A] (H : Bell.Cyclic.Entropy k A)
+  [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A] [Lean.Grind.OrderedAdd A],
+  H.SSA → ∀ (X Y : Bell.Cyclic.Region k), Bell.Cyclic.sub X Y → H.g X ≤ H.g Y ∧ H.lost X ≤ H.lost Y
+@Bell.Cyclic.Entropy.monotone_bound : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A]
+  (H : Bell.Cyclic.Entropy k A) [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A]
+  [Lean.Grind.OrderedAdd A],
+  H.SSA → ∀ (X Y : Bell.Cyclic.Region k), Bell.Cyclic.sub X Y → 0 ≤ H.g Y - H.g X ∧ H.g Y - H.g X ≤ H.d Y - H.d X
+@Bell.Cyclic.Entropy.signs : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A] (H : Bell.Cyclic.Entropy k A)
+  [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A] [Lean.Grind.OrderedAdd A],
+  H.SSA → ∀ (j : Nat), j < k → 0 ≤ H.firstCMI j ∧ 0 ≤ H.secondCMI j
+@Bell.Cyclic.Entropy.sum_nonneg : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A] (H : Bell.Cyclic.Entropy k A)
+  [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A] [Lean.Grind.OrderedAdd A],
+  H.SSA → ∀ (n : Nat), n ≤ k → 0 ≤ Bell.Cyclic.total (fun j => H.firstCMI j + H.secondCMI j) n
+@Bell.Cyclic.Entropy.sum_zero : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A] (H : Bell.Cyclic.Entropy k A)
+  [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A] [Lean.Grind.OrderedAdd A],
+  H.SSA →
+    ∀ (n : Nat),
+      n ≤ k →
+        (Bell.Cyclic.total (fun j => H.firstCMI j + H.secondCMI j) n = 0 ↔
+          ∀ (j : Nat), j < n → H.firstCMI j = 0 ∧ H.secondCMI j = 0)
+@Bell.Cyclic.Entropy.endpoint_nonneg : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A]
+  (H : Bell.Cyclic.Entropy k A) [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A]
+  [Lean.Grind.OrderedAdd A], H.SSA → 0 ≤ H.endpoint
+@Bell.Cyclic.Entropy.channel_bound : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A]
+  (H : Bell.Cyclic.Entropy k A) [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A]
+  [Lean.Grind.OrderedAdd A],
+  H.PureCuts →
+    H.SSA → H.g (Bell.Cyclic.W k 0) - H.g (Bell.Cyclic.other (Bell.Cyclic.W k 0)) ≤ H.cyclic + H.d (Bell.Cyclic.W k 0)
+@Bell.Cyclic.Entropy.split_bound : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A] (H : Bell.Cyclic.Entropy k A)
+  [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A] [Lean.Grind.OrderedAdd A],
+  H.PureCuts → H.SSA → -H.cyclic ≤ H.cost
+@Bell.Cyclic.Entropy.tight_iff : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A] (H : Bell.Cyclic.Entropy k A)
+  [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A] [Lean.Grind.OrderedAdd A],
+  H.PureCuts →
+    H.SSA → (H.cyclic + H.cost = 0 ↔ H.endpoint = 0 ∧ ∀ (j : Nat), j < k → H.firstCMI j = 0 ∧ H.secondCMI j = 0)
+@Bell.Cyclic.Entropy.extraction_bound : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A]
+  (H : Bell.Cyclic.Entropy k A) [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A]
+  [Lean.Grind.OrderedAdd A],
+  H.PureCuts →
+    H.SSA →
+      ∀ (m : A),
+        H.g (Bell.Cyclic.W k 0) = m + m →
+          H.g (Bell.Cyclic.other (Bell.Cyclic.W k 0)) = 0 → -H.cyclic ≤ H.d (Bell.Cyclic.W k 0) - (m + m)
+@Bell.Cyclic.Entropy.extracted_tight_iff : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A]
+  (H : Bell.Cyclic.Entropy k A) [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A]
+  [Lean.Grind.OrderedAdd A],
+  H.PureCuts →
+    H.SSA →
+      ∀ (m : A),
+        H.g (Bell.Cyclic.W k 0) = m + m →
+          H.g (Bell.Cyclic.other (Bell.Cyclic.W k 0)) = 0 →
+            H.g (Bell.Cyclic.W k k) = 0 →
+              (H.cyclic + (H.d (Bell.Cyclic.W k 0) - (m + m)) = 0 ↔
+                ∀ (j : Nat), j < k → H.firstCMI j = 0 ∧ H.secondCMI j = 0)
+@Bell.Cyclic.Entropy.complete_implies_cyclic : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A]
+  (H : Bell.Cyclic.Entropy k A) [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A]
+  [Lean.Grind.OrderedAdd A],
+  H.PureCuts →
+    H.SSA →
+      H.g (Bell.Cyclic.W k 0) = H.d (Bell.Cyclic.W k 0) → H.g (Bell.Cyclic.other (Bell.Cyclic.W k 0)) = 0 → 0 ≤ H.cyclic
+@Bell.Cyclic.Entropy.anchor : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A] (H : Bell.Cyclic.Entropy k A)
+  [inst_1 : LE A] [inst_2 : LT A] [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A] [Lean.Grind.OrderedAdd A],
+  H.SSA →
+    ∀ (y z yz X Z : Bell.Cyclic.Region k),
+      Bell.Cyclic.sub y X →
+        Bell.Cyclic.sub z Z → Bell.Cyclic.sub y yz → Bell.Cyclic.sub z yz → H.d y + H.d z - H.d yz ≤ H.lost X + H.g Z
+def Bell.Cyclic.Entropy.scale : {A : Type} → [Lean.Grind.IntModule A] → A → Nat → A :=
+fun {A} [Lean.Grind.IntModule A] a x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → A) x with
+      | 0 => fun x => a
+      | n.succ => fun x => x.1 + a)
+      f
+@Bell.Cyclic.Entropy.scale_reflects : ∀ {A : Type} [inst : Lean.Grind.IntModule A] [inst_1 : LE A] [inst_2 : LT A]
+  [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A] [Lean.Grind.OrderedAdd A] (a b : A) (n : Nat),
+  Bell.Cyclic.Entropy.scale a n ≤ Bell.Cyclic.Entropy.scale b n → a ≤ b
+@Bell.Cyclic.Entropy.scale_neg : ∀ {A : Type} [inst : Lean.Grind.IntModule A] (a : A) (n : Nat),
+  Bell.Cyclic.Entropy.scale (-a) n = -Bell.Cyclic.Entropy.scale a n
+structure Bell.Cyclic.Entropy.IsInf {A : Type} [LE A] {ι : Type} (f : ι → A) (a : A) : Prop
+number of parameters: 5
+fields:
+  Bell.Cyclic.Entropy.IsInf.lower : ∀ (i : ι), a ≤ f i
+  Bell.Cyclic.Entropy.IsInf.greatest : ∀ (z : A), (∀ (i : ι), z ≤ f i) → z ≤ a
+constructor:
+  Bell.Cyclic.Entropy.IsInf.mk {A : Type} [LE A] {ι : Type} {f : ι → A} {a : A} (lower : ∀ (i : ι), a ≤ f i)
+    (greatest : ∀ (z : A), (∀ (i : ι), z ≤ f i) → z ≤ a) : Bell.Cyclic.Entropy.IsInf f a
+@Bell.Cyclic.Entropy.optimized : ∀ {k : Nat} {A : Type} [inst : Lean.Grind.IntModule A] [inst_1 : LE A] [inst_2 : LT A]
+  [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A] [Lean.Grind.OrderedAdd A] (S : Nat → Type)
+  (tables : (n : Nat) → S n → Bell.Cyclic.Entropy k A),
+  (∀ (n : Nat) (t : S n), (tables n t).PureCuts) →
+    (∀ (n : Nat) (t : S n), (tables n t).SSA) →
+      ∀ (C D Λ m : A) (avg : (n : Nat) → S n → A),
+        (∀ (n : Nat) (t : S n), (tables n t).cyclic = Bell.Cyclic.Entropy.scale C n) →
+          (∀ (n : Nat) (t : S n), Bell.Cyclic.Entropy.scale (avg n t) n = (tables n t).cost) →
+            Bell.Cyclic.Entropy.IsInf (fun i => avg i.fst i.snd) D →
+              Bell.Cyclic.Entropy.IsInf (fun t => (tables 0 t).cost) Λ →
+                ∀ (e : S 0),
+                  (tables 0 e).g (Bell.Cyclic.W k 0) = m + m →
+                    (tables 0 e).g (Bell.Cyclic.other (Bell.Cyclic.W k 0)) = 0 →
+                      -C ≤ D ∧ D ≤ Λ ∧ Λ ≤ (tables 0 e).d (Bell.Cyclic.W k 0) - (m + m)

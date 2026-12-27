@@ -28,3 +28,6 @@ q1-archive:
 # Verify the programme README and every project inventory.
 integrity:
 	$(HOST_PYTHON) tools/inventory.py check
+
+# Q2 — Bell extraction
+include q2-targets.mk

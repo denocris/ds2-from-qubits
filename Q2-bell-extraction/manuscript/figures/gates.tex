@@ -1,0 +1,28 @@
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=1cm,
+ site/.style={circle,draw=bluegreen,fill=white,line width=.7pt,minimum size=6.4mm,inner sep=0pt},
+ wire/.style={line width=.95pt,bluegreen},
+ region/.style={rounded corners=5pt,fill=bluegreen!5,draw=bluegreen!45}]
+ \draw[region] (1.2,.20) rectangle (4.28,1.39);
+ \draw[region] (1.2,-1.39) rectangle (4.28,-.20);
+ \node[fill=bluegreen!5,inner sep=0pt,font=\small] at (2.74,.475) {$D$};
+ \node[fill=bluegreen!5,inner sep=0pt,font=\small] at (2.74,-.475) {$E$};
+ \coordinate (A) at (0,0);
+ \coordinate (d) at (1.73,.90);
+ \coordinate (dp) at (3.75,.90);
+ \coordinate (e) at (1.73,-.90);
+ \coordinate (ep) at (3.75,-.90);
+ \coordinate (C) at (5.72,.90);
+ \coordinate (O) at (5.72,-.90);
+ \coordinate (B) at (7.5,-.90);
+ \draw[wire] (A)--(d)--(dp)--(C)--(O)--(B) (dp)--(ep)--(e);
+ \draw[wire] (C) to[out=140,in=40] (d);
+ \draw[wire] (O) to[out=-140,in=-40] (e);
+ \draw[copper,very thick,densely dashed] (A)--(e);
+ \foreach \pos/\v in {A/A,B/B,C/C,d/d,dp/d',e/e,ep/e',O/O}
+    \node[site] at (\pos) {$\v$};
+\end{tikzpicture}
+\caption{Preparation of the eight-qubit counterexample. Each line is a controlled-$Z$ gate, including the dashed edge $Ae$. The shaded boxes group qubits into regions. Tracing out $O$ leaves five regions in the order $A,B,C,D,E$. Omitting $Ae$ removes the prefix violation while preserving the cyclic slack (Appendix~\ref{app:prefix}).}
+\label{fig:gates}
+\end{figure}

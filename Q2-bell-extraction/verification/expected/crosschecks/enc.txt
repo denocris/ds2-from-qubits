@@ -1,0 +1,14 @@
+edges 36 internal degs {'a': 6, 'b': 6, 'c': 4, 'd': 4, 'e': 4, 'f': 4, 'g': 4, 'h': 4, 'i': 4, 'j': 4, 'k': 4}
+odd-char encoder p= 3 rank 11 mismatched subsets 0
+odd-char encoder p= 5 rank 11 mismatched subsets 0
+odd-char encoder p= 7 rank 11 mismatched subsets 0
+odd-char encoder p= 11 rank 11 mismatched subsets 0
+odd-char encoder p= 101 rank 11 mismatched subsets 0
+odd-char encoder p= 65537 rank 11 mismatched subsets 0
+odd-char encoder p= 2 rank 11 mismatched subsets 38
+pivots [-1, 1, 2] denominators [1]
+GF4 rank 11 mismatched 0
+GF4 tripartitions with triple intersection 129
+F3 encoder tripartitions 141
+p=10007 117
+[('E', 'BCFG', 'ADO', 1)] [('B', 'ADF', 'CEGO', 1)]

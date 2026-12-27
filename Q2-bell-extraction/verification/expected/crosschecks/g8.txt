@@ -1,0 +1,11 @@
+edges 36 internal degs {'a': 6, 'b': 6, 'c': 4, 'd': 4, 'e': 4, 'f': 4, 'g': 4, 'h': 4, 'i': 4, 'j': 4, 'k': 4}
+x(A),x(B),x(AB) 6 5 9
+nonzero pair MI {('A', 'B'): 2}
+terms {'ACDE': 8, 'BCDF': 9, 'BCEG': 9, 'ACFG': 8, 'B': 5, 'ADE': 10, 'ACEF': 12, 'BCDEF': 11, 'ACDG': 12, 'AFG': 10, 'BCEFG': 11} e(x) 0 norm 34
+e(bAB) 2 e(y) -2 W(x),W(y) 0 -2
+W(b) {'AB': 2, 'AC': 0, 'AD': 2, 'AE': 2, 'AF': 2, 'AG': 2, 'AO': 2, 'BC': 2, 'BD': 0, 'BE': 0, 'BF': 0, 'BG': 0, 'BO': 0, 'CD': 2, 'CE': 6, 'CF': 6, 'CG': 2, 'CO': 0, 'DE': 2, 'DF': 0, 'DG': 10, 'DO': 0, 'EF': 14, 'EG': 0, 'EO': 0, 'FG': 2, 'FO': 0, 'GO': 0}
+e(b) {'AB': 2, 'AD': 2, 'AE': 2, 'AF': 2, 'AG': 2, 'AO': 2, 'BC': 2, 'CD': 2, 'CE': 6, 'CF': 6, 'CG': 2, 'CO': 10, 'DE': 2, 'DG': 10, 'DO': 4, 'EF': 14, 'FG': 2, 'GO': 4}
+singletons y [5, 4, 2, 2, 2, 2, 2, 3] min atomic MI 0
+words (128, 11)
+contraction violations 0 tight 1299
+control: corrupted digit detected 300 /300

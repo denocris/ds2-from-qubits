@@ -1,0 +1,9 @@
+1 qubits, cases 1, negative 0, parity survivors 0, violations 0, largest positive 2(H-L) 0
+2 qubits, cases 12, negative 0, parity survivors 0, violations 0, largest positive 2(H-L) 0
+3 qubits, cases 168, negative 0, parity survivors 0, violations 0, largest positive 2(H-L) 0
+4 qubits, cases 3584, negative 25, parity survivors 0, violations 0, largest positive 2(H-L) 0
+5 qubits, cases 129024, negative 750, parity survivors 0, violations 0, largest positive 2(H-L) 0
+6 qubits, cases 8257536, negative 46757, parity survivors 408, violations 0, largest positive 2(H-L) 0
+7 qubits, cases 968884224, negative 3871212, parity survivors 21624, violations 0, largest positive 2(H-L) 0
+edge removed 0, 2(H-L) 1
+edge removed 1, 2(H-L) -1

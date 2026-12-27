@@ -1,0 +1,31 @@
+\section{Identical entropies and different entanglement}\label{sec:matched}
+
+Return now to the original vector $x$. Can its entropies tell two laboratories, one holding $E$ and one jointly holding $BCFG$, whether they share any entanglement? Both states in the following comparison have vector $12x$ in bits. The remaining terminals $ADO$ are inaccessible.
+
+The opening triangle already showed an ambiguity in separability. Here we fix all 127 nontrivial cuts up to complementation, as well as the size of every local register. Among pairs of individual terminals only $AB$ has nonzero mutual information. In particular,
+\[
+ I(E:B)=I(E:C)=I(E:F)=I(E:G)=0,\qquad I(E:BCFG)=24\ \text{bits}.
+\]
+The correlations become visible when the second laboratory controls the four terminals jointly. Table~\ref{tab:matched} shows how differently the two preparations use them.
+
+\begin{table}[!htb]\centering
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+State & $S(E)$ & $I(E:BCFG)$ & Marginal on $E,BCFG$\\
+\midrule
+Theorem~\ref{th:main} at $q=4096$ & 24 & 24 & Twelve qubit Bell pairs extractable\\
+Completed small code & 24 & 24 & Separable\\
+\bottomrule
+\end{tabular}
+\caption{Two preparations on the same eight registers. Both entries in each numerical column are in bits.}
+\label{tab:matched}
+\end{table}
+
+For the partition $E\mid BCFG\mid ADO$ the three entropies are $(2,11,11)$ in $x$ and $(2,10,10)$ in $y$. Thus $I(E:BCFG)=2$ in either vector in field units. The first state isolates a rank-$4096$ pair, equivalent to twelve qubit pairs.
+
+For the second state use the $\FF_4$ code of Proposition~\ref{prop:small} in Appendix~\ref{ap:code}. Its 44 qubits realize $2y$ bits. The intersection of the first two coordinate spans and the triple intersection both have dimension one. In Lemma~\ref{lem:split} this shared direction gives a GHZ factor, and the rest of the marginal is diagonal in local Fourier bases. Thus the marginal is separable. Take six copies and append twelve qubit Bell pairs between $A$ and $B$. The resulting vector is
+\[
+ 6(2y)+12b_{AB}=12x .
+\]
+Tracing out $A$ leaves only local noise at $B$, preserving separability across $E:BCFG$. Even the single-terminal register sizes agree. Each state uses 288 qubits, with $(72,60,24,24,24,24,24,36)$ in terminal order. This example compares the entanglement of two states \emph{inside} the cone at a common scale. The state outside the cone in Section~\ref{sec:seven} is a separate application of the same network.

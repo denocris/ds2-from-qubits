@@ -1,0 +1,39 @@
+\section{Removing a Bell factor at eight terminals}\label{sec:example}
+
+At eight terminals a Bell-reducible state can have entropies outside the network cone. The network obstruction is due to Ju and Czech~\cite[Sec.~IV]{ju}. Here we realize the subtraction by removing an independent quantum pair, and show that the remaining state still permits complete extraction.
+
+\subsection{The cost of restoring membership}
+
+Use seven regions and a purifier, with terminal labels $A,B,C,D,E,F,G,O$ in that order. Take $x$ to be the cut vector of Fig.~1 of \cite{ju}. Table~\ref{tab:graph} specifies a network with that vector independently of figure conventions. With each string denoting its entropy, Eq.~(14) of \cite{ju} reads $e\ge0$, where
+\begin{align*}
+ e={}&5ACDE+4BCDF+4BCEG+5ACFG\\
+     &-4B-2ADE-3ACEF-2BCDEF-ACDG-2AFG-2BCEFG .
+\end{align*}
+Appendix~\ref{app:cert} also proves a strengthening. Enumerating the $2^{11}$ assignments of internal vertices for each terminal subset gives $(x(A),x(B),x(AB))=(6,5,9)$, with $I_x(A:B)=2$ and all other pairwise mutual informations zero. In displayed order the terms evaluate to $(8,9,9,8)$ on the left and $(5,10,12,11,12,10,11)$ on the right, before weighting. Both weighted totals are 152, and $e(b_{AB})=2$. Thus for $y=x-b_{AB}=\Pi x$,
+\begin{equation}\label{eq:threshold}
+ y+\lambda b_{AB}\in\mathcal H_8\quad\Longleftrightarrow\quad\lambda\ge1
+ \qquad(\lambda\ge0).
+\end{equation}
+Indeed, below one the slack is $2(\lambda-1)<0$, while above one an extra network edge suffices. This argument uses no extremality assumption. Measuring error by the largest absolute discrepancy on any cut gives $d_\infty(y,\mathcal H_8)\ge 2/\|e\|_1=1/17$ in field units.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Internal vertex & $a$&$b$&$c$&$d$&$e$&$f$&$g$&$h$&$i$&$j$&$k$\\
+\midrule
+Terminal neighbours & $AA$&$AA$&$AC$&$AC$&$BD$&$BF$&$BG$&$BE$&$BO$&$DEO$&$FGO$\\
+\bottomrule
+\end{tabular}
+% G-EDGES ae ec cf fb bg gd dh ha ai ib aj bk
+\caption{The network of \cite[Fig.~1]{ju} after identifying repeated terminal labels. Join the cycle $a,e,c,f,b,g,d,h,a$, add the path $a,i,b$ and edges $aj,bk$, then add the indicated terminal edges. All 36 edges have unit weight, with repetitions counted.}
+\label{tab:graph}
+\end{table}
+
+\subsection{A state after subtraction}\label{sec:seven}
+The internal degrees of the network in Table~\ref{tab:graph} are $6,6,4,\ldots,4$. Since $B_8=1942$, take $q=4096=2^{12}$. Theorem~\ref{th:main} gives a state realizing $x$ with complete extraction for every grouping. On individual terminals it contains one independent rank-$q$ pair on $AB$, and no other such pairs. Remove that pair. By Corollary~\ref{cor:heredity} the residual is still Bell-reducible. Its vector is $y$, so \eqref{eq:threshold} puts it outside $\mathcal H_8$. Every superbalanced inequality gives it exactly the same value as $x$. Adding pure terminals and grouping them back into $O$ gives the same separation for all $n\ge8$.
+
+This construction uses just the one network. Appendix~\ref{ap:code} gives a concrete check matrix, specified by a coefficient rule, for which the code dimensions before and after removal are 12 and 11. The existence argument is independent of that calculation.
+
+\paragraph{Boundary interpretation.}
+A local area contribution on a shared $A$--$B$ interface would have pattern $b_{AB}$. In \cite[Fig.~1]{ju} the labels are unions of separate asymptotic boundary components. There is no shared interface there. Identifying this finite Bell subtraction with a change of ultraviolet regulator would require a different realization and control of the other contributions.

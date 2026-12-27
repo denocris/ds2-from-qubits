@@ -1,0 +1,181 @@
+\section{Five-terminal distance and test families}\label{ap:dist}
+
+\subsection{Proof of Theorem~\ref{th:distance}}
+Each $M_{ij}$ has seven coefficients of absolute value one. It is nonnegative on the network cone, giving the lower bound. For the upper bound we must repair all the MMI slacks while preserving subadditivity. The following coordinates separate these two requirements.
+
+\paragraph{Edges and stars.}
+Write $u_{ij}=u_{ij}(s)$ and set
+\[
+ h_i=s_i-\tfrac12\sum_{j\ne i}u_{ij},\qquad H=\sum_i h_i,\qquad v_i=H/2-2h_i .
+\]
+Subtracting the formal edges $u_{ij} b_{ij}/2$ for all pairs leaves singleton coordinates $h_i$ and pair coordinates $h_i+h_j$. The edges contribute zero to every $M_{ij}$. Consequently
+\begin{equation}\label{eq:paircoords}
+ M_{ij}(s)=H-2h_i-2h_j=v_i+v_j,\qquad h_i=\tfrac12\Big(\sum_k v_k-v_i\Big).
+\end{equation}
+The twenty inequalities $u_{ij},M_{ij}\ge0$ describe $\mathcal H_5$~\cite[Sec.~2.2]{bao}. For clarity, one can construct the network directly. If all $v_i+v_j\ge0$, at most one $v_i$ is negative. If $v_i=-c<0$, subtract $c$ times the vector with $-1$ at $i$ and $+1$ elsewhere. The remaining entries are nonnegative and hence a nonnegative combination of coordinate vectors. By \eqref{eq:paircoords}, the vector $(-1,1,1,1,1)$ and the first coordinate vector give, respectively, stars of weights $(2,1,1,1,1)$ and $(0,1/2,1/2,1/2,1/2)$. For both stars each singleton or pair has weight at most half the total, so its cut is the sum of its weights. Permute and scale the stars as required, use separate centers, and restore the edges $u_{ij} b_{ij}/2$.
+
+\paragraph{How much subadditivity slack is available?}
+For a subset $A$ of at least two terminals write
+\[
+ \ell_A(v)=\max\bigl(\{0\}\cup\{-v_k-v_l:\ k,l\in A,\ k<l\}\bigr).
+\]
+We have $\ell_T(v)=\delta(s)$. For disjoint pairs $ij,kl$ with remaining terminal $m$, the identity $u_{ij}+M_{kl}=I(i:j\mid m)$ and ordinary subadditivity give
+\begin{equation}\label{eq:reserve}
+ u_{ij}\ge \ell_{T\setminus\{i,j\}}(v).
+\end{equation}
+Thus the upper bound uses only purity, subadditivity and strong subadditivity.
+
+\paragraph{Reduction to finitely many signs.}
+For $t>0$ put $w_i(t)=\operatorname{sgn}(v_i)\one_{\{|v_i|\ge t\}}$. Then
+\begin{equation}\label{eq:layer}
+ v_i=\int_0^\infty w_i(t)\,dt,\qquad \ell_A(v)=\int_0^\infty \ell_A(w(t))\,dt .
+\end{equation}
+To see the second equality, fix the indices of the two smallest entries on $A$. Thresholding is nondecreasing, so the same pair minimizes the sum at every level. The threshold function is also odd. Thus $v_k\le -v_l$ implies $w_k(t)\le -w_l(t)$, and the reverse inequality is preserved as well. The minimizing sum never changes sign except by becoming zero. Its negative part therefore integrates exactly. Both integrals are finite sums over intervals between the distinct magnitudes, starting at zero.
+
+For $w\in\{-1,0,1\}^5$ let $d=\ell_T(w)$. We give a complement-symmetric correction $z$ with $z(\varnothing)=0$ and all coordinates in $\{-1,0,1\}$ such that for every $ij$
+\begin{equation}\label{eq:layertest}
+ \begin{aligned}
+ 5\ell_{T\setminus\{i,j\}}(w)+d\,u_{ij}(z)&\ge0,\\
+ 5(w_i+w_j)+d\,M_{ij}(z)&\ge0 .
+ \end{aligned}
+\end{equation}
+Use $z=0$ if $d=0$. Otherwise Table~\ref{tab:layers} lists all possibilities up to permutation. The three digits in the first column count entries of $w$ with signs $-,0,+$ in that order. The next two columns specify $z_i$ by the sign of $w_i$ and $z_{ij}$ by the unordered sign pair. A dot denotes zero, including unused entries.
+
+\begin{table}[!ht]
+\centering
+\newcommand{\threechars}[3]{\texttt{#1\kern2pt#2\kern2pt#3}}
+\newcommand{\sixchars}[6]{\threechars{#1}{#2}{#3}\kern2pt\threechars{#4}{#5}{#6}}
+\newcommand{\layerrow}[3]{\threechars#1&\threechars#2&\sixchars#3}
+\begin{tabular}{@{}ccc@{\hspace{13mm}}ccc@{}}
+\toprule
+Counts & Singles & Pairs & Counts & Singles & Pairs\\
+\midrule
+% BEGIN-LAYERS
+\layerrow{140}{+-.}{...+..} & \layerrow{203}{+.-}{.....+}\\
+\layerrow{131}{.-.}{.-..+.} & \layerrow{320}{--.}{.+....}\\
+\layerrow{122}{+.-}{....++} & \layerrow{311}{---}{..+.+.}\\
+\layerrow{113}{++-}{.....+} & \layerrow{302}{..-}{..+..+}\\
+\layerrow{230}{.-.}{...+..} & \layerrow{410}{--.}{++....}\\
+\layerrow{221}{.--}{....+.} & \layerrow{401}{-.-}{..+...}\\
+\layerrow{212}{..-}{....++} & \layerrow{500}{-..}{+.....}\\
+% END-LAYERS
+\bottomrule
+\end{tabular}
+\caption{In \eqref{eq:layertest} use $-,0,+$ for singles and $--,-0,-+,00,0+,++$ for pairs.}\label{tab:layers}
+\end{table}
+
+Here is a direct finite verification rule. In each row take any two available signs $a,b$ and denote the three remaining signs by $c,e,f$. Index the entries of the correction by signs, writing $z_{ab}$ for its pair entry. Substitute
+\[
+ u_{ij}(z)=z_a+z_b-z_{ab},\qquad
+ M_{ij}(z)=z_{ce}+z_{cf}+z_{ef}-z_c-z_e-z_f-z_{ab}
+\]
+in \eqref{eq:layertest}, with $\ell_{T\setminus\{i,j\}}(w)=\max(0,-c-e,-c-f,-e-f)$. The entries satisfy both inequalities in every case. For instance, row \texttt{500} gives $d=2$, $u_{ij}(z)=-3$, $M_{ij}(z)=5$, so the two left sides are $4$ and $0$. These corrections are not unique. For instance, in row \texttt{401} the $--$ entry can be changed from zero to one while preserving both bounds. The supplied integer check reads the table and tests both inequalities on all ten pairs for each of the $3^5$ labelled sign vectors.
+
+\paragraph{One network for all cuts.}
+With the correction from each level define
+\[
+ x=s+\tfrac15\int_0^\infty \ell_T(w(t))\,z(w(t))\,dt .
+\]
+For each pair the bound \eqref{eq:reserve} and the integral identities \eqref{eq:layer} give
+\[
+ 5u_{ij}(x)\ge\int_0^\infty \left(5\ell_{T\setminus\{i,j\}}(w)+\ell_T(w)u_{ij}(z)\right)\,dt\ge0 .
+\]
+Here $w=w(t)$ and $z=z(w(t))$. Similarly $5M_{ij}(x)$ is the integral of the second left side in \eqref{eq:layertest}, hence is nonnegative. The star construction gives $x\in\mathcal H_5$. By \eqref{eq:layer} and $\|z\|_\infty\le1$, every coordinate changes by at most $\delta(s)/5$.
+
+\paragraph{Sharpness.}
+A four-qubit GHZ state with a pure fifth terminal has $\delta=1$. The complete network on the four active terminals with edge weights $2/7$ and an isolated fifth terminal has error $1/7$. For a five-qubit GHZ state all singleton and pair entropies equal one and $\delta=1$. Averaging all ten MMI inequalities gives $2\bar x_2-3\bar x_1\ge0$, where $\bar x_j$ averages the size-$j$ coordinates of a network vector. An error $r$ must therefore satisfy $2(1+r)-3(1-r)\ge0$. The complete network with weights $1/5$ attains $r=1/5$. This proves Theorem~\ref{th:distance}.\hfill$\square$
+
+For comparison, on four terminals the distance is exactly one seventh of the negative part of the unique MMI slack. If this part is $\delta>0$, strong subadditivity gives $I(i:j)\ge\delta$ for every pair. Lower each singleton by $\delta/7$ and raise each independent pair coordinate by $\delta/7$. The correction preserves subadditivity and makes MMI tight, which suffices by the four-terminal cone description~\cite{bao}.
+
+\subsection{Which vectors attain the upper constant?}\label{sec:equality}
+
+Let $g$ equal one on every proper nonempty cut and zero otherwise. Let $a_b$ be the cut vector of the unit star on $T\setminus\{b\}$, with $b$ isolated. Denote the fourth smallest of the five coordinates in \eqref{eq:paircoords} by $v_{(4)}$, and set $\gamma=2\max(0,-v_{(4)})$.
+
+\begin{prop}[Equality in the upper bound]\label{prop:equality}
+Under the hypotheses of Theorem~\ref{th:distance},
+\begin{equation}\label{eq:finer}
+ d_\infty(s,\mathcal H_5)\le
+ \frac{2}{13}(\delta-\gamma)+\frac{\gamma}{5},\qquad 0\le\gamma\le\delta .
+\end{equation}
+For $\delta>0$, equality $d_\infty=\delta/5$ holds if and only if, for some terminal $b$,
+\begin{equation}\label{eq:extreme}
+ s=\delta g+\lambda a_b+\sum_{i<j}c_{ij}b_{ij},
+ \qquad \lambda,c_{ij}\ge0 .
+\end{equation}
+This characterizes entropy vectors. It imposes no tensor decomposition on the state realizing them.
+\end{prop}
+\begin{proof}
+\emph{1. A smaller correction.} In the proof of Theorem~\ref{th:distance} use the original correction $z/5$ on layers with at least four minus signs. On the other active layers replace $z/5$ by $q/13$, with $\|q\|_\infty\le2$. The integer entries in Table~\ref{tab:strict} use the same sign order as Table~\ref{tab:layers}. A dot denotes an unused entry.
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{@{}c rrr @{\hspace{8mm}} rrrrrr@{}}
+\toprule
+Counts & $-$ & $0$ & $+$ & $--$ & $-0$ & $-+$ & $00$ & $0+$ & $++$\\
+\midrule
+% BEGIN-STRICT
+113 & 1 & 1 & -2 & . & -1 & -1 & . & -1 & 2\\
+122 & 1 & -1 & -2 & . & -2 & -1 & -2 & 2 & 2\\
+131 & 0 & -2 & -1 & . & -2 & -1 & 2 & 2 & .\\
+140 & 1 & -2 & . & . & -1 & . & 2 & . & .\\
+203 & 1 & . & -2 & -1 & . & -1 & . & . & 2\\
+212 & 0 & -1 & -2 & -2 & -1 & 0 & . & 2 & 2\\
+221 & -1 & -2 & -2 & -2 & 0 & 0 & 1 & 2 & .\\
+230 & 0 & -2 & . & -1 & 1 & . & 2 & . & .\\
+302 & -1 & . & -2 & -2 & . & 2 & . & . & 2\\
+311 & -2 & -2 & -2 & -2 & 1 & 2 & . & 2 & .\\
+320 & -2 & -2 & . & -1 & 2 & . & 2 & . & .\\
+% END-STRICT
+\bottomrule
+\end{tabular}
+\captionof{table}{Integer corrections for the refined distance bound.}\label{tab:strict}
+\end{minipage}\end{center}
+For each available pair of signs the two integers
+\[
+ 13\ell_{T\setminus\{i,j\}}(w)+d\,u_{ij}(q),\qquad
+ 13(w_i+w_j)+d\,M_{ij}(q)
+\]
+are nonnegative by substitution as in \eqref{eq:layertest}. For example, in row $302$, choosing two negative signs leaves $-,+,+$. The first integer is zero since both the reserve and $u_{ij}(q)$ vanish. The second is $-26+2\cdot 13=0$. Thus the same integration gives one network. The layers with at least four negatives have $d=2$ and total length $\max(0,-v_{(4)})$. Their integrated weight is $\gamma$ and all remaining layers have integrated weight $\delta-\gamma$, proving \eqref{eq:finer}.
+
+\emph{2. Necessity.} Since $2/13<1/5$, equality at positive $\delta$ requires $\gamma=\delta$. In increasing order, $-v_{(1)}-v_{(2)}=-2v_{(4)}>0$ forces the four smallest entries to equal $-\delta/2$. Let $b$ be the remaining index. Any three indices contain at least two of these four, so \eqref{eq:reserve} gives $u_{ij}\ge\delta$ for every pair. The vector $g$ has all $u_{ij}=1$ and all $v_i=-1/2$. Subtracting $\delta g$ therefore leaves nonnegative edge coordinates and only one possible nonzero $v$, namely $v_b+\delta/2\ge0$. The star construction gives \eqref{eq:extreme} with $\lambda=(v_b+\delta/2)/2$ and $c_{ij}=(u_{ij}-\delta)/2$.
+
+\emph{3. Sufficiency.} Take disjoint pairs $ij,kl$ avoiding $b$. Both slacks are $-\delta$ on \eqref{eq:extreme}. In $M_{ij}+M_{kl}$ the two pair coordinates $ij,kl$ cancel, leaving coefficient norm $\|\cdot\|_1=10$. Any network must increase the sum by at least $2\delta$, requiring error at least $\delta/5$.
+\end{proof}
+
+The $2/13$ coefficient is sharp on the real domain of Theorem~\ref{th:distance}. Take $v=(-1,-1,-1,1,1)$ and choose every $u_{ij}$ at its lower bound in \eqref{eq:reserve}. These coordinates satisfy all subadditivity and strong subadditivity constraints. Indeed, expand a conditional mutual information into singleton terms by the chain rule. Complement symmetry replaces any conditioning set of size two or three by its complement among the three remaining terminals, leaving just $u_{ij}$ and $u_{ij}+M_{kl}$. Here $\delta=2$, $\gamma=0$, and $u_{12}+M_{13}+M_{23}=-4$. This network inequality has coefficient norm $13$ by expansion, so the distance is at least $4/13$. We use no quantum realization of this vector.
+
+The direction $v=(-1,-1,-1,-1,1)/2$ with minimum reserves has cut vector $g+a_5/2$. Its ray has a finite realization. Over a three-symbol alphabet take two independent five-party GHZ states and the four-party state $\tfrac13\sum_{x,y\in\FF_3}|x,y,x+y,x+2y\rangle$ on the first four terminals. Any two outputs of the latter determine the inputs, as do the complementary two, so each two-party marginal is maximally mixed. The total vector is $2g+a_5$ in units of $\log_2 3$ bits. This construction fixes the scale explicitly.
+
+\subsection{Predetermined tests at zero exact deficit}\label{ap:families}
+A test in this subsection specifies an unordered pair of disjoint nonempty terminal sets $X,Y$ and uses only $\Delta(X:Y)$. The criterion concerns the exact deficit, even when both sets are composite.
+
+Associate to a test $X:Y$ the three parts $X,Y,T\setminus(XY)$, including a possibly empty part. Say it covers a triple $K$ by the rule in Table~\ref{tab:covers}, independent of the order of the part sizes.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Part sizes & Triples covered\\
+\midrule
+$1,1,3$ & $K$ contains both singleton parts\\
+$1,2,2$ & $K$ contains the unique singleton part\\
+$0,1,4$ or $0,2,3$ & None\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Coverage of triples by a prescribed exact-extraction test.}\label{tab:covers}
+\end{minipage}\end{center}
+A family certifies network membership for every pure five-terminal state passing all its tests at zero deficit \emph{if and only if} it covers every triple.
+
+\begin{proof}
+\emph{1. Sufficiency.} If a tested side is the singleton $b$, Lemma~\ref{lem:anchor} applies. In type $1,1,3$ take the other singleton and a third member of $K$ on opposite sides of the split. In type $1,2,2$ use the argument of Corollary~\ref{cor:four}. These cases work also at tolerance $\epsilon$.
+
+If the tested sides both have size two, the singleton $b$ is untested. At $\Delta(X:Y)=0$ local isometries exhibit
+$\rho_{XY}=\Phi_{X_0Y_0}\otimes\sigma_{X_1}\otimes\tau_{Y_1}$,
+where $\Phi$ is a pure Bell projector. A product of purifications of $\sigma,\tau$ on $P,Q$ purifies this marginal together with $\Phi$. Uniqueness of purification on the support therefore gives an isometry $b\to PQ$. Here $PX_1$ and $QY_1$ are separately pure, so both terms in \eqref{eq:anchor} vanish. The same choice of whole blocks now works. This step uses exact factorization. We make no $\epsilon/5$ assertion for arbitrary covers relying on this step.
+
+\emph{2. A missed triple.} Let $K=\{a,b,c\}$ be uncovered, with complement $ij$. Write $|\Phi_t\rangle$ for the four standard Pauli translates of a two-qubit Bell state. Give $a,b,c$ four levels each and set
+\begin{equation}\label{eq:missed}
+ |\psi_K\rangle=\tfrac12\sum_{t=0}^3 |t,t,t\rangle_{abc}|\Phi_t\rangle_{ij}.
+\end{equation}
+Every nonempty subset of $K$ has entropy two, so $-M_{ij}=2$. The $ij$ marginal is $\mathbf 1/4$. Each cross pair such as $ai$ is a product of maximally mixed states, since tracing out the other copies removes the coherences and each Bell half is maximally mixed. A pair within $K$ is uniform on the four equal labels. Thus every one- or two-terminal marginal is flat on its support. By purity every complementary bipartition passes.
+
+\emph{3. All other uninformative tests pass.} In type $1,1,3$ at least one singleton lies outside $K$. The joint marginal of the singletons is then a product of flat states. Its purification on the third part splits into independent maximally entangled pairs by the Schmidt decomposition, so any two parts have zero deficit. In type $1,2,2$ the singleton, say $i$, lies outside $K$. One doubleton contains $j$ and one label register, say $a$. A unitary on $aj$ controlled by $a$ undoes the Pauli on $j$. This leaves a fixed Bell pair on $ij$ and a maximally entangled rank-four state across $a:bc$. Again any two parts pass. All changes of basis here are internal to the respective parts. The uncovered state therefore defeats the family.
+
+\emph{4. Counting.} Choose one singleton from each test with nonempty complement. With at most two tests we can choose three terminals avoiding all selected singletons. This triple is uncovered. This proves the lower bound even for exact testing and completes the region count. For singleton tests the rule reduces to meeting every triple in at least one pair. A pair meets three triples, so three pairs cover at most nine. The four pairs $AB,CD,CO,DO$ suffice by the partition $AB\mid CDO$. Without $O$, every triple $abO$ forces the pair $ab$. All six such pairs suffice. Tensor powers of any uncovered witness preserve zero deficit and scale its excess linearly. This proves necessity even at any fixed finite tolerance when dimensions may grow.
+\end{proof}

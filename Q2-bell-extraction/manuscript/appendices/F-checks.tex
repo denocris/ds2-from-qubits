@@ -1,0 +1,34 @@
+\section{Reproducing the finite checks}\label{app:checks}
+
+The LaTeX source contains the numerical tables and all input conventions. In the supplement \emph{Bell extraction verification data and code}, version~1.0.0~\cite{checks}, run \texttt{sh verify.sh} for the algebraic and numerical checks, or \texttt{sh verify.sh --full} to include the C++17 enumeration. The archive contains the network matrices, machine-readable sign tables, contraction map, scripts and reference transcripts. The full command uses Python, NumPy, SciPy and a C++17 compiler. The analytic proofs of the bounds do not depend on floating-point optimization.
+
+\paragraph{Formal verification.}
+Run \texttt{make lean} with Lean~4.24.0 and Python~3.12. For entropy tables satisfying the stated hypotheses, the proofs cover the bounds in \eqref{eq:bounds} at every window, with the regularized cost expressed as an infimum, and the fixed-split estimate~\eqref{eq:anchor}. For networks, they cover the contraction inequality~\eqref{eq:strengthen} and both directions of~\eqref{eq:threshold} for Table~\ref{tab:graph}. The quantum interpretation of the entropy tables, the passage from the regularized limit to the infimum, and the state construction in Theorem~\ref{th:main} remain analytical.
+
+\subsection{The size of the prefix counterexample}\label{app:prefix}
+The eight-qubit example is minimal among pure qubit stabilizer states with five ordered region slots, allowing empty slots. Each qubit is assigned to one slot or the purifier. If the purifier is empty, $S_{\rm tot}=0$ already excludes a violation by Proposition~\ref{prop:bh}. We make no minimality claim for arbitrary states.
+
+For each prefix pair $X,Y$, group all other qubits into a third block. The tripartite stabilizer normal form~\cite{bfg} leaves on $XY$, up to local unitaries, $m$ Bell pairs, $g$ shared uniform classical bits from GHZ factors, and independent local noise. Thus
+\[
+ I(X:Y)=2m+g,\qquad E_P(X:Y)=m+g,\qquad G(X:Y)=g .
+\]
+Indeed the pure Bell factor splits off from every purification. After tracing the opposite side the two copies of the classical flag enforce an orthogonal direct sum with $2^g$ equiprobable blocks, costing at least $g$ further bits. Copying the common flag to a purifying register on one side and purifying the independent local noise locally attains this bound. As a control, deleting edge $Ae$ in Proposition~\ref{prop:bh} preserves $\mathcal C_5=-1$ and $H=7/2$, but the prefix mutual informations become $(0,0,3,3)$. Each of the final two cuts has $m=g=1$, so $L=4$ and the violation disappears.
+
+Every pure qubit stabilizer state is equivalent under single-qubit Clifford operations to a graph state~\cite{vdd}. Enumerating all labelled graphs incorporates every qubit permutation. For a graph with adjacency $\Gamma$, a stabilizer labelled by $a$ has Pauli components $(a,\Gamma a)$ over $\FF_2$. Stabilizers supported on a shore $U$ correspond to vectors supported there and in the kernel of $\Gamma_{U^c,U}$. The reduced state is the normalized projector fixed by these stabilizers, so its entropy is the crossing rank $\rank\Gamma_{U^c,U}$.
+
+For a tripartition $X,Y,Z$, the codimension of the sum of the three subspaces of stabilizers trivial on at least one respective block is $g$ by the tripartite normal form~\cite{bfg}. For each prefix, $g_j\ge I_j\bmod 2$ where $I_j$ is its mutual information. The identity $2(L-H)=\mathcal C_5+\sum_j g_j$ permits skipping any case with $\mathcal C_5+\sum_j(I_j\bmod2)\ge0$. The program computes the codimensions on all survivors. The example and its edge deletion give opposite signs as controls.
+
+Allowing empty slots and requiring at least one qubit in the purifier gives $\binom{n+4}{5}$ assignments of block sizes per labelled graph on $n$ qubits. For $n=1,2,3$ no case has negative cyclic slack. The remaining exhaustive counts in Table~\ref{tab:enum} precede the fixed-size calculation at eight qubits.
+
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$n$ & Cases & $\mathcal C_5<0$ & Pass parity screen & $H>L$\\\midrule
+4 & 3,584 & 25 & 0 & 0\\
+5 & 129,024 & 750 & 0 & 0\\
+6 & 8,257,536 & 46,757 & 408 & 0\\
+7 & 968,884,224 & 3,871,212 & 21,624 & 0\\\bottomrule
+\end{tabular}
+\captionof{table}{Exhaustive enumeration with five ordered region slots and a nonempty purifier.}\label{tab:enum}
+\end{minipage}\end{center}
+
+At eight qubits, fix the sizes $(1,1,1,2,2,1)$, including the purifier last. Exactly $345{,}024$ of the $2^{28}=268{,}435{,}456$ labelled graphs violate the prefix inequality, all with $2(H-L)=1$. These counts weight labelled graphs equally. They give no frequency for other ensembles.

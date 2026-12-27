@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite this supplement when using its code or generated verification data. Cite the accompanying paper for the mathematical results."
+title: "Bell extraction verification data and code"
+version: "1.0.0"
+authors:
+  - family-names: "De Nobili"
+    given-names: "Cristiano"
+    affiliation: "Critiqality, Milan"
+    email: "cristiano@critiqality.ai"
+license: MIT
+keywords:
+  - quantum information
+  - holographic entropy cone
+  - stabilizer states
+  - entanglement of purification
+abstract: >-
+  Verification programs, Lean proofs, finite certificates and transcripts
+  accompanying Bell Extraction and the Limits of Holographic Entropy
+  Constraints. The MIT licence covers verification programs, generated
+  data and Lean proof texts to the extent that the author holds the rights
+  to them. The manuscript and figures are excluded.
+preferred-citation:
+  type: unpublished
+  title: "Bell Extraction and the Limits of Holographic Entropy Constraints"
+  authors:
+    - family-names: "De Nobili"
+      given-names: "Cristiano"
+      affiliation: "Critiqality, Milan"
+      email: "cristiano@critiqality.ai"
+  year: 2026
+  version: "1.0.0"
+
+doi: "10.5281/zenodo.25685531"

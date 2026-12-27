@@ -1,0 +1,140 @@
+\section{Which linear functions of the entropies decide membership?}\label{app:decision}
+The input to the linear map is a list of entropies. This is a question about linear compression of that list. Entropy is nonlinear in the density matrix and no measurement model is assumed.
+
+Let $V$ be the real space of complement-symmetric functions vanishing on the empty set. Use one coordinate per nontrivial unordered cut, so $D=\dim V=2^{n-1}-1$. The Bell span $\BB=\operatorname{span}\{b_{ij}:i<j\}$ has dimension $\binom n2$ by the pair mutual information tests. A fixed real linear map $L:V\to\RR^m$ decides membership on a domain if a decoder of $Ls$ returns $\one_{\HH}(s)$ on that domain. A robust decoder must be correct for every additive output error of Euclidean norm at most some uniform $\epsilon>0$, using entropies in bits. Register dimensions are finite with no common upper bound.
+
+On all of $V$ pointedness already forces injectivity by comparing zero with a kernel vector of suitable sign. The challenge here is to realize both inputs by quantum states.
+
+Let $\mathcal F_n$ consist of one inward normal for each facet of $\HH$ except those proportional to an atomic subadditivity $I_s(i:j)\ge0$, with the purifier included. Put
+\begin{equation}\label{eq:invisible}
+ \mathcal N_n=\BB\cap\bigcap_{f\in\mathcal F_n}\ker f.
+\end{equation}
+This is the space of Bell directions invisible to all the remaining facets.
+
+\begin{thm}[Linear data criterion]\label{th:decision}
+For $n\ge4$ and any fixed prime $p$, the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item $L$ decides network membership robustly on pure uniform $\FF_p$-linear code states.
+\item $L$ decides network membership exactly on all pure states.
+\item $\ker L\subseteq\mathcal N_n$.
+\end{enumerate}
+For $n\ge8$, $\mathcal N_n=0$, so each task requires and admits rank $D$. For $4\le n\le6$, $\mathcal N_n=\BB$ by the known facets, giving minimum rank $D-\binom n2$. For $n=7$ the criterion holds but the explicit minimum rank is left open.
+\end{thm}
+
+For seven regions and a purifier the 99 independent superbalanced combinations miss the transition in Section~\ref{sec:example}. Any fixed linear map needs rank 127 in either model of Theorem~\ref{th:decision}. Exact data on codes alone are different, as explained below.
+
+All vectors may be rescaled by a common entropy unit when computing a kernel or a sign. Where physical realizability matters, we specify the units. A tensor product adds entropy vectors. Disjoint networks with like terminals identified also add their vectors, since the internal minimizations are independent.
+
+\subsection{The monogamy hyperplanes}
+For a partition into four nonempty blocks $A,B,C,D'$, network monogamy of mutual information (MMI) \cite{mmi,bao} states
+\[
+ \MM(s)=s(AB)+s(AC)+s(AD')-s(A)-s(B)-s(C)-s(D')\ge0.
+\]
+We recall the common kernel calculation in the language of tripartite information \cite[Sec.~3]{hhj}. If all the forms vanish then $I_s(A:BC)=I_s(A:B)+I_s(A:C)$ for all disjoint nonempty triples. When the remainder is empty, the same identity follows from complement symmetry. Additivity in both arguments gives
+\[
+ 2s(U)=I_s(U:U^c)=\sum_{i\in U,\ j\notin U} I_s(i:j).
+\]
+Thus $s\in\BB$, and conversely all these forms vanish on every edge.
+
+\begin{lem}[Stars on one face]\label{lem:stars}
+Fix one $\MM$. For nonnegative integer weights $w_i$ of total $2m$ put
+$f_w(S)=\min(w(S),2m-w(S))$, where $w(S)=\sum_{i\in S} w_i$. The stars with $\MM(f_w)=0$ span $\ker\MM$ over $\RR$ and its rational points over $\QQ$. Any finite list of such network vectors can be realized by fixed-prime codes in common field units.
+\end{lem}
+\begin{proof}
+A star with a free center gives $f_w$ by placing the center on either side. Restrict first to cuts of whole blocks. On the seven resulting coordinates, six unit edges between four representatives are independent and lie in the hyperplane. Each is a star. They therefore span its restriction. After matching these coordinates we need the unit vector $\delta_U$ at each cut $U|U^c$ that splits some block.
+
+Choose $a\in U,b\notin U$ in that block. Assign every other member of $U$ weight one, total $\ell$. Assign each remaining member of $U^c$ weight $\ell+1$, total $r$. Set
+\[
+ m=\ell+r+1,\qquad w_a=m-\ell,\quad w_b=m-r,\qquad
+ w^\pm=w\pm(\mathbf e_a-\mathbf e_b).
+\]
+All three choices are nonnegative and have total $2m$. The two anchors together weigh $m+1$, so for every whole-block cut the center follows their block. The coarse vector is a sum of edges and has $\MM=0$. A balanced shore containing $a$ must omit $b$ and solve $k+j(\ell+1)=\ell$ for the counts of the other two types. This forces $j=0,k=\ell$, identifying $U$ uniquely. For $F(t)=\min(t,2m-t)$ and integral $t$,
+\[
+  2F(t)-F(t-1)-F(t+1)=2\one_{t=m}.
+\]
+Cuts keeping both anchors together see no change. On all other cuts the identity applies and gives
+\begin{equation}\label{eq:star}
+     2f_w-f_{w^+}-f_{w^-}=2\delta_U .
+\end{equation}
+
+Choose $Q=p^a$ at least as large as the largest $2m$ in the list. Evaluate a polynomial of degree below $m$ at $2m$ distinct field elements, giving terminal $i$ exactly $w_i$ outputs. Vandermonde interpolation gives projection ranks $\min(w(S),m)$. Equation~\eqref{eq:code} gives entropy $f_w\log_2 Q$ in bits. Expansion in an $\FF_p$ basis keeps the code linear.
+\end{proof}
+
+\subsection{Directions outside the Bell span}\label{app:outside}
+Suppose $v\in\ker L\setminus\BB$. Choose a grouping and sign with $\MM(v)<0$. Let $g$ indicate cuts splitting a set of four representatives, one per block. It is the field-unit entropy vector of a four-party GHZ state, the uniform superposition of identical symbols. It has $\MM(g)=-1$. By Lemma~\ref{lem:stars},
+\begin{equation}\label{eq:splitv}
+ v=cg+\sum_j a_j f_j,\qquad c=-\MM(v)>0,\qquad \MM(f_j)=0.
+\end{equation}
+
+\noindent\textbf{Rational directions on codes.}
+For rational $v$ take rational coefficients and clear denominators by a common $N$. Put all negative star terms with reversed sign into $X$ and the positive terms and $Nc$ GHZ copies into $Y$. In the common field units of Lemma~\ref{lem:stars}, $Y-X=Nv$. Then $X$ is a network vector and $\MM(Y)<0$. These two physical inputs give identical observations.
+
+\medskip\noindent\textbf{Real directions on pure states.}
+For each nonempty even subset $J$ let $g_J$ indicate cuts splitting $J$. These $D$ vectors form a real basis. Indeed, assigning signs $\sigma_i=\pm1$ to the sides gives
+\[
+  g_J=1-2^{1-|J|}\!\!\sum_{\substack{F\subseteq J\\ |F|\ {\rm even}}}\prod_{i\in F}\sigma_i .
+\]
+Expand the indicators for all plus and all minus to get this identity. The nonconstant even characters give a triangular coefficient matrix with nonzero diagonal when ordered by inclusion.
+
+Every nonnegative real sum of the $g_J$ is a finite pure-state entropy vector in bits. A biased GHZ state on $J$ with squared coefficients $u,1-u$ contributes $h_2(u)g_J$, where binary entropy ranges over $[0,1]$. Take integer copies plus at most one remainder per coefficient. The point $z=\sum_Jg_J$ is interior to this cone. A split indicator has $\MM=-1$ if its support meets all four blocks and $0$ otherwise. Thus $\MM(z)<0$.
+
+Rescale $v$ positively to $k$ with $\MM(k)=\MM(z)$. Express $k-z=\sum_j c_j h_j$ by Lemma~\ref{lem:stars}, now using actual star entropies $h_j$ in bits. For large integers $N$,
+\[
+ z_N=Nk-\sum_j\lfloor Nc_j\rfloor h_j=Nz+\sum_j\{Nc_j\}h_j
+\]
+lies in the GHZ cone because the correction is bounded and $z$ is interior. Put negative terms of $\sum_j\lfloor Nc_j\rfloor h_j$ with reversed sign into $X$ and all positive terms plus $z_N$ into $Y$. Then $Y-X=Nk$ exactly, $X$ is a network vector and $\MM(Y)=N\MM(z)<0$.
+
+\subsection{Directions in the Bell span}\label{app:inside}
+Suppose $v\in\BB$ is not in $\mathcal N_n$. Choose a facet normal $f\in\mathcal F_n$ and sign with $f(v)<0$. Write $v=\sum_{i<j}v_{ij}b_{ij}$. Rational $v$ gives rational $v_{ij}=I_v(i:j)/2$.
+
+\paragraph{A network vector with room to vary all pairs.}
+The network cone is full dimensional. Indeed Lemma~\ref{lem:stars} spans a hyperplane, and the four-leaf unit star on one representative per block has strictly positive $\MM$. Rational polyhedrality~\cite[Proposition 7]{bao} gives a rational point $u$ in the relative interior of the facet $f=0$, for instance the sum of rational generators of its extreme rays. Every atomic mutual information is strictly positive there. If such a form vanished at $u$ but were positive at some $z$ on the facet, then $u+\epsilon(u-z)$ would still lie on the facet for small $\epsilon>0$ and would violate subadditivity. Vanishing on the whole facet would make the atomic form proportional to $f$, contrary to its selection.
+
+Use rational capacities as in Corollary~\ref{cor:ray}, clear denominators and double. By Theorem~\ref{th:main}, in units of one fixed extension field of characteristic $p$, a positive integral multiple $X$ of $u$ has a realization
+\[
+  X=Y_0+\sum_{i<j} m_{ij}b_{ij},\qquad m_{ij}=I_X(i:j)/2\ge1,
+\]
+where $Y_0$ is an actual code vector and all displayed pair factors are independent. In particular $f(X)=0$. This also proves that every such facet with a nonzero Bell response is violated by some fixed-prime code state. Simply remove a pair on which $f$ is positive.
+
+\paragraph{Two physical inputs.}
+Choose an integer $M>0$ with $Mm_{ij}>|v_{ij}|$ for all pairs. Then
+\[
+ X'=MX,\qquad
+ Y'=MY_0+\sum_{i<j}(Mm_{ij}+v_{ij})b_{ij}=X'+v .
+\]
+The first vector is a network vector and the second satisfies $f(Y')=f(v)<0$. In bits both vectors acquire the same factor $\log_2 q$, which preserves the kernel relation. A nonnegative real edge weight in bits is realized by an integer number of ordinary Bell pairs and one biased pair with the remaining binary entropy. Thus both inputs are exact finite pure-state vectors. For rational $v$, multiplying both by a common denominator makes the displayed weights integral in field units. The resulting vectors have code realizations, including after expansion over $\FF_p$. For real $v$ both are nonnegative real combinations of fixed-prime code vectors, which we use next.
+
+\subsection{Uniform error and sufficiency}\label{app:robust}
+For any $v\in\ker L$ outside $\mathcal N_n$ the preceding proofs give two nonnegative real combinations $X',Y'$ of fixed-prime code vectors with $L(Y'-X')=0$. Outside $\BB$ use the sign split of \eqref{eq:splitv} without clearing denominators. In both cases the generators used for $X'$ are network vectors and $Y'$ strictly violates a network inequality. Convert to bits using the same factor for both.
+
+List the coefficients in these combinations as $\alpha_1,\dots,\alpha_h$. There exist unbounded positive integers $K$ with
+$\max_\ell\operatorname{dist}(K\alpha_\ell,\mathbb Z)\to0$.
+Indeed, divide the unit cube into $m^h$ boxes of side $1/m$ and place the fractional parts of the first $m^h+1$ multiples, starting at zero, into them. Subtract two in one box. If the denominators stay bounded on a subsequence one is an exact common denominator and its multiples suffice.
+
+Round the scaled coefficients to the nearest integers, on this common sequence of $K$. They remain nonnegative. Only finitely many fixed generators occur, so the absolute error of each sum in bits is at most the maximum rounding error times the sum of the generator norms, hence $o(1)$. Tensor products now give actual code vectors $X_K=KX'+o(1)$ and $Y_K=KY'+o(1)$. The first is a network by construction. The violated slack of the second is a strictly negative multiple of $K$ plus $o(1)$. Meanwhile $L(Y_K-X_K)=o(1)$, so for every fixed positive error radius the two output balls eventually intersect. Their midpoint would require opposite decisions.
+
+Conversely, on pure states subadditivity holds automatically. If $\ker L\subseteq\mathcal N_n$, all the other facets factor through $L$. For codes take integral normals for these finitely many facets by rational polyhedrality. Each factors as $f=a_f L$, and $f(s)\in(\log_2 p)\mathbb Z$ by \eqref{eq:code}. Thus errors smaller than $\log_2 p/(2\max_f\|a_f\|_2)$ permit exact recovery of the signs by rounding. Finally, equality of exact observations on two code vectors places their difference divided by $\log_2 p$ in $\ker L\cap\QQ^D$. The rational condition therefore suffices as well.
+\begin{rem}[Exact real outputs on codes]
+If assertion 1 of Theorem~\ref{th:decision} is weakened to exact data, its criterion is $\ker L\cap\QQ^D\subseteq\mathcal N_n$. For $n\ge8$ this requires only rational injectivity, and the row $(1,\pi,\ldots,\pi^{D-1})$ suffices by transcendence. For entries in a fixed real number field of degree $a$, expanding each row in a rational basis gives the lower bound $\lceil D/a\rceil$, attained by packing successive groups of up to $a$ coordinates with the basis elements. This presumes unlimited precision.
+\end{rem}
+
+\paragraph{An explicit example of the precision issue.}
+At eight terminals put $v=-b_{AB}+\sqrt2\,b_{AC}$ and $L(s)=s+I_s(A:B)v/2$. This projection has kernel $\RR v$, with no nonzero rational point. In the field units of Section~\ref{sec:seven}, $L(x)=L(y+\sqrt2\,b_{AC})$. Both inputs are physical and the second has $\mathcal W=-2$. For positive integers $h,K$ with $h^2-2K^2=\pm1$ use the code vectors $Kx$ and $Ky+h b_{AC}$. The second has slack $-2K$. Since $\|b_{AC}\|_2=8$ on the 127 coordinates, the output distance is
+\[
+  8|h-\sqrt2 K|=\frac{8}{h+\sqrt2 K}.
+\]
+It tends to zero along $h+K\sqrt2=(1+\sqrt2)^j$ as $j\to\infty$. Conversion to bits multiplies the distance by the fixed factor $\log_2 q$.
+\subsection{The eight-terminal obstruction and its lifts}\label{app:perms}
+Suppose $n\ge8$. The subspace $\mathcal N_n$ is permutation invariant, since the cone and the atomic subadditivities are. Write $s_i=\sum_{j\ne i}b_{ij}$. Every nonzero permutation-invariant subspace of $\BB$ contains at least one of
+\[
+ d_0=\sum_{i<j}b_{ij},\quad d_1=s_A-s_O,\quad
+ d_2=b_{AB}+b_{CD}-b_{AC}-b_{BD}.
+\]
+Indeed, constant coefficients give $d_0$. Otherwise some transposition $(ij)$ moves the vector. Subtracting its translate gives
+$\sum_{u\ne i,j}(v_{iu}-v_{ju})(b_{iu}-b_{ju})$ with symmetric indices. If the differences are constant we obtain a multiple of a star difference. If two differ, subtract the expression with those two indices exchanged to get a nonzero multiple of an alternating four-cycle. Relabel and rescale.
+
+Write $d=d^+-d^-$ for any of the three choices, separating positive and negative edge coefficients. Pad the state $y$ of Proposition~\ref{prop:small} with pure extra parties. Lift $\mathcal W$ from Appendix~\ref{app:cert} by grouping all extra terminals with $O$, preserving network validity by identification. Every $d^+$ contains $b_{AB}$. For $d_1$ the negative terms are edges from $O$ other than $OA$, and for $d_2$ they are $AC,BD$. All are killed by $\mathcal W$, including edges inside the enlarged block. Hence
+\begin{equation}\label{eq:ends}
+ \mathcal W(y+d^-)=-2,\qquad y+d^+=x+(d^+-b_{AB})\in\HH .
+\end{equation}
+The two vectors are physical and differ by $d$. They satisfy every atomic subadditivity, so a facet in $\mathcal F_n$ must distinguish them. Consequently none of the $d$ lies in $\mathcal N_n$, forcing $\mathcal N_n=0$. This completes the proof of Theorem~\ref{th:decision}.\hfill$\square$

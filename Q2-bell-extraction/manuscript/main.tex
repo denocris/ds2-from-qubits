@@ -1,0 +1,28 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\newcommand{\DoNotLoadEpstopdf}{}% All figures are drawn in TeX.
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\definecolor{bluegreen}{rgb}{0.02,0.28,0.33}
+\usepackage{tikz,capt-of}
+\usepackage[colorlinks,linkcolor=bluegreen,citecolor=bluegreen,urlcolor=bluegreen,
+ pdfauthor={Cristiano De Nobili},pdftitle={Bell Extraction and the Limits of Holographic Entropy Constraints}]{hyperref}
+\input{commands}%
+\begin{document}
+\pdfbookmark[1]{Title and abstract}{title}
+\input{metadata}%
+\input{abstract}%
+\input{body}%
+\phantomsection
+\addcontentsline{toc}{section}{References}
+
+\begingroup\small
+\bibliographystyle{q2}
+\bibliography{refs}
+\endgroup
+\end{document}

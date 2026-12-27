@@ -1,0 +1,4 @@
+n=2 smallest prime above B_n: q=5  solutions found on 150/150 random networks (max random trials needed 13)
+n=3 smallest prime above B_n: q=11  solutions found on 150/150 random networks (max random trials needed 6)
+n=4 smallest prime above B_n: q=19  solutions found on 150/150 random networks (max random trials needed 5)
+n=5 smallest prime above B_n: q=59  solutions found on 150/150 random networks (max random trials needed 2)

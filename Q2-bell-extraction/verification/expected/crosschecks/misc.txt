@@ -1,0 +1,12 @@
+norm 1.0
+tests 90 covering 36 mismatch criterion vs (I-2logneg>0): []
+entropies [2. 2. 2. 1. 1. 2. 2. 3. 3. 2. 3. 3. 3. 3. 2.]
+min #tests: region 3 region w/o purifier 3 singleton 4 singleton w/o O 6
+three tests on ABC cover all: True
+min[max RHS(anchor)-delta] 0.04845775125859286
+pair p=0.5: I(A:BC)=2.000000, exact m=1, Delta=0.000000, distance to cone=0
+pair p=0.499: I(A:BC)=1.999994, exact m=0, Delta=1.999994, distance to cone=0
+pair p=0.4: I(A:BC)=1.941901, exact m=0, Delta=1.941901, distance to cone=0
+pair p=0.1: I(A:BC)=0.937991, exact m=0, Delta=0.937991, distance to cone=0
+star identity failures 0
+min F8,C5 on random graphs [np.float64(0.0), np.float64(0.0)] rank of zero sets (facet=30): 30 30

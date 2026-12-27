@@ -1,0 +1,8 @@
+14 rows in table 4; 11 in strict table
+active sign vectors 206 violations of 1/5 table 0 | strict layers 195 violations of 2/13 table 0
+5-GHZ dist 1.0 /5
+4-GHZ dist 1.0 /7
+2/13 example d*13 = 4.000000000000001 check M12 -2.0
+u12+M13+M23 value -4.0 norm 13.0
+direction = g+a5/2: True d*5/delta 1.0
+random: 4000 bound violations 0 finer violations 0 range 0.14285714285620107 0.20000000000000023 equality-characterisation mismatches 0

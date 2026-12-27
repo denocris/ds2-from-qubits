@@ -1,0 +1,87 @@
+\section{Local splits and odd cyclic inequalities}\label{sec:cycle}
+
+What constraints does complete extraction impose on the entropies of a given state? We assume no network, code or stabilizer structure. All entropies in this section are in bits.
+
+\subsection{The cost of a local split}
+
+For a pure state on $bXZ$, apply an isometry $V:b\to PQ$. Define
+\begin{equation}\label{eq:cost}
+ L_V(b\to X)=I(Q:X\mid P)+I(P:Z),\qquad
+ \Lambda(b\to X)=\inf_V L_V(b\to X).
+\end{equation}
+The arrow indicates which register is split. The first term measures information about $X$ lost when $Q$ is discarded. The second measures information about the complement that remains in $P$. The chain rule gives
+\[
+ L_V=I(b:X)-I(P:X)+I(P:Z),\qquad
+ I(P:Z)=S(P)+S(PQX)-S(QX).
+\]
+The second identity uses purity. Thus only $\rho_{bX}$ is needed, even for the leakage term. We allow all finite output registers and do not require the infimum to be attained. By strong subadditivity and the split retaining just the extracted half,
+\begin{equation}\label{eq:comparison}
+ 0\le \Lambda(b\to X)\le \Delta(b:X).
+\end{equation}
+Indeed this half is independent of $Z$ and carries $2m(b:X)$ bits of mutual information with $X$.
+
+Two simple choices give $\Lambda\le\min\{I(b:X),2S(b)-I(b:X)\}$, by retaining none or all of $b$. For a fixed isometry the cost is continuous in the finite-dimensional input state. Splits defined on a support can be extended to the full input space, enlarging the outputs if needed. If $\rho_j\to\rho$ in trace norm at fixed input dimensions, choose a split with cost at most $\Lambda(\rho)+\alpha$ at $\rho$. Applying it to every $\rho_j$ gives $\limsup_j\Lambda(\rho_j)\le\Lambda(\rho)+\alpha$. Send $\alpha$ to zero. This upper semicontinuity protects a small upper bound against sufficiently small perturbations.
+
+For example, a pure pair with squared Schmidt coefficients $p,1-p$ has zero cost when $P=b$. At $p=1/2$ its exact deficit is zero. For $0<p<1$ and $p\ne1/2$ its simple local spectrum precludes a nontrivial maximally mixed factor, and $\Delta=2h_2(p)$ with $h_2$ the binary entropy. The network is a single edge of weight $h_2(p)$ throughout. Small split cost therefore need not certify exact extraction.
+
+Define also the regularized cost
+\[
+ D(b\to X)=\lim_{\ell\to\infty}
+       \Lambda(b^\ell\to X^\ell)/\ell .
+\]
+Here the joint state consists of $\ell$ independent copies. Product splits give subadditivity, so the limit equals the infimum and $0\le D\le\Lambda$. The single-copy test below requires no limiting operation.
+
+\subsection{The odd cyclic family}
+We use the chain rule and strong subadditivity, $I(U:V|Z)=S(UZ)+S(VZ)-S(Z)-S(UVZ)\ge0$. Apply an arbitrary isometry $O\to PQ$ on the support of $O$. For $Y\subseteq O^c$ write $d(Y)=I(O:Y)$ and $g(Y)=I(P:Y)$. If $Y\subseteq Z\subseteq O^c$, then
+\begin{equation}\label{eq:increments}
+ 0\le g(Z)-g(Y)\le d(Z)-d(Y).
+\end{equation}
+Indeed, the first difference is $I(P:Z\setminus Y|Y)$, and including $Q$ adds $I(Q:Z\setminus Y|PY)$. For the special choice of $P$ paired with $X$ in a maximal extraction, $g(X)=2m(O:X)$ and $g(Y)=0$ for $Y$ disjoint from $X$, since the pure pair factors from every extension. The change of basis on $X$ proves only these endpoint identities. The intermediate regions retain their original coordinates.
+
+\begin{thm}[A quantitative cyclic bound]\label{th:cyclic}
+Partition a finite pure state into $O,A_0,\ldots,A_{2k}$ with $k\ge1$. With indices modulo $2k+1$, let $W_i=A_i\cdots A_{i+k-1}$ and $V_i=W_i A_{i+k}$. Define
+\begin{equation}\label{eq:cyclic}
+ \mathcal C_{2k+1}:=\sum_{i=0}^{2k}\big[S(V_i)-S(W_i)\big]-S(O).
+\end{equation}
+For every $i$, with $D_i=D(O\to W_i)$,
+\begin{equation}\label{eq:bounds}
+ -\mathcal C_{2k+1}\ \le\ D_i\ \le\ \Lambda(O\to W_i)\ \le\ \Delta(O:W_i).
+\end{equation}
+The coefficient one is sharp. For this ordering, complete extraction for even one of these pairs implies the corresponding cyclic inequality of~\cite[Eq.~(4.11)]{bao}.
+\end{thm}
+
+\begin{proof}
+Put $X=W_0$ and let $R$ be its complement on the cycle, excluding $O$. Slide the window $k$ times. Since $W_k\subseteq R$ and $V_i=W_i\cup W_{i+1}$, \eqref{eq:increments} gives, for every $P$,
+\begin{equation}\label{eq:channel}
+ \begin{aligned}
+ I(P:X)-I(P:R)
+ &\le \sum_{i=0}^{k-1}\big[g(W_i)-g(W_{i+1})\big]\\
+ &\le\sum_{i=0}^{k-1}\big[d(V_i)-d(W_{i+1})\big]\\
+ &= 2kS(O)-\sum_{j=1}^{2k}d(W_j)
+  =\mathcal C_{2k+1}+I(O:X).
+ \end{aligned}
+\end{equation}
+
+Here $d(V_i)=2S(O)-d(W_{i+k+1})$ by purity, and the same complement relation gives $\sum_j d(W_j)=2kS(O)-\mathcal C_{2k+1}$. Rearrange \eqref{eq:channel} to get $-\mathcal C_{2k+1}\le L_V(O\to X)$ and take the infimum. Rotate the starting point. On $\ell$ copies the cyclic slack is multiplied by $\ell$. Divide by $\ell$ and take the limit to obtain the first bound of \eqref{eq:bounds}. The remaining bounds follow from the definitions and \eqref{eq:comparison}. On a qubit GHZ state shared by all $2k+2$ blocks, $\mathcal C_{2k+1}=-1$ and each tested marginal is a shared classical bit. Thus $\Delta=1$ and all the inequalities are equalities.
+\end{proof}
+
+A violation by $\delta$ bits forces at least $\delta$ bits of unextracted mutual information at \emph{every} window. For prime-dimensional stabilizer systems this bounds the GHZ yield from below. In general a deficit can also come from a partially entangled bipartite pure state.
+
+\paragraph{The three-region case.}
+Write $I_3(A:B:C)=I(A:B)+I(A:C)-I(A:BC)$. Then $\mathcal C_3=-I_3(A:B:C)$, with the same value after exchanging a region with the purifier. The inequality $\mathcal C_3\ge 0$ is monogamy of mutual information (MMI). Already the definition of squashed entanglement~\cite{cw} gives
+\[
+  \mathcal C_3=I(O:A|B)-I(O:A)
+      \ge 2E_{\rm sq}(O:A)-I(O:A)\ge-\Delta(O:A).
+\]
+Indeed $B$ is an admissible extension and every extension retains an extracted pure pair, contributing $2m$ to conditional mutual information. Hayden, Headrick and Maloney~\cite[Sec.~5]{mmi} discuss the connection between monogamy and squashing. Nezami and Walter~\cite{nw} interpret $-I_3/2$ in random stabilizer networks in terms of the entanglement left after extracting pairs at large bond dimension. Equation~\eqref{eq:channel} treats arbitrary states and a sequence of overlapping windows.
+
+\paragraph{When is the exact bound tight?}
+For $P$ the extracted half on $O$ in a maximal extraction with $W_0$, the first inequality of \eqref{eq:channel} is an equality since $g(R)=g(W_k)=0$. The slack in the second inequality is
+\[
+ \mathcal C_{2k+1}+\Delta(O:W_0)=
+ \sum_{j=0}^{k-1}\big[I(P:A_{j+k}\mid W_j)+I(Q:A_j\mid PW_{j+1})\big].
+\]
+Indeed, insert $g(V_j)$ in each difference and apply \eqref{eq:increments}. Equality holds at this window exactly when both conditional mutual informations vanish at every step. For a general split an additional term $I(P:R\setminus W_k\mid W_k)$ enters the slack $\mathcal C_{2k+1}+L_V$. This statement concerns a specified split.
+
+\paragraph{Strict inequality for stabilizer states.}
+For a positive integer $u$, take $u$ copies of the code in Theorem~\ref{th:main} for a unit star on $2k+2$ terminals, together with $2ku+1$ GHZ states over the same field. In field units the star has slack $2k$ and zero deficit at every window. Each GHZ copy has slack $-1$ and deficit one. The deficits add here by Lemma~\ref{lem:split} and multiplicativity of the partial-transpose norm. Thus the slack stays at $-1$ while the minimum deficit is $2ku+1$.

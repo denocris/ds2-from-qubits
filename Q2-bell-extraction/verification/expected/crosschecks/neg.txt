@@ -1,0 +1,7 @@
+edges 36 internal degs {'a': 6, 'b': 6, 'c': 4, 'd': 4, 'e': 4, 'f': 4, 'g': 4, 'h': 4, 'i': 4, 'j': 4, 'k': 4}
+dim C 12 entropies==x True
+dim W_AB 1
+in span of rest: False
+residual dim 11 entropies==y True e -2 W -2
+nonzero triple intersections before/after removal: 0 0
+codes 464 mismatches 0 with t>0: 236 with m>0: 259

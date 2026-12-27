@@ -1,0 +1,128 @@
+def Bell.Network.nb : Nat → List Nat :=
+fun x =>
+  match x with
+  | 8 => [0, 0]
+  | 9 => [0, 0]
+  | 10 => [0, 2]
+  | 11 => [0, 2]
+  | 12 => [1, 3, 8, 10]
+  | 13 => [1, 5, 9, 10]
+  | 14 => [1, 6, 9, 11]
+  | 15 => [1, 4, 8, 11]
+  | 16 => [1, 7, 8, 9]
+  | 17 => [3, 4, 7, 8]
+  | 18 => [5, 6, 7, 9]
+  | x => []
+def Bell.Network.E : Nat → Nat → List (Nat × Nat) :=
+fun x x_1 =>
+  Nat.brecOn (motive := fun x => Nat → List (Nat × Nat)) x
+    (fun x f x_2 =>
+      (match (motive := (x : Nat) → Nat → Nat.below (motive := fun x => Nat → List (Nat × Nat)) x → List (Nat × Nat)) x,
+          x_2 with
+        | 0, x => fun x => []
+        | n.succ, j => fun x => List.map (fun v => (j, v)) (Bell.Network.nb j) ++ x.1 (j + 1))
+        f)
+    x_1
+def Bell.Network.G : List (Nat × Nat) :=
+Bell.Network.E 11 8
+Bell.Network.G_explicit : Bell.Network.G =
+  have y :=
+    have y :=
+      have y := [(17, 8), (18, 5), (18, 6), (18, 7), (18, 9)];
+      (16, 9) :: (17, 3) :: (17, 4) :: (17, 7) :: y;
+    have y := (15, 8) :: (15, 11) :: (16, 1) :: (16, 7) :: (16, 8) :: y;
+    (14, 9) :: (14, 11) :: (15, 1) :: (15, 4) :: y;
+  have y :=
+    have y := (13, 5) :: (13, 9) :: (13, 10) :: (14, 1) :: (14, 6) :: y;
+    (12, 3) :: (12, 8) :: (12, 10) :: (13, 1) :: y;
+  have y := (10, 0) :: (10, 2) :: (11, 0) :: (11, 2) :: (12, 1) :: y;
+  (8, 0) :: (8, 0) :: (9, 0) :: (9, 0) :: y
+def Bell.Network.count : (Nat → Bool) → List (Nat × Nat) → Nat :=
+fun q x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List (Nat × Nat)) → List.below x → Nat) x with
+      | [] => fun x => 0
+      | (a, b) :: r => fun x => (if q a = q b then 0 else 1) + x.1)
+      f
+def Bell.Network.lvl : Nat → Bool → List Nat → Nat :=
+fun M b x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List Nat) → List.below x → Nat) x with
+      | [] => fun x => 0
+      | v :: r => fun x => (if b = Bell.Network.bit M v then 0 else 1) + x.1)
+      f
+def Bell.Network.mc : Nat → Nat → Nat → Nat :=
+fun x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => Nat → Nat → Nat) x
+    (fun x f x_3 x_4 =>
+      (match (motive := (x : Nat) → Nat → Nat → Nat.below (motive := fun x => Nat → Nat → Nat) x → Nat) x, x_3, x_4 with
+        | 0, x, x_5 => fun x => 0
+        | n.succ, j, M => fun x =>
+          Min.min (Bell.Network.lvl M Bool.false (Bell.Network.nb j) + x.1 (j + 1) M)
+            (Bell.Network.lvl M Bool.true (Bell.Network.nb j) + x.1 (j + 1) (M ||| 2 ^ j)))
+        f)
+    x_1 x_2
+def Bell.Network.x : Nat → Nat :=
+fun m => Bell.Network.mc 11 8 (m % 256)
+Bell.Network.count_append : ∀ (q : Nat → Bool) (l r : List (Nat × Nat)),
+  Bell.Network.count q (l ++ r) = Bell.Network.count q l + Bell.Network.count q r
+Bell.Network.count_level : ∀ (q : Nat → Bool) (M j : Nat) (l : List Nat),
+  (∀ (v : Nat), v ∈ l → Bell.Network.bit M v = q v) →
+    Bell.Network.count q (List.map (fun v => (j, v)) l) = Bell.Network.lvl M (q j) l
+Bell.Network.nb_lt : ∀ (j v : Nat), v ∈ Bell.Network.nb j → v < j
+Bell.Network.bit_or : ∀ (M j v : Nat),
+  Bell.Network.bit (M ||| 2 ^ j) v = if v = j then Bool.true else Bell.Network.bit M v
+Bell.Network.bit_top : ∀ (M j : Nat), M < 2 ^ j → Bell.Network.bit M j = Bool.false
+Bell.Network.mc_le : ∀ (n j M : Nat) (q : Nat → Bool),
+  M < 2 ^ j →
+    (∀ (v : Nat), v < j → Bell.Network.bit M v = q v) →
+      Bell.Network.mc n j M ≤ Bell.Network.count q (Bell.Network.E n j)
+Bell.Network.mc_attained : ∀ (n j M : Nat),
+  M < 2 ^ j →
+    ∃ q,
+      (∀ (v : Nat), v < j → q v = Bell.Network.bit M v) ∧
+        Bell.Network.count q (Bell.Network.E n j) = Bell.Network.mc n j M
+Bell.Network.bit_mod : ∀ (m i : Nat), i < 8 → Bell.Network.bit (m % 256) i = Bell.Network.bit m i
+Bell.Network.x29 : Bell.Network.x 29 = 8
+Bell.Network.x46 : Bell.Network.x 46 = 9
+Bell.Network.x86 : Bell.Network.x 86 = 9
+Bell.Network.x101 : Bell.Network.x 101 = 8
+Bell.Network.x2 : Bell.Network.x 2 = 5
+Bell.Network.x25 : Bell.Network.x 25 = 10
+Bell.Network.x53 : Bell.Network.x 53 = 12
+Bell.Network.x62 : Bell.Network.x 62 = 11
+Bell.Network.x77 : Bell.Network.x 77 = 12
+Bell.Network.x97 : Bell.Network.x 97 = 10
+Bell.Network.x118 : Bell.Network.x 118 = 11
+Bell.Network.x1 : Bell.Network.x 1 = 6
+Bell.Network.x3 : Bell.Network.x 3 = 9
+Bell.Network.xCO : Bell.Network.x 4 + Bell.Network.x 127 = Bell.Network.x 123
+Bell.Network.xDO : Bell.Network.x 8 + Bell.Network.x 127 = Bell.Network.x 119
+Bell.Network.xGO : Bell.Network.x 64 + Bell.Network.x 127 = Bell.Network.x 63
+def Bell.Network.edges : {A : Type} → A → List (Nat × Nat) → List (Bell.Network.Edge Nat A) :=
+fun {A} u l => List.map (fun e => { src := e.fst, dst := e.snd, weight := u }) l
+@Bell.Network.cost_edges : ∀ {A : Type} [inst : Lean.Grind.IntModule A] (u : A) (q : Bell.Network.Shore Nat)
+  (l : List (Nat × Nat)), Bell.Network.cost q (Bell.Network.edges u l) = Bell.Network.copies u (Bell.Network.count q l)
+@Bell.Network.copies_add : ∀ {A : Type} [inst : Lean.Grind.IntModule A] (u : A) (a b : Nat),
+  Bell.Network.copies u (a + b) = Bell.Network.copies u a + Bell.Network.copies u b
+@Bell.Network.saturated : ∀ {A : Type} [inst : Lean.Grind.IntModule A] (u : A),
+  (Bell.Network.witness fun m => Bell.Network.copies u (Bell.Network.x m)) = 0
+def Bell.Network.Realizes : {A : Type} →
+  [Lean.Grind.IntModule A] → [LE A] → {T : Type} → List (Bell.Network.Edge T A) → (Fin 8 → T) → (Nat → A) → Prop :=
+fun {A} [Lean.Grind.IntModule A] [LE A] {T} es t s =>
+  (∀ (e : Bell.Network.Edge T A), e ∈ es → 0 ≤ e.weight) ∧
+    ∀ (m : Nat),
+      ∃ p,
+        Bell.Network.Traces t m p ∧
+          Bell.Network.cost p es = s m ∧
+            ∀ (q : Bell.Network.Shore T), Bell.Network.Traces t m q → s m ≤ Bell.Network.cost q es
+@Bell.Network.threshold : ∀ {A : Type} [inst : Lean.Grind.IntModule A] [inst_1 : LE A] [inst_2 : LT A]
+  [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A] [Lean.Grind.OrderedAdd A] (u w : A),
+  0 ≤ u →
+    ((∃ T es t, Bell.Network.Realizes es t fun m => Bell.Network.copies u (Bell.Network.x m) + Bell.Network.ab w m) ↔
+      0 ≤ w)
+@Bell.Network.complement : ∀ {A : Type} [inst : Lean.Grind.IntModule A] [inst_1 : LE A] [inst_2 : LT A]
+  [inst_3 : Std.IsLinearOrder A] [Std.LawfulOrderLT A] [Lean.Grind.OrderedAdd A] {T : Type}
+  (es : List (Bell.Network.Edge T A)) (t : Fin 8 → T) (s : Nat → A),
+  Bell.Network.Realizes es t s →
+    ∀ (m m' : Nat), (∀ (i : Fin 8), Bell.Network.bit m' ↑i = !Bell.Network.bit m ↑i) → s m' = s m

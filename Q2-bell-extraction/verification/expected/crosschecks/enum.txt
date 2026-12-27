@@ -1,0 +1,5 @@
+n=4 assignments=56 cases=3584 C5<0=25 screen=0 violations=0 | nonempty slots: screen=0 viol=0
+n=5 assignments=126 cases=129024 C5<0=750 screen=0 violations=0 | nonempty slots: screen=0 viol=0
+n=6 assignments=252 cases=8257536 C5<0=46757 screen=408 violations=0 | nonempty slots: screen=0 viol=0
+n=7 assignments=462 cases=968884224 C5<0=3871212 screen=21624 violations=0 | nonempty slots: screen=408 viol=0
+n=8 assignments=1 cases=268435456 C5<0=2160468 screen=782928 violations=345024 | nonempty slots: screen=782928 viol=345024

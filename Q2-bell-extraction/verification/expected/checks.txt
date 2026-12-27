@@ -1,0 +1,72 @@
+Exact witness checks 900 by type [(((0, 1, 4), 0), 5), (((0, 2, 3), 0), 10), (((1, 1, 3), 3), 30), (((1, 2, 2), 6), 45)]
+singleton only False exclude O False minimum and count (3, 15795)
+singleton only False exclude O True minimum and count (3, 585)
+singleton only True exclude O False minimum and count (4, 10)
+singleton only True exclude O True minimum and count (6, 1)
+After omitting anchor 0 unseen triple (0, 3, 4)
+After omitting anchor 1 unseen triple (1, 3, 4)
+After omitting anchor 2 unseen triple (2, 3, 4)
+Uncovered. X [1, 2] P [] loss 0 leakage 0 excess 2
+Uncovered. X [1, 4] P [0] loss 0 leakage 0 excess 2
+All exact tests passed.
+14 base and 11 refined types, 243 labelled layers, 7776 reconstructed cuts
+Maximum refined small-layer radius 2/13 corrupted-layer failures 195
+3/20 obstruction (-1, -1, -1, 1, 1) slack -4 coefficient norm 13 ratio 2/13
+3/20 obstruction (-1, 0, 0, 1, 1) slack -2 coefficient norm 13 ratio 2/13
+positive edge shift, v (-1, -1, -1, -1, 1) delta 2 gamma 2
+positive edge shift, v (-1, -1, -1, 1, 1) delta 2 gamma 0
+positive edge shift, v (-1, -1, -1, -1, -1) delta 2 gamma 2
+All exact layer checks passed.
+Printed certificate data match certificates.json
+systems 142506 unique linear solutions 55564 sorted feasible candidates 11
+2v (-2, 0, 0, 0, 0) certified error 1/7
+2v (-2, 0, 0, 0, 2) certified error 1/7
+2v (-2, 0, 0, 2, 2) certified error 2/13
+2v (-1, -1, -1, -1, -1) certified error 1/5
+2v (-1, -1, -1, -1, 1) certified error 1/5
+2v (-1, -1, -1, 0, 0) certified error 3/20
+2v (-1, -1, -1, 1, 1) certified error 2/13
+2v (-1, -1, 0, 0, 0) certified error 1/7
+2v (-1, -1, 0, 0, 1) certified error 1/7
+2v (-1, -1, 1, 1, 1) certified error 1/7
+2v (0, 0, 0, 0, 0) certified error 0
+maximum certified error 1/5
+Facet 8 holds coefficientwise. Mutation detected.
+8 boundary checks, 8128 pairs, zero-input mutation detected.
+restored 0 e -2 W -2
+restored 1/2 e -1 W -1
+restored 1 e 0 W 0
+restored 2 e 2 W 2
+256 graph cuts, 127 independent coefficients, 28 residual mutual informations passed.
+W responses in order AB, AC, BD, BO, CO, DO, EO, FO, GO: [2, 0, 0, 0, 0, 0, 0, 0, 0]
+Quaternary encoder: 256 subsets, 129 nonzero triple intersections. E:BCFG W=1, t=1, m=0.
+12x in bits: 256 cuts match after AB completion. Wrong EB completion fails on 128
+Odd encoder: 256 rational ranks, pivots -1,1,2. Characteristic-two control fails on 38
+F4096 code dimension 12 all 256 ranks and 966 zero triple intersections verified
+F4096 code dimension 11 all 256 ranks and 966 zero triple intersections verified
+Trial 0, field period 4095. Erasing a check row reduces rank. E:BCFG W=1, t=0, m=1 at q=4096.
+Binary recheck: 144 input bits, 256 cuts and 966 partitions verified.
+Binary recheck: 132 input bits, 256 cuts and 966 partitions verified.
+Extensions tested 720 max endpoint error below tolerance True mixed spectral-copy counterexamples 90
+48 extensions with fixed ABC. Different cut vectors from first 47 all pass True
+active 4 p 0.01 distance / S(AB) 0.142857142857
+active 4 p 0.23 distance / S(AB) 0.142857142857
+active 4 p 0.5 distance / S(AB) 0.142857142857
+active 5 p 0.01 distance / S(AB) 0.2
+active 5 p 0.23 distance / S(AB) 0.2
+active 5 p 0.5 distance / S(AB) 0.2
+second extremal ray, distance in normalized units 0.2000000000000001
+classical shared labels 2 gap below tolerance True deficit 1.0
+classical shared labels 3 gap below tolerance True deficit 1.5849625
+classical shared labels 4 gap below tolerance True deficit 2.0
+classical shared labels 8 gap below tolerance True deficit 3.0
+Biased pair p 0.499 deficit 1.99999423 keep-all split cost zero
+Biased pair p 0.5 deficit 0.0 keep-all split cost zero
+GHZ keep 0 loss and leak 1 0 I3 1
+GHZ keep 1 loss and leak 0 1 I3 1
+120 generic pure inputs, 1080 anchor comparisons and 120 reduced-state leakage identities passed
+Amplitude check omit Ae False twice H 7 prefix MI [0, 0, 2, 4]
+Amplitude check omit Ae True twice H 7 prefix MI [0, 0, 3, 3]
+Window spacing at all odd lengths 5 to 2001 passed.
+Six active terminals: 1024 patterns screened by 65 partitions, 11 survive, 704 cuts rebuilt.
+90 cyclic slack identities passed, missing final term detected in 90

@@ -1,0 +1,150 @@
+\section{Constructing one state for all groupings}\label{sec:proof}
+
+The proof has three steps. We identify the linear forms that carry an independent Bell pair, impose rank conditions on checks local to the network, and use routings for individual partitions to choose one set of coefficients satisfying all the conditions.
+
+\subsection{The linear condition for a Bell factor}
+Let $C$ be a linear subspace of a product of local coordinate spaces over $\FF_q$ and set
+\[
+ |C\rangle=|C|^{-1/2}\sum_{c\in C}|c\rangle .
+\]
+This is a Calderbank--Shor--Steane (CSS) stabilizer state. Expanding in a basis over the prime field makes this explicit. Shifts by the expanded code and phase operators from its orthogonal complement fix the state and have a one-dimensional common fixed space.
+
+Let $U_S\subseteq C^*$ be the span of the coordinate forms held by $S$ and $r(S)=\dim U_S$. The standard code entropy formula is
+\begin{equation}\label{eq:code}
+ \ent_C(S):=S_{\rm vN}(S)/\log_2 q=r(S)+r(S^c)-\dim C.
+\end{equation}
+Indeed, quotient $C$ by the direct sum of the subcodes supported entirely on either side. Each coset is a Cartesian product across the cut, and distinct cosets have disjoint projections on each side. The normalized uniform coset vectors therefore give a flat Schmidt decomposition. The logarithm base $q$ of the number of cosets is \eqref{eq:code}. The same formula holds for all R\'enyi orders from zero to infinity.
+
+\begin{lem}[Bell factors in a code]\label{lem:split}
+Fix any grouping $\mathcal P$. For distinct blocks $A,B$ put $R=T\setminus AB$,
+\[
+ W_{AB}=U_A\cap U_B,\quad t_{AB}=\dim(W_{AB}\cap U_R),\quad
+ m_{AB}=\dim W_{AB}-t_{AB}.
+\]
+Linear coordinate changes within the blocks isolate $m_{AB}$ independent $q$-dimensional Bell pairs for every pair of blocks simultaneously. Moreover, for the reduced state $\rho_{AB}$,
+\begin{equation}\label{eq:neg}
+ \log_q\|\rho_{AB}^{T_B}\|_1=m_{AB},
+\end{equation}
+where $T_B$ denotes partial transpose. Thus no local unitaries within the blocks can isolate more such pairs between $A$ and $B$.
+\end{lem}
+\begin{proof}
+Choose a complement $D_{AB}$ of $W_{AB}\cap U_R$ in $W_{AB}$. Since $D_{AB}\cap U_R=0$, a linear retraction $p_{AB}:C^*\to D_{AB}$ exists that kills $U_R$. It kills every other $D_{EF}$ since at least one of $E,F$ is in the remainder. For $K=\bigcap_{\{A,B\}}\ker p_{AB}$ we obtain
+\[
+ C^*=\bigoplus_{\{A,B\}\subseteq\mathcal P}D_{AB}\oplus K,\qquad
+ U_A=\bigoplus_{B\ne A}D_{AB}\oplus (U_A\cap K).
+\]
+Indeed $\sum p_{AB}$ is a projection, and its nonzero terms on $U_A$ have image in $U_A$. In each block use invertible row operations to write its coordinate list as an adapted basis followed by zero rows, choosing identical bases of $D_{AB}$ at its two ends. Evaluation on uniform $c\in C$ uses independent variables for the direct summands. In the coherent sum each shared variable gives one Bell pair.
+
+For \eqref{eq:neg} consider just $A,B$ and their joint complement $R$. Split off only $D_{AB}$, leaving the space $K_0=\ker p_{AB}$ with local spans $U'_J=U_J\cap K_0$ for $J=A,B,R$. Then $U'_A\cap U'_B=L_0:=W_{AB}\cap U_R$, and $L_0\subseteq U'_R$. Choose a single retraction $\pi:K_0\to L_0$. Since $\operatorname{im}\pi=L_0\subseteq U'_J$ for each of the three blocks, $\pi$ preserves every $U'_J$. Hence
+\[
+ K_0=L_0\oplus\ker\pi,\qquad
+ U'_J=L_0\oplus(U'_J\cap\ker\pi)\quad(J=A,B,R).
+\]
+Use the same basis of $L_0$ in the three blocks and complete it inside these kernels. The common variables are now independent of all remaining variables. Each contributes $q^{-1/2}\sum_z|z,z,z\rangle$, giving $t_{AB}$ GHZ factors. Their $AB$ marginals are separable. The two remaining spans at $A,B$ intersect trivially since $L_0\cap\ker\pi=0$. If $R$ is empty then $L_0=0$ and this step is vacuous.
+
+It remains to consider a code with $U_A\cap U_B=0$. Its projection on $AB$ is the product $P_A\times P_B$ of the two projected codes by the dimension formula. Let $L$ be the projection of the subcode supported on $AB$. In the computational basis the reduced density matrix is
+\[
+  \frac1{|P_A||P_B|}\sum_{\ell\in L} X_{\ell_A}\otimes X_{\ell_B}
+  \quad\text{on }\mathbb C[P_A]\otimes\mathbb C[P_B],
+\]
+where $X_u$ shifts an additive label by $u$. Indeed, precisely pairs of codewords agreeing on $R$ survive the trace, and each projected word has equally many preimages. Local Fourier bases diagonalize these commuting translations, proving separability.
+
+A separable density matrix has partial transpose of trace norm one. A Bell projector has partial transpose equal to the swap divided by $q$, of trace norm $q$. Trace norms multiply on tensor products and the partial-transpose norm is invariant under local unitaries. Any residual density matrix has partial-transpose norm at least one. These facts give \eqref{eq:neg} and optimality.
+\end{proof}
+
+We will enforce two conditions. First, $\dim W_{AB}=I_x(A:B)/2$ for all disjoint nonempty $A,B$. Second, for every tripartition $A,B,R$,
+\begin{equation}\label{eq:triple}
+ U_A\cap U_B\cap U_R=0.
+\end{equation}
+For $R=\varnothing$ this is automatic. With the first condition fixed, \eqref{eq:neg} identifies the exact deficit in Bell pairs as $t_{AB}$. The two conditions play distinct roles. In the parity code $(a,b,a+b)$ the three coordinate lines have zero pairwise intersections, but every two parties have mutual information one in field units by \eqref{eq:code}. Thus zero triple intersection alone does not give a pairwise-independent residual.
+
+\subsection{Local checks on edges}
+Expand capacities into parallel unit edges and discard loops. Let $m$ be the number of edges, $d_v$ the degree of $v$, $d_S=\sum_{i\in S}d_i$ for terminals, and $h=\frac12\sum_{v\notin T}d_v$. Then $m=h+d_T/2$. Give each edge one scalar variable. An internal vertex $v$ imposes $d_v/2$ homogeneous linear equations on its incident variables. Stack the equations into $H$, an $h\times m$ matrix with a separate indeterminate in each permitted position. Terminals report their incident variables in order. An edge joining two terminals is reported twice. Let $F_S$ list the corresponding unit rows for terminals in $S$, and set
+\[
+ K_S=\begin{bmatrix}H\\ F_S\end{bmatrix},\qquad
+ \rho_S=\tfrac12(d_S+x(S)).
+\]
+The parity of any cut with terminal trace $S$ is $d_S\bmod 2$, by evenness at internal vertices. In particular $\rho_S$ is integral.
+
+We will impose
+\begin{equation}\label{eq:rank}
+ \rank K_S=h+\rho_S\quad\text{for all } S\subseteq T .
+\end{equation}
+The empty and full sets give $\rank H=h$ and injectivity of $F_T$ on $\ker H$. Thus the boundary code $C=F_T\ker H$ has dimension $d_T/2$, and $U_S$ identifies with the span of $F_S$ modulo $\operatorname{row}H$. Under \eqref{eq:rank}, $r(S)=\rho_S$, so \eqref{eq:code} gives $\ent_C=x$. Moreover
+\[
+ \dim W_{AB}=\rho_A+\rho_B-\rho_{AB}=\tfrac12 I_x(A:B).
+\]
+Consequently Lemma~\ref{lem:split} will give the theorem once we arrange \eqref{eq:triple}. Removing the factors exhausts every pairwise mutual information, since a Bell pair only contributes to that of its two ends.
+
+\paragraph{Upper bound.}
+For a minimum shore with trace $S$, let $f$ count edges entirely in the shore. Exactly $a=f+(x(S)-d_S)/2$ check rows belong to its internal vertices, by degree counting. These rows and $F_S$ use only $f+x(S)$ columns. The remaining $h-a$ rows increase rank by at most $h-a$, proving $\rank K_S\le h+\rho_S$ for every specialization.
+
+\paragraph{Triple intersections.}
+For each unordered tripartition $A,B,R$, choose one ordering and form
+\[
+ J_{A,B,R}=
+ \begin{bmatrix}
+ H&0\\0&H\\F_A&F_A\\F_B&0\\0&F_R
+ \end{bmatrix}.
+\]
+Modulo the two copies of $\operatorname{row}H$ the last three blocks span the image of
+$(u,v,w)\mapsto(u+v,u+w)$ on $U_A\oplus U_B\oplus U_R$. Its kernel identifies with the triple intersection, also in characteristic two. Once \eqref{eq:rank} holds, condition \eqref{eq:triple} is therefore equivalent to
+\begin{equation}\label{eq:matrix}
+ \rank J_{A,B,R}=2h+\rho_A+\rho_B+\rho_R.
+\end{equation}
+
+\subsection{Separate routing witnesses and one common specialization}
+We show that each required minor size is attainable separately over every field. Routing handles one grouping at a time. We then impose the ranks simultaneously, one coefficient at a time. This use of flow witnesses and determinant polynomials is closely related to linear network coding~\cite{km,ho}. The matrices here must also exclude common forms for every tripartition.
+
+\paragraph{Routing.}
+Contract the terminals in each of two or three nonempty blocks into one grouped terminal. Set terminal loops aside for the packing. We use the integral free multiflow theorem of Lov\'asz and Cherkassky~\cite[Theorem~1]{multiflow}. In a finite unit multigraph with even degrees at all nonterminals,
+\[
+ \max\{\text{number of edge-disjoint terminal paths}\}
+       =\tfrac12\sum_B x(B),
+\]
+where the paths have distinct terminal endpoints and no terminal in their interiors, and $x(B)$ is the minimum cut isolating grouped terminal $B$. Each path ending at $B$ crosses this cut. The upper bounds $x(B)$ on the endpoint counts must therefore all be attained. The two-block case also follows directly by integral max flow.
+
+At each internal transit of a path equate the two edge variables. On restoring the terminal loops, the unused degree at $B$ is $d_B-x(B)$. This is even by the shore parity calculation above. At each internal vertex the paths use an even number of ends as well. Orient each unused component along an Euler tour. Indegree equals outdegree at every vertex, so exactly half the unused ends at $B$ are heads, with each loop contributing one head. At internal vertices set each incoming unused variable to zero. A vertex with $p_v$ transits uses $p_v+(d_v-2p_v)/2=d_v/2$ checks. Path equalities along chains are independent and the zero checks pin distinct unused variables.
+
+Each path carries one free variable. Every other free variable is on an unused edge with head at a terminal. No unused edge can join distinct groups, since that would give an extra path. Thus each additional variable is reported by just one group. Counting a loop once, the number of free variables is
+\[
+  \tfrac12\sum_B x(B)+\sum_B\tfrac{d_B-x(B)}2
+       = d_T/2 = m-h .
+\]
+They all reach the boundary, so $H$ has full row rank, $F_T$ is injective on its kernel and $\dim C=d_T/2$.
+
+The block $B$ sees $x(B)$ independent path variables and $(d_B-x(B))/2$ additional free variables. Its rank is $\rho_B$. Each variable is seen in at most two of the grouped blocks, so a three-block witness has zero triple intersection. This argument is also valid when all cut values vanish. Apply it separately to every bipartition to witness \eqref{eq:rank}, including the full and empty ranks, and to every tripartition to witness \eqref{eq:matrix}. The full and empty cases follow from boundary injectivity and full check rank.
+
+\paragraph{One common specialization.}
+For each unordered tripartition keep the lower rank requirement in \eqref{eq:matrix}. Of the $K_S$ requirements we need keep only $S=\varnothing,T$ and the $n$ sets $T\setminus\{i\}$. In fact, the first two ensure full check rank and boundary injectivity. Then
+\[
+ \rank J_{A,B,R}=2h+r(A)+r(B)+r(R)-t_{AB}
+ \ \le\ 2h+\rho_A+\rho_B+\rho_R .
+\]
+Attaining the right side forces all three individual projection ranks to meet their upper bounds and $t_{AB}=0$. Every nonempty set missing at least two terminals occurs as one block of a tripartition. This also accounts for $n=2$, when there are no tripartitions.
+
+Index the retained matrices by $\lambda$, writing $M_\lambda(H)$ for the matrix and $r_\lambda$ for its target rank. Order the permitted entries of $H$. The induction invariant after step $j$ is
+\[
+ \begin{gathered}
+ \text{all completions }H^{(\lambda)}_j\text{ agree on entries }1,\ldots,j,\\
+ \rank M_\lambda(H^{(\lambda)}_j)\ge r_\lambda\qquad\text{for every }\lambda .
+ \end{gathered}
+\]
+At step zero use the separate routing witnesses. For each $\lambda$, choose a nonzero minor of size $r_\lambda$ at its \emph{current} completion. Vary only entry $j+1$, keeping the common prefix and this witness's own suffix fixed. The resulting polynomial is nonzero since the old value works. Its degree is at most one for $K_S$ and two for $J_{A,B,R}$, from the number of occurrences of that entry. A minor of size zero contributes the constant one. The total number of forbidden field elements is at most
+\[
+ n+2+2S(n,3)=3^{n-1}-2^n+n+3=B_n,
+\]
+where $6S(n,3)=3^n-3\cdot2^n+3$ counts ordered nonempty tripartitions. Test any $B_n+1$ distinct field elements by rank, accept a common successful value, and leave the unprocessed entries specific to each witness. This reestablishes the invariant. The minors may change at each step. After the last entry the completions are identical, giving the required single $H$.
+
+Thus the bound is independent of the number of internal vertices and the capacities. For fixed $n$, once the path packings are given, this procedure takes polynomially many field operations in the unit-edge expansion. It need not be efficient in the binary encoding length of the capacities. This proves Theorem~\ref{th:main}.\hfill$\square$
+
+\begin{cor}[After removal of Bell factors]\label{cor:heredity}
+For the state in Theorem~\ref{th:main}, remove any collection of the Bell pairs isolated for the singleton partition. The remaining state still admits the factorization~\eqref{eq:split} for every grouping, with its own mutual informations. In particular, for any disjoint nonempty terminal sets $A,B$, both before and after removal,
+\[
+  \log_2\|\rho_{AB}^{T_B}\|_1=\tfrac12 I(A:B)
+\]
+in bits, where $T_B$ denotes partial transpose.
+\end{cor}
+\begin{proof}
+After the singleton basis change the code is a direct sum of the removed codes and the residual code. This splitting also holds for the coordinate spans of any union of terminals. Triple intersections therefore remain zero in the residual summand. For a disjoint pair $A,B$, a removed edge contributes one to $\dim(U_A\cap U_B)$ exactly when it joins $A$ to $B$, in which case it contributes two to the mutual information in field units. The equality between these quantities up to the factor of two survives subtraction. Apply Lemma~\ref{lem:split}. The claimed norm follows from \eqref{eq:neg}.
+\end{proof}

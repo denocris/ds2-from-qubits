@@ -1,0 +1,96 @@
+\section{Constraining every extension of a marginal}\label{sec:distance}
+Suppose only $ABC$ is accessible, and two further terminals $D,O$ purify it. Although we cannot recover all the cut entropies from $\rho_{ABC}$, we can sometimes certify that they admit a good network approximation. We first relate the error of the best fit to violations of monogamy. We then bound these violations using the accessible registers alone.
+
+\subsection{Distance to the five-terminal cone}
+
+How accurately can \emph{one network} approximate all the entropies at once? For a fixed finite system of linear inequalities, Hoffman's error bound~\cite{hoff} controls distance to the feasible set by a constant times the largest violation. He, Lee and Ooguri~\cite[Sec.~3 and App.~A]{hlo} optimize cosine similarity between target and network vectors and solve a symmetric three-region example analytically. A common rescaling leaves that objective unchanged. Here we retain the scale of the target and minimize the largest absolute error on any cut for four regions and their purifier. We use bits throughout this section. Write
+\[
+ d_\infty(s,\mathcal H_n)=\inf_{x\in\mathcal H_n}\max_{S\subset T}|s(S)-x(S)|.
+\]
+For five terminals the five singletons and ten pairs give all independent coordinates by purity. Write $s_i=s(i)$ and $s_{ij}=s(ij)$. For $K=T\setminus\{i,j\}$ put
+\[
+ u_{ij}(s)=s_i+s_j-s_{ij},\qquad
+ M_{ij}(s)=\sum_{\{a,b\}\subset K}s_{ab}-\sum_{a\in K}s_a-s_{ij}.
+\]
+Thus $M_{ij}$ is the MMI slack on the triple $K$, with the other two terminals grouped together. Set $\delta(s)=\max\{0,\max_{i<j}(-M_{ij}(s))\}$.
+
+\begin{thm}[Sharp distance bound]\label{th:distance}
+Let $s$ be any finite real cut function on five terminals with $s(\varnothing)=0$, complement symmetry, subadditivity and strong subadditivity. Then
+\begin{equation}\label{eq:distance}
+ \frac{\delta(s)}7\ \le\ d_\infty(s,\mathcal H_5)\ \le\ \frac{\delta(s)}5 .
+\end{equation}
+Both constants are optimal even for finite pure quantum states. The upper bound constructs one network from weighted edges and stars.
+\end{thm}
+
+The lower bound counts the seven coefficients of a monogamy inequality. For the upper bound we must correct all ten violations with one change to the entropy vector. Appendix~\ref{ap:dist} uses the conditional mutual informations as available slack, then constructs a network from the corrected coordinates. Proposition~\ref{prop:equality} there identifies all upper equality vectors with positive violation. This argument applies to the real polyhedron whether or not its points are quantum entropies. The next step uses a state to bound $\delta$ from partial information.
+
+\subsection{Three tests on one marginal}
+A split test specifies an ordered pair of disjoint nonempty terminal sets $b,X$ in advance and uses $\Lambda(b\to X)$. A particular split supplies an upper bound. An exact-extraction test instead uses the symmetric quantity $\Delta(b:X)$. The counts below refer to these predetermined scalar tests. They place no restriction on adaptive or joint procedures and give no sample complexity estimate.
+
+\begin{lem}[A split at one terminal]\label{lem:anchor}
+Partition a finite pure system as $bXZ$ and apply any isometry $b\to PQ$. For nonempty $y\subseteq X$ and $z\subseteq Z$,
+\begin{equation}\label{eq:anchor}
+ I_3(b:y:z)\ \le\ I(Q:X\mid P)+I(P:Z).
+\end{equation}
+In particular $I_3(b:y:z)\le\Lambda(b\to X)\le\Delta(b:X)$.
+\end{lem}
+\begin{proof}
+\emph{1. Chain rule.} Write $f(U)=I(Q:U\mid P)$ and $g(U)=I(P:U)$. Then $I(b:U)=f(U)+g(U)$. Both functions are nonnegative and nondecreasing by the chain rule and strong subadditivity.
+
+\emph{2. Bound.} In the expansion of $I_3$, the differences $f(z)-f(yz)$ and $g(y)-g(yz)$ are nonpositive. This leaves at most $f(y)+g(z)\le f(X)+g(Z)$.
+
+\emph{3. Optimization.} Take the infimum over the splits and use \eqref{eq:comparison}.
+\end{proof}
+
+\begin{cor}[A sufficient condition from $\rho_{ABC}$]\label{cor:four}
+Fix $\rho_{ABC}$. For $b=A,B,C$ put $X_b=ABC\setminus\{b\}$ and $\Lambda_b=\Lambda(b\to X_b)$. For the entropy vector $s$ of \emph{every} finite pure extension to $A,B,C,D,O$,
+\begin{equation}\label{eq:four}
+ d_\infty(s,\mathcal H_5)
+ \ \le\ \frac{\delta(s)}{5}
+ \ \le\ \frac15\max_{b\in ABC}\Lambda_b
+ \ \le\ \frac15\max_{b\in ABC}\Delta(b:X_b).
+\end{equation}
+The coefficient $1/5$ is sharp. For each fixed $\epsilon\ge0$, three is the minimum number of predetermined split tests whose costs at most $\epsilon$ guarantee error at most $\epsilon/5$ uniformly over finite dimensions. Allowing tests on the purifier does not lower this minimum.
+\end{cor}
+\begin{proof}
+\emph{1. Coverage.} For a merged pair $ij$, the three other terminals contain at least one $b\in ABC$. Write $X=X_b$ and $Z=DO$. Of the three blocks other than $b$ in the four-block partition, two are singletons and one is $ij$. At least one whole block lies inside each of $X$ and $Z$. If $ij$ crosses the split, use the two singletons. Otherwise use $ij$ and either singleton. Denote the chosen blocks by $y,z$. Purity makes $I_3$ symmetric under permutations of the four blocks. Hence $-M_{ij}=I_3(b:y:z)$.
+
+\emph{2. Uniformity.} Lemma~\ref{lem:anchor} holds for each split, so it bounds the excess by $\Lambda_b$. Use Theorem~\ref{th:distance} and \eqref{eq:comparison}. The network may depend on the extension and must fit all fifteen coordinates of that extension. No common choice of basis is required for the three tests.
+
+\emph{3. Sharpness and necessity.} For five-qubit GHZ, $\delta=1$ and the three exact deficits are one. Hence the largest split cost is one. Appendix~\ref{ap:dist} proves the distance is $1/5$. For any two tests the missed-triple construction in Appendix~\ref{ap:families} gives zero exact deficits and excess at least two. Both split costs vanish by \eqref{eq:comparison}. On $\ell$ tensor copies they remain zero, while the error is at least $2\ell/7$ by Theorem~\ref{th:distance}. Choose $2\ell/7>\epsilon/5$.
+\end{proof}
+
+The same three choices suffice for exact-extraction tests. Restricting these to individual terminals raises the minimum to four pairs with access to $O$ or six without. Appendix~\ref{ap:families} gives the full criterion for families at zero exact deficit. We do not extend that classification to arbitrary split tests.
+
+For the three displayed choices one may even use $D(b\to X_b)$ in place of $\Lambda_b$. Apply the lemma to tensor powers before taking the limit. The advantage of \eqref{eq:four} is that three exhibited splits of the observed state already give an error bound. None of these sufficient tests is required for membership. Consider three-party GHZ on $A,B,D$ with pure $C,O$. Half-unit edges on the triangle $ABD$ give all its cuts. Since $B,D$ carry the same classical bit, $I(P:BC)=I(P:DO)$ for every split of $A$, giving $\Lambda_A=1$.
+
+\subsection{What can two observed terminals force?}
+
+For a fixed partition into four blocks, Rota~\cite[Eq.~(2.9)]{rota} bounds $I_3$ by the smallest block entropy. Here the observed pair need not be a block of the partition. We hold its whole density matrix fixed and optimize over extensions.
+
+\begin{prop}[Extending a prescribed marginal]\label{prop:extensions}
+Fix any finite $\rho_{AB}$. Range over all finite pure extensions to $A,B,C,D,O$, allowing the three new dimensions to vary. Then
+\[
+ \min_{\psi:\,\psi_{AB}=\rho_{AB}}\delta(s_\psi)=0,\qquad
+ \max_{\psi:\,\psi_{AB}=\rho_{AB}}\delta(s_\psi)=S(AB).
+\]
+In particular every such extension is network-compatible exactly when $\rho_{AB}$ is pure. The supremum of $d_\infty$ over the extensions lies between $S(AB)/7$ and $S(AB)/5$, with both coefficients sharp.
+\end{prop}
+\begin{proof}
+\emph{1. Upper bound.} In any of the ten four-block partitions, at least one whole block $U$ is contained in $AB$ and at least two blocks $V,W$ lie in $CDO$. This follows because only one pair is merged. The common tripartite information $E$ satisfies
+\[
+ 2E\le I(U:V)+I(U:W)
+ \le I(AB:V)+I(AB:W)\le 2S(AB).
+\]
+The first inequality uses $E=I(U:V)-I(U:V\mid W)$ and its exchange, the second is data processing, and the last is weak monotonicity on the disjoint systems $AB,V,W$.
+
+\emph{2. Endpoints.} Purifying on $C$ alone and adjoining pure $D,O$ gives zero excess, since every four-block partition has a pure independent block. For a spectral decomposition $\rho_{AB}=\sum_t p_t |t\rangle\langle t|_{AB}$, take instead
+\[
+ \sum_t\sqrt{p_t}\,|t\rangle_{AB}|t\rangle_C|t\rangle_D|t\rangle_O .
+\]
+Tracing the three registers recovers $\rho_{AB}$ even for entangled eigenvectors. Each nonempty subset of $CDO$ has entropy $H(p)$, hence $I_3(C:D:O)=H(p)=S(AB)$.
+
+\emph{3. Distance.} Apply Theorem~\ref{th:distance}. The five-party GHZ marginal attains the upper coefficient. For the lower one take $A$ pure and $B$ maximally mixed on a qubit. Every extension has an independent spectator $A$. The four-terminal repair in Appendix~\ref{ap:dist} extends by an isolated vertex, giving error at most $1/7$. The four-party GHZ extension attains it.
+\end{proof}
+
+Every mixed two-terminal marginal therefore permits both outcomes. Even $\rho_{ABC}=\mathbf 1/8$ on three qubits passes \eqref{eq:four} exactly, although each two-terminal reduction is mixed. The third terminal can constrain all purifications without determining their individual cut values.

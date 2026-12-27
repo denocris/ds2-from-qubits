@@ -1,0 +1,68 @@
+\section{Network entropies and exact Bell extraction}\label{sec:setup}
+\subsection{The static cone and pair contributions}
+
+Let $T=[n]$, $n\ge2$, label the terminals of a finite undirected network with nonnegative capacities $c_a$. Count the purifier as a terminal. For a terminal set $S$, write
+\[
+ x(S)=\min_{U\cap T=S}\sum_{a\in\delta U}c_a,\qquad
+ b_{ij}(S)=|\one_S(i)-\one_S(j)|.
+\]
+Here $\delta U$ consists of edges crossing the shore $U$. The network vectors form the static holographic entropy cone $\HH$~\cite[Theorem 5 and Proposition 7]{bao}. A single network must realize all the cuts simultaneously.
+
+For a complement-symmetric cut function $s$ with $s(\varnothing)=0$ write $I_s(A:B)=s(A)+s(B)-s(AB)$ for disjoint sets, using juxtaposition for union. In units of $\log_2 q$ bits the pair $\bell=q^{-1/2}\sum_{z\in\FF_q}|z,z\rangle_{ij}$ contributes $b_{ij}$. Subtracting $I_s(i:j)b_{ij}/2$ sets this mutual information to zero and preserves it for all other terminal pairs. A linear form is \emph{superbalanced} if it annihilates every $b_{ij}$.
+
+Ju and Czech~\cite[Eq.~(14) and Sec.~IV]{ju} showed that the subtraction can leave $\HH$, refuting the universal superbalance assertion of~\cite[Corollary 2]{hhr}. Does it correspond to removing a physical, independent pair? Our first result supplies a state on which the operation can be performed. Related work announced by Quantavane~\cite{quantavane} considers conditions under which the subtracted vector remains in the cone.
+
+\subsection{Single-copy extraction}
+From here on we use finite-dimensional systems. Table~\ref{tab:symbols} summarizes the conventions. Entropies of general states are in bits. Network and code coordinates are in units of $\log_2 q$ bits unless stated otherwise.
+
+For disjoint regions $X,Y$, let $m(X:Y)$ be the largest $\log_2 d$ for which local isometries on their supports separate a maximally entangled state of Schmidt rank $d$ as a tensor factor of $\rho_{XY}$. Rank one is allowed. The maximum exists since $d$ is an integer bounded by both local support dimensions. Set
+\[
+  \Delta(X:Y)=I(X:Y)-2m(X:Y)\ge0 .
+\]
+This is the mutual information left after maximal exact extraction. It concerns a single copy and involves no communication. Call a pure state \emph{Bell-reducible} if $\Delta(X:Y)=0$ for every disjoint nonempty pair of regions. Equivalently, each $\rho_{XY}$ splits locally as a maximally entangled state times $\sigma_X\otimes\sigma_Y$ on the remaining registers, since zero mutual information means a product. The isometries may depend on the pair.
+
+For stabilizer states on qudits of a fixed prime dimension and $XY\ne T$, the tripartite normal form~\cite{bfg,lg} gives $\Delta(X:Y)$ as the number of GHZ triples for $X|Y|(XY)^c$ times the logarithm of the prime. Indeed, the GHZ marginal is separable, so logarithmic negativity bounds extraction by exactly the Bell contribution. Thus Bell-reducibility here is equivalent to zero GHZ yield in every tripartition. It does not imply a decomposition into pairs of the original terminals.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}lp{.72\linewidth}@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$T,\ O$ & Set of terminals, and the purifier when distinguished\\
+$s(S),\ x(S)$ & General cut function, and minimum cut of a given network\\
+$\mathcal H_n$ & Static holographic entropy cone on $n$ terminals including $O$\\
+$b_{ij}$ & Unit cut vector of a single edge between $i$ and $j$\\
+$I_s(X:Y)$ & Mutual information evaluated on the cut function $s$\\
+$m(X:Y)$ & Logarithm in base two of the largest extractable Schmidt rank\\
+$\Delta(X:Y)$ & Mutual information left after maximal exact extraction, in bits\\
+\bottomrule
+\end{tabular}
+\caption{Notation for the network and the quantum state. A region can contain several terminals.}
+\label{tab:symbols}
+\end{table}
+
+\subsection{A simultaneous representation theorem}
+Bell-reducibility allows an independent choice of isometries for each pair of regions. The following construction gives a single choice for all pairs of blocks in any specified partition.
+
+\begin{thm}[Exact Bell extraction]\label{th:main}
+Let the network $G$ have integral capacities and even weighted degree at every internal vertex. For any prime power
+\[
+ q>B_n,\qquad B_n=3^{n-1}-2^n+n+3,
+\]
+there is a pure uniform linear-code state over $\FF_q$ with entropy vector $x$ in field units. For \emph{every} partition $\mathcal P$ of $T$, that same state has the form
+\begin{equation}\label{eq:split}
+ |\psi\rangle \ \simeq_{\mathcal P}\
+ \bigotimes_{\{A,B\}\subseteq\mathcal P}
+ \bell_{AB}^{\otimes I_x(A:B)/2}\ \otimes\ |\eta_{\mathcal P}\rangle .
+\end{equation}
+The residual state is a pure linear-code state with zero mutual information between any two blocks. Here $\simeq_{\mathcal P}$ means local-unitary equivalence within the blocks. The unitaries are permutations of the computational basis, $|z\rangle\mapsto|M z\rangle$ for an invertible linear map $M$ in each block. For general integral capacities the result applies to $2G$.
+\end{thm}
+
+The changes of basis may mix terminals inside a block. Different groupings need not admit compatible bases. For three blocks the residual is a product by purity and pairwise independence. For singleton blocks its entropy vector is
+\begin{equation}\label{eq:proj}
+ \Pi x=x-\tfrac12\sum_{i<j} I_x(i:j)b_{ij}.
+\end{equation}
+The factor of two can be necessary in the units of \eqref{eq:split}. The three-leaf unit star has pair mutual information one, so half of it is not an integral number of $q$-dimensional pairs.
+
+Every rational network vector admits rational capacities, as detailed in the proof of Theorem~\ref{th:cone}. Clearing denominators and doubling thus gives a representative on every rational ray. This rescaling leaves homogeneous entropy inequalities unchanged.

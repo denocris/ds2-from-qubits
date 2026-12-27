@@ -1,0 +1,53 @@
+\section{A contraction certificate for the strengthened inequality}\label{app:cert}
+Write $e$ for the functional of Section~\ref{sec:example}. We use
+\begin{equation}\label{eq:strengthen}
+ \mathcal W(s)= e(s)-5 I_s(C:O)-2 I_s(D:O)-2 I_s(G:O)\ \ge 0
+ \qquad(s\in\mathcal H_8).
+\end{equation}
+This strengthens $e\ge0$ by subadditivity. For instance $e(b_{CO})=10$ and $\mathcal W(b_{CO})=0$. The pair responses needed below are
+\[
+ \mathcal W(b_{AB})=2,\qquad
+ \mathcal W(b_{AC})=\mathcal W(b_{BD})=0,\qquad
+ \mathcal W(b_{Oj})=0\quad(j\notin\{A,O\}).
+\]
+Also $\mathcal W(y)=-2$. No facet property is used.
+
+Orienting cuts away from $O$, expand $\mathcal W(s)=\sum_i a_i s(L_i)-\sum_j b_j s(R_j)$ in this order,
+\begin{align*}
+ L&=(ACDE,BCDF,ABCDEF,BCEG,ACFG,ABCEFG,ABDEFG),\\
+ a&=(5,4,2,4,5,2,5),\\
+ R&=(B,C,D,ADE,ACEF,BCDEF,G,ACDG,AFG,BCEFG,ABCDEFG),\\
+ b&=(4,5,2,2,3,2,2,1,2,2,9).
+\end{align*}
+Index $u\in\{0,1\}^7$ by $\sum_{i=1}^7 2^{i-1}u_i$. Read the 128 words from left to right across each line, starting at index zero. Digit $j$ is $f_j(u)\in\{0,\dots,b_j\}$.
+\begin{samepage}
+\begingroup\fontsize{8.25}{10.1}\selectfont
+% BEGIN-DATA
+\begin{verbatim}
+00000000000 00000000005 00000000004 00000101007 00000000002 00000000007 00000000006 00000101009
+00000000004 00000100008 00000000008 00001101019 00000000015 00001100018 00000000019 00001201029
+00000000005 00001100008 00001000008 01002201008 00000000007 00002100009 00001100009 02002201009
+00000000009 00002101019 00002000029 02002201029 00000000029 01002101029 00002200029 04002201029
+00000000002 00000000007 00000000006 00000101009 00000000004 00000000009 00000000008 02000101009
+00000000015 00001100018 00000100018 02001101019 00000100025 00001100029 00000100029 02001201029
+00000000007 00002101008 00001100009 02002201009 00000000009 00003101009 00003100009 03003201009
+00000001019 02002101019 00002101029 03003201029 00000101029 02003101029 00003201029 05003201029
+00000000005 00010100008 00000100008 00020201009 00000000007 00020100009 00000200009 00220201009
+00000000018 00011200028 20000200018 00000201018 00000100019 00021200029 30000200019 00010201019
+00000000208 00011101209 00001200209 00010201009 00001000209 00022101209 00002200219 00012201009
+00000001229 00011001129 00000200129 00000201129 00000001229 00012101129 00000100119 00002201129
+00000000007 00011100009 00000100019 00010200009 00000000009 00022100009 00000200029 00020201009
+00000000029 00012200029 20000200029 00010201019 00000200029 00023200029 40000200029 00010200029
+00000000219 00012001209 00001200229 00011201109 00002000219 00023001209 00003200229 00013201109
+00000021229 00002001129 00000101129 00001201029 00000001229 00013001129 00000200129 00003201029
+\end{verbatim}
+% END-DATA
+\endgroup
+\end{samepage}
+For each terminal $t$, substitute $u_i=\one_{t\in L_i}$ to obtain $f_j(u)=b_j\one_{t\in R_j}$. For each of the 8,128 unordered pairs direct comparison gives
+\[
+  \sum_j |f_j(u)-f_j(v)|\le \sum_i a_i |u_i-v_i|.
+\]
+It would also suffice to check the 448 cube edges and concatenate a shortest weighted path.
+
+Choose a minimizing shore for each $L_i$ and label each vertex by its seven membership bits. For each $j$ use the $b_j$ threshold sets $f_j\ge k$, $1\le k\le b_j$, as candidate shores for $R_j$. The boundary checks ensure the correct terminal trace. An edge contributes to exactly $|f_j(u)-f_j(v)|$ of these cuts. Summing the pair inequality against the nonnegative capacities bounds the candidate total by the left side. Minimizing each right cut can only lower this total. This proves \eqref{eq:strengthen} by contraction \cite{bao,real}.

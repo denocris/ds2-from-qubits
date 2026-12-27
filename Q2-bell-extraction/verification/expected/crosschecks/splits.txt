@@ -1,0 +1,6 @@
+max error: L_V identities 2.220446049250313e-15 ; slack identity C+L_V 3.552713678800501e-15
+max error: tightness identity with an extracted (scrambled) Bell half 5.10702591327572e-15
+GHZ_ABD split costs in [ 0.9999999999999993 1.0000000000000004 ]
+GHZ5: delta 0.9999999999999999 costs [0.9999999999999999, 0.9999999999999999, 0.9999999999999999]
+ten perturbation searches passed at absolute tolerance 1e-8
+ordered tests 180 best coverage by two tests: 9 of 10; by three: 10

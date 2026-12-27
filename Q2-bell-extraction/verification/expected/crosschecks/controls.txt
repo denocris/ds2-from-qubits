@@ -1,0 +1,9 @@
+true rule -> entropies ok, nonzero triples, bad pairs: (True, 0, np.int64(0))
+duplicate one check row -> rank H = 23 (fails)
+coefficients reduced to one bit (field F2) -> rank H = 22 (fails)
+coefficients reduced to two bits taken in subfield-free positions -> entropies ok, nonzero triples, bad pairs: (False, 228, np.int64(1824))
+naive pairing of incident edges -> rank H = 23 (fails)
+GHZ5 perturbation 0.1 min(max cost - delta) = 2.281e-04
+GHZ5 perturbation 0.01 min(max cost - delta) = 2.008e-06
+GHZ5 perturbation 0.001 min(max cost - delta) = 0.000e+00
+GHZ5 perturbation 0.0001 min(max cost - delta) = 0.000e+00

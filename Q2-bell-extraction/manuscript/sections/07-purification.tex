@@ -1,0 +1,136 @@
+\section{Entanglement of purification and the prefix inequality}\label{sec:ep}
+\subsection{A bound at a single window}
+
+For a state on $XR$, define the entanglement of purification~\cite{terhal} and its gap by
+\[
+ E_P(X:R)=\inf_{|\varphi\rangle_{XPRQ}} S(XP),
+ \qquad G(X:R)=2E_P(X:R)-I(X:R),
+\]
+where the infimum runs over finite purifications of $\rho_{XR}$. The minimum is attained for finite inputs~\cite[Lemma~1]{terhal}. Data processing gives $I(X:R)\le I(XP:RQ)=2S(XP)$. A triangle state on $X|R|O$ is a product of three bipartite pure states on local factors, one per pair, up to local isometries. These factors may have unequal Schmidt coefficients. For a finite pure tripartite state, $G(X:R)=0$ characterizes this structure~\cite[Theorem~2 and proof of Supplementary Theorem~7]{zou}. Their $g$ is our $G$.
+
+\begin{thm}[Purification bound]\label{th:ep}
+In Theorem~\ref{th:cyclic}, let $R_i$ consist of all cycle blocks outside $W_i$, excluding $O$. Then
+\begin{equation}\label{eq:ep}
+ \mathcal C_{2k+1}\ \ge\ -\min_i G(W_i:R_i).
+\end{equation}
+The same bound holds for $G^\infty=2E_P^\infty-I$, where $E_P^\infty(\rho)=\inf_{l\ge1}E_P(\rho^{\otimes l})/l$.
+\end{thm}
+\begin{proof}
+Set $X=W_0$, $R=R_0$. An isometry from the support of $O$ into $PQ$ generates any purification of $\rho_{XR}$. For each choice, \eqref{eq:channel} gives
+\[
+ -\mathcal C_{2k+1}
+ \le I(O:X)-I(P:X)+I(P:R)
+ = S(XR)+S(PX)-S(PR)
+ \le 2S(PX)-I(X:R).
+\]
+The last step is weak monotonicity, $S(PX)+S(PR)\ge S(X)+S(R)$, equivalently $I(P:Q|X)\ge0$. Take the infimum and rotate. Apply the result to $l$ copies and use additivity of ordinary entropies for the final assertion.
+\end{proof}
+On the qubit GHZ example, $E_P(X:R)\le S(X)=1$ and \eqref{eq:ep} forces equality. In particular, one vanishing gap at a single window already gives a triangle state on that tripartition and excludes a cyclic violation.
+
+The tensor-power argument keeps the single-copy and regularized bounds separate. It requires no additivity assumption on $E_P$. A recent preprint~\cite{kg} reports a counterexample to additivity.
+
+\paragraph{A common operational bound.}
+For $X=W_i$ with complement $R=R_i$, optimize \eqref{eq:channel} over isometries on the purifier. Define
+\[
+ W_{\mathrm{ind},\emptyset}^{(1)}(O:X)
+  =\tfrac12\sup_{O\to PQ}\big[I(P:X)-I(P:R)\big],\qquad
+ W_{\mathrm{ind},\emptyset}(O:X)=\lim_{l\to\infty}
+ \frac{W_{\mathrm{ind},\emptyset}^{(1)}(O^l:X^l)}{l}.
+\]
+Product isometries give superadditivity, and $I(P:X)\le I(O:X)$ bounds the normalized sequence. Brand\~ao and Oppenheim~\cite[Defs.~3--4, Eqs.~(40)--(41)]{bo} identify this limit with the zero-way weak mutual independence rate in a remark following the one-way proof. They give no separate proof for zero-way communication. The inequalities here use the displayed variational limit directly, independently of its operational interpretation. In their notation
+\[
+ (A,B,E,a,\alpha)=(O,X,R,P,Q).
+\]
+
+In the zero-way task, Alice's retained output must asymptotically decouple in trace norm from the full environment. The rate is half the mutual information per copy. A one-copy optimizing sequence of isometries need not accomplish decoupling. Equations~\eqref{eq:cost} and \eqref{eq:channel} use only the variational quantities. In particular,
+\[
+ \Lambda(O\to X)=I(O:X)-2W_{\mathrm{ind},\emptyset}^{(1)}(O:X),\qquad
+ D_i=I(O:X)-2W_{\mathrm{ind},\emptyset}(O:X).
+\]
+The weak-monotonicity step above applies on each tensor power, giving
+\[
+ -\mathcal C_{2k+1}\le D_i\le
+ \min\{\Lambda(O\to W_i),G^\infty(W_i:R_i)\}.
+\]
+
+\paragraph{Prior bounds at three regions.}
+For $A,B,C$ on the cycle, \eqref{eq:ep} at $X=A$ rearranges to
+\[
+ 2E_P(A:BC)\ \ge\ I(A:B)+I(A:C).
+\]
+This is Bagchi and Pati's Proposition~2, Eq.~(8)~\cite{bp}, which also holds after regularization. Bao and Halpern list it for both $E_P$ and the entanglement wedge cross section $E_W$~\cite[preprint Eq.~(5)]{bh}. They use the sign convention $\mathcal C_3$ for tripartite information in Sec.~4.5. Their Eq.~(38) sums three conditional mutual informations. Adding Eq.~(39) gives $2\mathcal C_3\ge-2E_P(A:BC)-2E_P(B:C)$, which implies their displayed Eq.~(37). The single-cut correction in \eqref{eq:ep} is $2E_P(A:BC)-I(A:BC)$. Our extension concerns the longer odd cycles.
+
+\subsection{Successive prefixes and the order of the cuts}
+
+For a state of $2k+1$ regions, Bao and Halpern~\cite[Eq.~(40) in the preprint, Eq.~(4.12) in the journal]{bh} asked whether the following holds for all quantum states, with indices starting at zero.
+\begin{equation}\label{eq:bh}
+ \sum_{i=1}^{2k} E_P(A_0\cdots A_{i-1}:A_i)
+ \ \stackrel{?}{\ge}\ \tfrac12\sum_{i=0}^{2k} I(A_i:W_{i+1}).
+\end{equation}
+The caption of Table~1 in the preprint leaves general validity open. For three regions \eqref{eq:bh} follows immediately by adding $2E_P(A:B)\ge I(A:B)$ and the bound of Bagchi and Pati~\cite[Proposition~2]{bp} on $2E_P(AB:C)$. These are precisely Eqs.~(3) and (5) of~\cite{bh}. For longer cycles the distinction between the two kinds of cut matters. Equation~\eqref{eq:bh} charges for successive prefixes, whereas \eqref{eq:ep} compares a window with its full complement on the cycle.
+
+\begin{prop}[Failure of the prefix inequality]\label{prop:bh}
+Let $L,H$ be the left and right sides of \eqref{eq:bh} and $S_{\rm tot}=S(A_0\cdots A_{2k})$. At every odd length $2k+1\ge5$ there are states with $H>L$. For every window $i$,
+\[
+ H-L\ \le\ \tfrac12\min\{S_{\rm tot},D_i\}
+ \ \le\ \tfrac12\min\{S_{\rm tot},\Delta(O:W_i),G^\infty(W_i:R_i)\}.
+\]
+An eight-qubit example at length five attains both bounds at every window. At each odd length from five onward, $1/2$ is the least universal $c$ in $H-L\le cS_{\rm tot}$. These statements also hold for regularized prefix costs.
+\end{prop}
+\begin{proof}
+Purify by $O$ and put $G_j=G(A_0\cdots A_{j-1}:A_j)$. Telescoping the prefix entropies gives
+\[
+ 2(L-H)=\mathcal C_{2k+1}+\sum_{j=1}^{2k}G_j.
+\]
+Thus $2(H-L)\le-\mathcal C_{2k+1}\le D_i$ for every $i$. The entropy bound follows by strong subadditivity, which gives $\mathcal C_{2k+1}\ge-S(O)$. Indeed, purity gives
+$I(A_i:O\mid W_{i+1})=S(V_i)+S(V_{i+k+1})-S(W_{i+1})-S(W_{i+k+1})$.
+Summing and substituting in the telescoping identity gives
+\begin{equation}\label{eq:repair}
+ 2(L-H)+S_{\rm tot} =
+ \sum_{j=1}^{2k}G_j
+ +\tfrac12\sum_{i=0}^{2k} I(A_i:O\mid W_{i+1}).
+\end{equation}
+Equality in $H-L\le S_{\rm tot}/2$ holds exactly when every summand vanishes. The proof is unchanged with $G_j^\infty$ in place of $G_j$. If the cycle regions are jointly pure, complementary windows give $\mathcal C_{2k+1}=0$ and the original prefix inequality holds.
+
+For $k=2$ prepare a qubit graph state by starting eight qubits in $|+\rangle$ and applying a controlled-$Z$ gate for each of the ten edges
+\[
+ Ad,\quad Ae,\quad BO,\quad Cd,\quad Cd',\quad CO,\quad
+ dd',\quad d'e',\quad ee',\quad eO .
+\]
+\input{figures/gates}%
+Trace out $O$ in Figure~\ref{fig:gates} and take the cyclic order $(A,B,C,D,E)$ with $D=dd'$ and $E=ee'$. Here the graph specifies gates. For a study of monogamy violations in graph states see~\cite{fuentes}. The entropy across a cut of the pure graph state is the binary rank of the crossing adjacency matrix, as recalled in Appendix~\ref{app:checks}. The small ranks, starting each cyclic list at $A$, are
+\[
+\begin{array}{ll}
+ (S(A),S(B),S(C),S(D),S(E),S(O)) &=(1,1,1,2,2,1),\\
+ (S(AB),S(BC),S(CD),S(DE),S(EA)) &=(2,2,3,3,3),\\
+ (S(ABC),S(BCD),S(CDE),S(DEA),S(EAB)) &=(3,3,2,2,3).
+\end{array}
+\]
+Also $S(ABCD)=3$. The mutual informations for the two lists of cuts are
+\[
+\begin{array}{c|ccccc}
+ \text{Forward window}& A:BC & B:CD & C:DE & D:EA & E:AB\\
+ I & 0&1&2&3&1\\ \hline
+ \text{Prefix}& A:B & AB:C & ABC:D & ABCD:E & \text{---}\\
+ I & 0&0&2&4&\text{---}
+\end{array}
+\]
+
+The first two prefix costs vanish because their marginals are products. The last term $E_P(ABCD:E)$ is sandwiched between $I(ABCD:E)/2=2$ and $S(E)=2$. To compute $E_P(ABC:D)$, consider the two stabilizers
+\[
+ M=X_BX_C Z_dZ_{d'},\qquad N=Z_AZ_C X_d Z_{d'}.
+\]
+Indeed, with $K_v=X_v\prod_{u\sim v}Z_u$ these are $K_BK_C$ and $K_d$. Their restrictions anticommute on each side of $ABC|D$. Each local pair of anticommuting Pauli operators can be put in the form $Z,X$ on one qubit by choosing a basis of the first operator's positive eigenspace and using the second to map it to the negative eigenspace. The joint positive eigenspace therefore fixes one Bell pair. Its dimension is eight, exactly the rank of the flat marginal. Thus
+\[
+ \rho_{ABCD}=\frac{(1+M)(1+N)}{32}
+ \simeq |\Phi_2\rangle\langle\Phi_2|\otimes\frac{\mathbf 1_4}{4}
+                         \otimes\frac{\mathbf 1_2}{2}.
+\]
+Purifying the two remaining local factors separately costs one bit across the cut, matching the lower bound. This gives prefix costs $(0,0,1,2)$. All four attain $I/2$, so the same values hold after regularization. Thus $(L,H,S_{\rm tot})=(3,7/2,1)$.
+
+Every prefix gap vanishes, yet $\mathcal C_5=-1$. Each $W_i$ has $S(W_i)=S(R_i)$, so $I(O:W_i)=1$ and $\Delta(O:W_i)\le1$. Also $G(W_i:R_i)\le 2S(W_i)-I(W_i:R_i)=1$. Since $1=-\mathcal C_5\le D_i\le\min\{\Delta(O:W_i),G^\infty(W_i:R_i)\}$ and $G^\infty\le G$, all four quantities equal one at every window.
+
+For $n'=2k+1\ge5$, put the five active regions at positions $\lfloor j n'/5\rfloor$, $0\le j<5$, in their original order, and put independent pure systems elsewhere. The distance in steps from each active region to the second next one is at most $\lceil 2n'/5\rceil\le k$. The distance to the third next one is at least $n'-k=k+1$, by applying the same bound in the remaining arc. Hence each active region sees exactly the next two active regions in its forward window. The cyclic sum is unchanged, as are the prefix costs since adding a local pure system leaves $E_P$ invariant.
+\end{proof}
+
+The counterexample concerns the proposed extension to arbitrary quantum states. The geometric inequality for entanglement wedge cross sections in~\cite{bh} is unaffected. Appendix~\ref{app:prefix} explains why deleting one edge preserves the negative cyclic slack but removes the prefix violation. It also gives an exhaustive size check for qubit stabilizer states.

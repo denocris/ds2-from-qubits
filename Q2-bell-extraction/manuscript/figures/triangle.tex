@@ -1,0 +1,30 @@
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ lab/.style={circle,draw=black!70,line width=.6pt,fill=white,inner sep=0pt,minimum size=5.8mm,font=\small},
+ edgepair/.style={bluegreen,line width=1.5pt},
+ triple/.style={copper,line width=.9pt},
+ descriptor/.style={font=\small}]
+ \node[descriptor] at (0,2.4) {\textbf{(a)} Three Bell pairs};
+ \draw[edgepair] (0,1.67)--(-1.35,0)--(1.35,0)--cycle;
+ \node[lab] at (0,1.67) {$A$};
+ \node[lab] at (-1.35,0) {$B$};
+ \node[lab] at (1.35,0) {$C$};
+ \node[descriptor] at (0,-.8) {$AB$ contains one Bell pair};
+ \draw[black!25] (3,-.93)--(3,2.55);
+ \node[descriptor] at (6,2.4) {\textbf{(b)} Two GHZ states};
+ \foreach \x in {4.5,7.5}{
+   \begin{scope}[shift={(\x,0)}]
+    \draw[triple] (0,1.67)--(0,.61)--(-.91,0) (0,.61)--(.91,0);
+    \fill[copper] (0,.61) circle (2.6pt);
+    \node[lab] at (0,1.67) {$A$};
+    \node[lab] at (-.91,0) {$B$};
+    \node[lab] at (.91,0) {$C$};
+   \end{scope}
+ }
+ \node[descriptor] at (6,.72) {$\otimes$};
+ \node[descriptor] at (6,-.8) {$AB$ is separable};
+\end{tikzpicture}
+\caption{Each edge in (a) is an independent two-qubit state. Each junction in (b) represents one three-qubit state, with one qubit at each laboratory. Every nontrivial cut has entropy two bits in both preparations.}
+\label{fig:triangle}
+\end{figure}

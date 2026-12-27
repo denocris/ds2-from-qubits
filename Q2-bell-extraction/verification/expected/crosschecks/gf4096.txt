@@ -1,0 +1,10 @@
+edges 36 internal degs {'a': 6, 'b': 6, 'c': 4, 'd': 4, 'e': 4, 'f': 4, 'g': 4, 'h': 4, 'i': 4, 'j': 4, 'k': 4}
+t is primitive: 4095 distinct powers
+H (24, 36) rank 24
+dim C 12 registers [6, 5, 2, 2, 2, 2, 2, 3]
+x: entropies ok, nonzero triples, pairs with 2m!=I: (True, 0, np.int64(0))
+dim W_AB 1
+residual dim 11 y:  (True, 0, np.int64(0))
+e,W on residual -2 -2
+E|BCFG|ADO in this code: dim W 1 t 0 => Bell rank 4096^ 1 ; x cuts [2, 11, 11] y cuts [2, 10, 10]
+control: zeroing one coefficient breaks the entropies in 0 /6 cases

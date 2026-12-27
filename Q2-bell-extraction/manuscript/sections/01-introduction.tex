@@ -1,0 +1,48 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{From areas to correlations}
+
+In a static holographic spacetime, the Ryu--Takayanagi prescription~\cite{rt} assigns an entropy to a boundary region $X$ through the area of a minimal surface $\gamma_X$ homologous to it. With a regulator understood and entropies measured in bits, the leading term is
+\[
+ S(X)=\frac{\operatorname{Area}(\gamma_X)}{4G_N\ln 2}\,.
+\]
+The surfaces for different unions of regions live in the same geometry. Their areas therefore obey joint constraints, including monogamy of mutual information~\cite{mmi}. For a finite list of regions, the static holographic entropy cone describes these constraints in terms of minimum cuts of a single weighted network~\cite{bao}.
+
+Suppose we know the entropy of \emph{every} union of regions. We can then calculate the mutual information $I(A:B)=S(A)+S(B)-S(AB)$ of any two disjoint regions. Monogamy requires $I(A:BC)\ge I(A:B)+I(A:C)$ for disjoint $A,B,C$. What could two observers, each in control of one of these regions, do with those correlations? In particular, could they isolate a pure entangled pair by operations in their own laboratories, without exchanging messages or gaining access to the rest of the system?
+
+\subsection{Two preparations with the same entropies}
+
+Give each of three laboratories $A,B,C$ two qubits. First, place a Bell pair $(|00\rangle+|11\rangle)/\sqrt{2}$ on each edge of a triangle. Next, consider a second preparation in which the three laboratories share two independent copies of the Greenberger--Horne--Zeilinger (GHZ) state $(|000\rangle+|111\rangle)/\sqrt{2}$. Figure~\ref{fig:triangle} illustrates the two arrangements.
+
+\input{figures/triangle}%
+
+In the first preparation, tracing out $C$ leaves a Bell pair on $AB$ and an independent maximally mixed qubit in each of the two remaining laboratories. In the second, each copy leaves the mixture $\tfrac12(|00\rangle\langle00|+|11\rangle\langle11|)$. Both give $I(A:B)=2$ bits. Only the first lets the observers recover a Bell pair. The entropy data cannot distinguish an entangled pair from two shared classical bits.
+
+\subsection{Main results}
+
+We ask two questions. Given a network entropy vector, can we find a state that accounts for all pairwise mutual information by Bell pairs? Starting instead with such a state, which geometric entropy constraints follow? Throughout the paper the number of terminals includes the purifier.
+
+\paragraph{One finite state for every grouping.}
+Theorem~\ref{th:main} answers the first question affirmatively on every rational ray of the cone. After an overall rescaling, we realize the prescribed cuts by a uniform superposition over a finite linear code. For each partition into laboratories, a local change of basis at each laboratory isolates the Bell pairs for \emph{all} pairs of laboratories simultaneously. We choose the state once. We can change the bases when we regroup the terminals.
+
+\paragraph{Where the converse fails.}
+Call a pure state Bell-reducible if any two disjoint regions can isolate all their mutual information in a maximally entangled factor. This suffices for cone membership through five terminals (Theorem~\ref{th:cone}). The general converse remains open here at six and seven terminals. At eight terminals, Ju and Czech~\cite{ju} showed that subtracting a pair contribution can take a network vector outside the cone. We implement this subtraction on a state by dropping a tensor factor. The remainder is still Bell-reducible, yet it violates their inequality. On the original network we also give two states with identical entropies and local dimensions for which the same two laboratories can extract twelve qubit Bell pairs in one case and none in the other.
+
+\paragraph{A quantitative test on an arbitrary state.}
+Split a laboratory into a retained register and a discarded one. How much information about a chosen region is lost, and how much information about its complement leaks into the retained register? For an odd cycle, take the laboratory to be the purifier and the chosen region to be a window of consecutive regions. The sum of the two terms bounds the violation of the cyclic inequality (Theorem~\ref{th:cyclic}). At five terminals, three such splits of one marginal $\rho_{ABC}$ suffice. If each costs at most $\epsilon$ bits, then for every pure extension to $ABCDO$ there is a network that fits every cut within $\epsilon/5$ bits (Corollary~\ref{cor:four}). The constant is sharp. The network can depend on the extension.
+
+\paragraph{The choice of cut in entanglement of purification.}
+A related bound compares a window with the rest of the cycle (Theorem~\ref{th:ep}). The proposed general-state inequality of Bao and Halpern~\cite{bh} uses successive prefixes. An eight-qubit example violates it, and the violation extends to every odd length from five (Proposition~\ref{prop:bh}). The geometric inequality for entanglement wedge cross sections is unaffected.
+
+\subsection{Relation to previous work and scope}
+
+Cui et al.~\cite[Sec.~4]{cui} proposed descriptions of three- and four-region holographic states in terms of bipartite factors and, for four regions, a perfect tensor. Akers and Rath~\cite{akers} identified an obstruction from reflected entropy. Mori and Yoshida~\cite[Eq.~(2.6)]{my} propose that when the two minimal surfaces are separated in the bulk, one-shot local operations without communication yield no entanglement at leading order in $1/G_N$, even with a connected wedge. Li, Mori and Yoshida~\cite[Theorem~1]{lmy} bound the probability of approximate extraction by local unitaries for tripartite Haar-random states. Their bound suppresses a fixed fidelity advantage when each extracting party holds fewer than half the qubits by a growing margin.
+
+Grimaldi and Headrick~\cite{gh} study holographic entropy inequalities for typical states. Our construction selects a particular finite state on a ray. It makes no typicality assumption, and the factorization need not hold for other states with those entropies.
+
+Hayden et al.~\cite[Eq.~(9.2)]{hayden} proved exact cut saturation with high probability in a large-prime stabilizer ensemble. The tripartite normal forms of Bravyi, Fattal and Gottesman~\cite{bfg} and Looi and Griffiths~\cite{lg} allow both Bell and GHZ factors. In the regime of their Theorem~1, Nezami and Walter~\cite[pp.~241602-3--241602-4]{nw} bound the expected number of GHZ triples at fixed prime $p\equiv 2\pmod{3}$ as the bond exponent grows. Their repeated extraction leaves bounded expected pair mutual information. After division by the bond exponent, cut and extraction errors go to zero in expectation. The resulting normalized entropy vectors approach the network vector with its elementary pair contributions removed.
+
+Walter and Witteveen~\cite{ww} proved a stabilizer-cone inclusion for hypergraph cuts. Osthus~\cite{osthus} studied explicit stabilizer realizations of extremal rays of the five-region cone. Our additional requirement is exact extraction for all groupings on a single finite state. Such a realization of static entropy data need not be a boundary state with a semiclassical bulk dual.
+
+\subsection{Organization of the paper}
+Section~\ref{sec:setup} gives the definitions and states the representation theorem. Section~\ref{sec:proof} proves it. Sections~\ref{sec:example} and~\ref{sec:matched} use the same eight-terminal network to separate two questions about extraction and entropy data. Sections~\ref{sec:cycle} and~\ref{sec:ep} derive bounds for general quantum states. Section~\ref{sec:cone} collects the cone implications. Section~\ref{sec:distance} asks what access to a marginal can certify about the global state. Section~\ref{sec:end} discusses the physical interpretation and open problems. The appendices give further inequalities, proofs, explicit codes and finite checks.

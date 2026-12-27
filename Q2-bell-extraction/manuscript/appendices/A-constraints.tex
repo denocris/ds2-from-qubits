@@ -1,0 +1,79 @@
+\section{Further constraints from complete extraction}\label{ap:extra}
+
+\subsection{Another five-region facet}
+Theorem~\ref{th:cyclic} gives monogamy of mutual information (MMI) for Bell-reducible states at $k=1$ and orbit 4 of \cite[Table~1]{hc} at $k=2$. A second extraction gives orbit 8.
+
+\begin{prop}\label{prop:eight}
+For six blocks $A,B,C,D,E,O$ of a pure state, define
+\[
+ F_8=I(B:A|DE)+I(B:E|C)+I(A:D|CE)-I(B:AE)-I(A:D).
+\]
+Then $F_8\ge-\Delta(B:AE)-\Delta(A:D)$.
+\end{prop}
+\begin{proof}
+Now use $B$ as reference and $X=AE$, writing $P$ for the extracted register in $B$. We have $g(ADE)=g(ACE)=g(ACDE)=2m(B:AE)$ and $g(C)=0$. By \eqref{eq:increments},
+\[
+ \begin{aligned}
+ 2m(B:AE)&=g(ADE)-g(DE)+g(DE)\\
+ &\le I(B:A|DE)+g(CDE)\\
+ &\le I(B:A|DE)+I(P:D|CE)+I(B:E|C).
+ \end{aligned}
+\]
+Since $I(P:D|ACE)=0$, expanding $I(PA:D|CE)$ in both orders gives
+\[
+ I(P:D|CE)=I(A:D|CE)-I(A:D|PCE).
+\]
+The last conditional mutual information is at least $2m(A:D)$. The $AD$ pair factors from the whole extension, and the residual conditional mutual information is nonnegative. Only the register in $B$ was changed in defining $P$, so the original $A$ and $D$ are available for this step. Rearrangement proves the bound.
+\end{proof}
+
+\subsection{A prime-by-prime criterion for network membership}\label{sec:prime}
+For a Bell-reducible pure state write $r_X=\rank\rho_X$ and let $d_{X:Y}$ be the Schmidt rank of the extracted pair for disjoint $X,Y$, with $d_{X:Y}=1$ for an empty argument. Every marginal is flat on its support. Indeed, apply complete extraction to $X|X^c$. The residual is pure and product across that cut. Thus
+\[
+ S(X)=\log_2 r_X,\qquad d_{X:Y}^2=r_Xr_Y/r_{XY}.
+\]
+Define the residual local ranks $a_i=r_i/\prod_{j\ne i}d_{i:j}$. We prove below that these ratios are integers.
+
+\begin{prop}[Prime factors of local ranks]\label{prop:prime}
+Let a Bell-reducible pure state have any number $n$ of terminals. For each prime $p$, call terminal $i$ active if $p\mid a_i$, and let $N_p$ count the active terminals. The entropy vector belongs to $\HH$ if, for every prime $p$,
+\[
+ N_p\le5\qquad\text{or}\qquad
+ \bigl(N_p\le7\ \text{ and }\ p^2\nmid a_i\ \text{for all }i\bigr).
+\]
+\end{prop}
+In particular, $N_p\le5$ for each prime suffices at any $n$, even if the active sets differ. Through seven terminals it suffices that the residual ranks be squarefree, as happens if the local support ranks are squarefree. A six-terminal counterexample requires a prime dividing all six residual ranks and dividing at least one twice.
+
+\begin{proof}
+\emph{Divisibility.} For disjoint $X,Y,Z$ we claim
+\begin{equation}\label{eq:div}
+ d_{X:Y}d_{X:Z}\ \mid\ d_{X:YZ}.
+\end{equation}
+On the support of $\rho_X$ consider the linear space
+\[
+ \mathcal A_X(Y)=
+ \big\{\operatorname{Tr}_Y[(\mathbf 1_X\otimes M)\rho_{XY}]:
+                M\in\operatorname{End}(\operatorname{supp}\rho_Y)\big\}.
+\]
+Use coordinates $X=X_1X_2$, $Y=Y_1Y_2$ on the supports that exhibit the extracted pair of rank $d=d_{X:Y}$. The state on $X_2Y_2$ is the product of two normalized identities. Testing with $M=|a\rangle\langle b|_{Y_1}\otimes\mathbf 1_{Y_2}$ gives
+\[
+ \operatorname{Tr}_Y[(\mathbf 1_X\otimes M)\rho_{XY}]
+     = r_X^{-1}|b\rangle\langle a|_{X_1}\otimes\mathbf 1_{X_2}.
+\]
+All tests yield operators in $M_d(\mathbb C)\otimes\mathbf 1_{X_2}$. The displayed tests span this algebra, and $M=r_X\mathbf 1_Y$ gives its unit. Hence $\mathcal A_X(Y)$ is precisely that unital algebra.
+
+Compressing $M\otimes\mathbf 1_Z$ to the support of $\rho_{YZ}$ leaves its partial-trace action unchanged because the global marginal is supported there. This embeds $\mathcal A_X(Y)$ into $\mathcal A_X(YZ)$, and likewise for $Z$. Since the pair on $X_1Y_1$ is pure, it factors from every extension. Tracing out $Y$ leaves $X_1$ maximally mixed and independent of $X_2Z$. Thus $\mathcal A_X(Z)\subseteq\mathbf 1_{X_1}\otimes\operatorname{End}(X_2)$, so the two algebras commute.
+
+Multiplication thus represents $\mathcal A_X(Y)\otimes\mathcal A_X(Z)$ unitally inside $\mathcal A_X(YZ)$. This map is injective since its domain is a simple matrix algebra. We obtain a unital embedding of $M_{d_{X:Y}d_{X:Z}}(\mathbb C)$ into $M_{d_{X:YZ}}(\mathbb C)$. The diagonal matrix units have equal-rank images, by the off-diagonal units, and sum to the identity. This proves \eqref{eq:div}. Iterating with $X=i$ gives $\prod_{j\ne i} d_{i:j}\mid d_{i:i^c}=r_i$. No common extracting basis for different groupings was assumed.
+
+\emph{Separate the primes.} Write $\nu_p$ for the exponent of $p$. Set
+\[
+ h(S)=\nu_p(r_S)-\sum_{i<j}\nu_p(d_{i:j})\,b_{ij}(S).
+\]
+Before the edge subtraction the mutual information divided by two is $\nu_p(d_{X:Y})$. By \eqref{eq:div} this is superadditive in either argument over disjoint unions. In particular it dominates the sum over all crossing singleton pairs between $X$ and $Y$. Subtraction removes precisely that sum, which is additive in either argument. Hence $J(X:Y)=I_h(X:Y)/2$ is a nonnegative integer and remains superadditive. This is subadditivity and grouped MMI for $h$. By purity $h(S)=J(S:S^c)\ge0$. For an inactive terminal, $0\le J(i:Y)\le J(i:i^c)=h(i)=\nu_p(a_i)=0$. Thus $h(iY)=h(Y)$ and we can omit $i$ for this prime. On at most five active terminals the known facet description~\cite{bao} now gives a network.
+
+\emph{Unit singleton values.} In the remaining case each active singleton has value one. Their number is even, since adding a singleton changes $h$ by $1-2J(i:Y)$ and the full set has value zero. Thus only six active terminals remain to consider. Every pair has value two because the singleton Bell terms have been removed. A triple $ijk$ has value $3-2J(i:jk)$, either one or three since $J(i:jk)\le h(i)=1$. Complementary triples agree. Two different splits of value one would have shores meeting at exactly one terminal $i$, after complementing a shore if needed. Writing the shores as $iY$ and $iZ$ gives $J(i:Y)=J(i:Z)=1$ with $Y\cap Z=\varnothing$, contradicting $J(i:Y)+J(i:Z)\le J(i:i^c)=1$.
+
+If every triple has value three, use the unit six-leaf star. If there is one exceptional split, attach the three leaves on each side to their own center and join the centers by one edge, all edges of unit weight. Cutting the bridge costs one on the exceptional split. For a mixed triple, keeping the centers together costs three, and separating them costs at least the bridge and one leaf on each side. Singletons and pairs have costs one and two. Thus $h$ is a network vector in either case.
+
+Restore the removed edges, multiply the resulting network for each prime by $\log_2 p$, and add the finitely many networks, identifying like terminals. Their sum has coordinates $\log_2 r_S$.
+\end{proof}
+This argument decomposes only the entropy data and uses no stabilizer assumption. For a local-unitary prime-power decomposition of stabilizer states see Looi and Griffiths~\cite[Corollary~5]{lg}.

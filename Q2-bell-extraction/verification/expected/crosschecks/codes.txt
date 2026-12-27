@@ -1,0 +1,7 @@
+random inner-Eulerian graphs p=65537: 300/300 reproduce x with zero triple intersections in one trial
+G p=65537: 6/6 all 256 ranks, 6/6 also all 966 triple intersections zero
+G p=1949: 5/6 all 256 ranks, 4/6 also all 966 triple intersections zero
+G p=101: 23/40 all 256 ranks, 4/40 also all 966 triple intersections zero
+G p=17: 1/40 all 256 ranks, 0/40 also all 966 triple intersections zero
+G p=5: 0/40 all 256 ranks, 0/40 also all 966 triple intersections zero
+G p=3: 0/40 all 256 ranks, 0/40 also all 966 triple intersections zero

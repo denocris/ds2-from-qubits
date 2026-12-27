@@ -1,0 +1,77 @@
+\section{Finite realizations for the eight-terminal network}\label{ap:code}
+\subsection{How to reproduce the common code}
+Use the network of Table~\ref{tab:graph}. Its internal edges, in order, are
+\[
+ ae,\ ec,\ cf,\ fb,\ bg,\ gd,\ dh,\ ha,\ ai,\ ib,\ aj,\ bk .
+\]
+Then append the terminal edges column by column from $a$ to $k$, reading each string from left to right with repetitions. Number all 36 edges from zero. Work in $\FF_2[t]/(t^{12}+t^6+t^4+t+1)$, with the low bit denoting the constant term. The powers of $t$ cycle through all $4095$ nonzero elements, as verified by successive shifts and reductions. This also verifies the field property.
+
+Use the matrix $H$ of Section~\ref{sec:proof}. At vertex $v$ (a lower-case letter), number its $d_v/2$ check rows $r$ from zero. At an incident edge of global index $i$ the entry is the low twelve bits of the big-endian integer SHA-256 digest of the ASCII string
+$\mathtt{Bell7:0:}v\mathtt{:}r\mathtt{:}i$, with decimal numbers without padding. Nonincident entries vanish. This rule simply specifies a fixed matrix. It uses no randomness assumption.
+
+The matrix has rank 24. Put a basis of its kernel in the columns of a matrix. At each terminal take the rows indexed by its incident edges. To remove the shared $AB$ variable $f$, choose a vector $h$ annihilated by all other terminals' rows and satisfying $f(h)=1$. Replace every row $w$ by $w-w(h)f$ and keep bases of the resulting spans within each terminal. The file \texttt{network\_witness.json} contains both sets of rows, including the redundant ambient coordinate for the residual code. The verifier checks the 256 projection ranks and the 966 unordered tripartitions on each side of the removal.
+
+\subsection{Smaller encoders for the entropy vector}\label{sec:small}
+
+\begin{prop}\label{prop:small}
+The vector $y$ in \eqref{eq:threshold} is the entropy vector of a pure uniform linear-code state in field units for every finite field of odd characteristic and every finite field containing $\FF_4$.
+\end{prop}
+\begin{proof}
+The following encoder has 11 inputs and 22 outputs. In odd characteristic take inputs $(a,b,c,d,e,\ell,m,h,o,u,v)$ and write $\Delta=h-o$, $P=a+b+e-\Delta$, $R=c+d+e-\Delta$. The coordinate blocks are
+\[
+\begin{array}{ll}
+ A=(a,b,c,d,e) & B=(\ell,m,h,o)\\
+ C=(a-c-\ell+m,\ b-d+\Delta) & D=(a+\ell,\ u-P)\\
+ E=(b+m,\ u+P) & F=(c+\ell+h,\ v-R)\\
+ G=(d+m+o,\ v+R) & O=(e+o,\ u,v).
+\end{array}
+\]
+Let $k_S$ count the encoder rows held by $S$. The projection ranks satisfy
+\begin{equation}\label{eq:half}
+                  2r(S)=k_S+y(S).
+\end{equation}
+Here and below we use finite exhaustive checks with the data in this paper. For \eqref{eq:half}, retain the encoder rows for that subset in the displayed terminal order $A,B,C,D,E,F,G,O$. Pop the first row, skipping it if zero. Use its first nonzero entry as pivot and eliminate its column from each remaining row without reordering. Over $\QQ$ the pivot counts give \eqref{eq:half} for all 256 subsets and the full set of pivot values is $\{-1,1,2\}$. Every intermediate entry lies in $\mathbb Z[1/2]$. Inductively all zeros preceding a pivot remain zero and the pivot is a unit in every field of characteristic different from two. Thus the same eliminations and ranks apply in all these fields.
+
+Over $\FF_4=\FF_2[\omega]/(\omega^2+\omega+1)$ write $2=\omega$, $3=1+\omega$ as digit labels. With coordinate rows $f_i$ numbered from one, blocks $C$ through $G$ are successive pairs $(f_1,f_2)$ through $(f_9,f_{10})$, and $O=(f_3+f_6,f_7+f_{10},f_{11})$. The first four rows of $A$ are $f_1+f_3+f_5$, $f_2+f_4+f_6$, $f_1+f_7+f_9$, $f_2+f_8+f_{10}$. The last row of $A$ and the four rows of $B$ are, in order,
+\[
+\mathtt{00033303321}\quad\mathtt{21030001000}\quad\mathtt{20000300030}
+\quad\mathtt{00221230031}\quad\mathtt{00300323131}.
+\]
+Elimination in $\FF_4$ gives \eqref{eq:half} on the same list. Ranks persist under field extension. Both encoders have rank 11. Adding \eqref{eq:half} for complementary subsets and applying \eqref{eq:code} finishes the proof.
+\end{proof}
+The rank identities hold over all fields of characteristic different from two and all fields containing $\FF_4$. A normalized uniform superposition here requires a \emph{finite} alphabet. In binary coordinates the $\FF_4$ construction gives a CSS state on $(10,8,4,4,4,4,4,6)$ qubits in terminal order, 44 in total. Its entropy is $2y$ bits. The dimension-four pair is equivalent to two qubit Bell pairs. Table~\ref{tab:pairs} applies the threshold in \eqref{eq:threshold} to entropy vectors in bits.
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\begin{tabular}{@{}rclcr@{}}
+\toprule
+Qubits & Added qubit pairs & Entropy vector & $e$ in bits & Network model\\
+\midrule
+44 & 0 & $2y$ & $-4$ & No\\
+46 & 1 & $2y+b_{AB}$ & $-2$ & No\\
+48 & 2 & $2x$ & $0$ & Yes\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Adding qubit Bell pairs between $A$ and $B$ to the smaller code.}\label{tab:pairs}
+\end{minipage}\end{center}
+A single additional qubit pair changes the membership decision in the last step. All superbalanced forms coincide throughout, including every grouped tripartite information.
+
+\paragraph{Why these encoders fail complete extraction.}
+Use subscripts for entries of the displayed lists. In every odd characteristic, the partition $ADF\mid B\mid CEGO$ has the nonzero common form
+\[
+ A_1-A_3-D_1+F_1=B_3=C_2-E_1+G_1=h .
+\]
+For the four-element field and its extensions, the partition $ADO\mid E\mid BCFG$ has
+\[
+ D_1+O_1=E_2=\omega B_2+(1+\omega)C_1+G_2=f_6 .
+\]
+In each case \eqref{eq:half} gives $\dim W_{XY}=I_y(X:Y)/2$ for the first two blocks $X,Y$, while $t_{XY}>0$. Lemma~\ref{lem:split} therefore rules out complete extraction on this pair. For the 44-qubit encoder, 129 of the 966 unordered tripartitions have nonzero triple intersection. These statements concern the specified encoders and leave open what other states of these sizes can achieve.
+
+\subsection{A consequence for extreme rays}
+
+\begin{cor}\label{cor:ray}
+If a rational network vector $x$ spans an extreme ray other than a Bell ray and $I_x(A:B)>0$ for two terminals, then $\Pi x$ is outside $\HH$, but a positive integral multiple of $\Pi x$ is an exact CSS entropy vector in field units over a finite extension of every prime field.
+\end{cor}
+\begin{proof}
+If $\Pi x$ were a network vector, \eqref{eq:proj} would decompose the extreme ray into network vectors including a nonparallel Bell ray. For the quantum assertion, use the rational-capacity argument in Theorem~\ref{th:cone}, clear denominators, double and apply Theorem~\ref{th:main} and Corollary~\ref{cor:heredity}.
+\end{proof}
+
+In particular, the hypothesis cannot hold for $n\le6$. In that range all non-atomic facets are superbalanced~\cite{bao,hc}, and $\Pi x$ obeys the atomic inequalities with equality. This is consistent with the small-region analysis in~\cite{hhr}.

@@ -1,0 +1,27 @@
+\section{Bell extraction and membership in the entropy cone}\label{sec:cone}
+
+Let $\mathcal R_n$ be the conic hull of finite Bell-reducible pure-state vectors and $\mathcal R_{n,p}$ the analogous hull for uniform $\FF_p$-linear code states with this property. Here a conic hull uses finite sums with nonnegative real coefficients. Define
+\[
+ \mathcal H_n^{\rm sb}=\Pi(\HH)+\operatorname{cone}\{b_{ij}:i<j\}.
+\]
+This cone consists exactly of vectors obeying atomic subadditivity and all superbalanced network inequalities. Indeed $\Pi$ projects along the Bell span onto the subspace of zero atomic mutual informations. Every superbalanced form takes the same value at $s$ and $\Pi s$. Conversely, if $\Pi s\notin\Pi(\HH)$, separate it from that closed polyhedral cone in the image space. Composing the separator with $\Pi$ gives a superbalanced network inequality violated by $s$. If $\Pi s\in\Pi(\HH)$, the remaining coefficients in $s-\Pi s$ are precisely $I_s(i:j)/2$, nonnegative by atomic subadditivity.
+
+\begin{thm}[Realizations and a low-dimensional converse]\label{th:cone}
+For any prime $p$ and any $n\ge2$,
+\[
+ \HH\subseteq\mathcal H_n^{\rm sb}\subseteq\mathcal R_{n,p}
+      \subseteq\mathcal R_n .
+\]
+For $n\le5$ all these cones coincide. In this range a nonzero rational vector belongs to $\HH$ if and only if a positive rescaling is the entropy vector of a single Bell-reducible pure state. One can choose a uniform code in any fixed prime characteristic.
+\end{thm}
+\begin{proof}
+Atomic subadditivity gives the first inclusion. By rational polyhedrality~\cite{bao}, $\HH$ has finitely many rational generators. A rational network vector admits rational capacities. On a realizing network, fix a minimizing shore for each cut, require its cost to equal the prescribed entropy and bound every competing cost from below by that value. This nonempty rational polyhedron contains a rational point. Clear denominators and double. Apply Theorem~\ref{th:main} over a sufficiently large extension of $\FF_p$ and remove the singleton Bell factors. Corollary~\ref{cor:heredity} gives a Bell-reducible realization of the projected generator up to scale. Expansion in a prime-field basis preserves this property. Adding Bell rays proves the second inclusion without taking a closure. The third is immediate.
+
+Through four regions plus purifier, subadditivity and grouped MMI suffice to define the network cone~\cite{bao}. Subadditivity holds for all quantum states, and Theorem~\ref{th:cyclic} with $k=1$ gives grouped MMI. This proves equality. For a rational network vector apply the same rational-capacity construction directly, keeping the Bell pairs. The converse follows by homogeneity.
+\end{proof}
+
+The same low-dimensional cone is obtained if one allows arbitrary triangle states in every tripartition. Indeed they have $G=0$, so Theorem~\ref{th:ep} also gives MMI for that larger class. Conversely the code representatives above have only bipartite pure factors for each tripartition.
+
+For six terminals, orbit 1 of \cite[Table~1]{hc} is atomic subadditivity. Orbits 2 and 3 are MMI for $A:B:C$ and $A:BC:DE$, respectively. The other five orbits are superbalanced, so $\mathcal H_6^{\rm sb}=\mathcal H_6$. Theorem~\ref{th:cyclic} covers orbits 2--4 and Proposition~\ref{prop:eight} covers orbit 8. This leaves orbits 5, 6 and 7 open here for unrestricted Bell-reducible states. For eight or more terminals the first inclusion is strict by Section~\ref{sec:example}. Add pure terminals and group them back into the purifier to recover the same violation. Whether $\mathcal R_n\subseteq\mathcal H_n^{\rm sb}$ holds in general is open here. Equality would also give equality after closure, since $\mathcal H_n^{\rm sb}$ is closed.
+
+Appendix~\ref{ap:extra} gives the two-deficit argument for orbit~8 and a sufficient condition on the prime factors of the local ranks. In particular, through seven terminals squarefree local ranks suffice. Small split cost alone gives no such control of local ranks.

@@ -1,0 +1,15 @@
+/.venv/
+/build/
+__pycache__/
+*.py[cod]
+.DS_Store
+/manuscript/main.aux
+/manuscript/main.bbl
+/manuscript/main.blg
+/manuscript/main.log
+/manuscript/main.out
+/manuscript/main.pdf
+/manuscript/main.toc
+/manuscript/main.synctex.gz
+/manuscript/main.fls
+/manuscript/main.fdb_latexmk
